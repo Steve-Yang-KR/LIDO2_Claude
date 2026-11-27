@@ -441,6 +441,23 @@ class ApiValidationTests(unittest.TestCase):
         self.assertIn("const soilChemistry=scenarioSoilPenalty(s);", response.text)
         self.assertEqual(response.text.count("-soilChemistry*.65-ops"), 3)
 
+    def test_webgl_crop_twin_is_default_with_pinned_library(self) -> None:
+        response = self.client.get("/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('<option value="webgl" selected>3D model (WebGL)</option>', response.text)
+        self.assertIn('id="cropTwinGL"', response.text)
+        self.assertIn("https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js", response.text)
+        self.assertIn("sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu", response.text)
+        self.assertIn("WEBGL 3D · GENERATED MODEL", response.text)
+        self.assertIn("function fallback(reason)", response.text)
+
+    def test_timeline_animation_accumulates_fractional_steps(self) -> None:
+        response = self.client.get("/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("position=Math.min(100,position+.22);cropTwinTime.value=position", response.text)
+
     def test_original_scenario_lab_is_not_replaced_by_phac_controls(self) -> None:
         response = self.client.get("/")
 

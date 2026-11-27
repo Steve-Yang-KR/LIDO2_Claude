@@ -133,6 +133,8 @@ button,input,select{font:inherit}
 .phac-mode button {min-width:0;overflow-wrap:anywhere;padding-inline:5px}
 @media(max-width:1100px){.phac-layout{grid-template-columns:minmax(0,1fr)}}
 #scenario .presetbar button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.crop-gl-host{position:absolute;inset:0;display:none}.twin3d-stage.mode-webgl{background:linear-gradient(180deg,#a9cbe0 0%,#d6e6ec 48%,#e6eee8 100%);border-color:#9fbfb3}.twin3d-stage.mode-webgl .crop-gl-host{display:block;z-index:1}.twin3d-stage.mode-webgl #cropTwinCanvas{opacity:0;pointer-events:none}.twin3d-stage .crop-gl-host canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}.twin3d-stage .crop-gl-host canvas:active{cursor:grabbing}.twin3d-stage.mode-webgl .twin3d-overlay{z-index:2}.twin3d-stage.mode-webgl{align-self:start;height:clamp(460px,62vh,680px)}
+.crop-gl-host{position:absolute;inset:0;display:none}.twin3d-stage.mode-webgl{background:linear-gradient(180deg,#a9cbe0 0%,#d6e6ec 48%,#e6eee8 100%);border-color:#9fbfb3}.twin3d-stage.mode-webgl .crop-gl-host{display:block;z-index:1}.twin3d-stage.mode-webgl #cropTwinCanvas{opacity:0;pointer-events:none}.twin3d-stage .crop-gl-host canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}.twin3d-stage .crop-gl-host canvas:active{cursor:grabbing}.twin3d-stage.mode-webgl .twin3d-overlay{z-index:2}
 /* PHAC UI refresh: one readable column of controls, no nested scrolling, 12px minimum text. */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 #phac .phac-hero{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:stretch;padding:24px;gap:18px}
@@ -1221,11 +1223,11 @@ document.getElementById('phacRate').addEventListener('input',renderPhacSoil);doc
     <div class="notice vineyard-data-warning" id="vineyardDataStatus" style="margin:10px 0"><b>LAIMBURG / LiDO DATA — NOT CONNECTED · NOT A LIVE LiDO SENSOR TWIN.</b> This meeting view uses representative vineyard geometry, synthetic phenology and open environmental proxies. It must not be interpreted as measured Laimburg field data.</div>
     <div class="twin3d-layout">
       <div class="twin3d-stage">
-        <canvas id="cropTwinCanvas" aria-label="Procedural 3D fallback"></canvas><iframe id="cropMeshFrame" class="crop-mesh-frame" title="Detailed representative apple-tree 3D mesh by rhcreations" src="https://sketchfab.com/models/e5e1208e7e734f88b02c5f45c70f8db1/embed?autostart=1&autospin=0.15&ui_theme=dark&ui_infos=0&ui_hint=0" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="eager"></iframe><iframe id="vineyardMeshFrame" class="crop-mesh-frame" title="Vineyard by Buncic on Sketchfab" src="https://sketchfab.com/models/a7b3cf45d3e94e9da189da78aa7d8657/embed?autostart=1&autospin=0.12&ui_theme=dark&ui_infos=0&ui_hint=0" data-resolved="true" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="eager"></iframe><div class="mesh-fallback" id="vineyardMeshFallback"><div><b>Vineyard model connection is temporarily unavailable.</b><br><span>The direct Sketchfab viewer could not be displayed.</span><br><button type="button" id="retryVineyardModel">Reload model</button><a href="https://sketchfab.com/3d-models/vineyard-a7b3cf45d3e94e9da189da78aa7d8657" target="_blank" rel="noopener">Open on Sketchfab</a></div></div><div class="mesh-attribution" id="appleMeshAttribution"><a href="https://sketchfab.com/3d-models/apple-tree-e5e1208e7e734f88b02c5f45c70f8db1" target="_blank" rel="noopener">Apple Tree by rhcreations</a> · 67.6k-triangle CC BY mesh · REPRESENTATIVE APPLE-TREE MODEL · NOT A LiDO FIELD SCAN</div><div class="mesh-attribution" id="vineyardMeshAttribution"><a href="https://sketchfab.com/3d-models/vineyard-a7b3cf45d3e94e9da189da78aa7d8657" target="_blank" rel="noopener">Vineyard by Buncic on Sketchfab</a> · creator and licence shown by Sketchfab · REPRESENTATIVE MODEL · NOT A LiDO FIELD SCAN</div>
+        <canvas id="cropTwinCanvas" aria-label="Procedural 3D fallback"></canvas><div id="cropTwinGL" class="crop-gl-host"></div><iframe id="cropMeshFrame" class="crop-mesh-frame" title="Detailed representative apple-tree 3D mesh by rhcreations" src="https://sketchfab.com/models/e5e1208e7e734f88b02c5f45c70f8db1/embed?autostart=1&autospin=0.15&ui_theme=dark&ui_infos=0&ui_hint=0" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="eager"></iframe><iframe id="vineyardMeshFrame" class="crop-mesh-frame" title="Vineyard by Buncic on Sketchfab" src="https://sketchfab.com/models/a7b3cf45d3e94e9da189da78aa7d8657/embed?autostart=1&autospin=0.12&ui_theme=dark&ui_infos=0&ui_hint=0" data-resolved="true" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="eager"></iframe><div class="mesh-fallback" id="vineyardMeshFallback"><div><b>Vineyard model connection is temporarily unavailable.</b><br><span>The direct Sketchfab viewer could not be displayed.</span><br><button type="button" id="retryVineyardModel">Reload model</button><a href="https://sketchfab.com/3d-models/vineyard-a7b3cf45d3e94e9da189da78aa7d8657" target="_blank" rel="noopener">Open on Sketchfab</a></div></div><div class="mesh-attribution" id="appleMeshAttribution"><a href="https://sketchfab.com/3d-models/apple-tree-e5e1208e7e734f88b02c5f45c70f8db1" target="_blank" rel="noopener">Apple Tree by rhcreations</a> · 67.6k-triangle CC BY mesh · REPRESENTATIVE APPLE-TREE MODEL · NOT A LiDO FIELD SCAN</div><div class="mesh-attribution" id="vineyardMeshAttribution"><a href="https://sketchfab.com/3d-models/vineyard-a7b3cf45d3e94e9da189da78aa7d8657" target="_blank" rel="noopener">Vineyard by Buncic on Sketchfab</a> · creator and licence shown by Sketchfab · REPRESENTATIVE MODEL · NOT A LiDO FIELD SCAN</div>
         <div class="twin3d-overlay"><span class="holo-chip model" id="cropTwinState">CURRENT MODEL</span><span class="holo-chip" id="cropMeshStatus">MESH LOADING</span><span class="holo-chip" id="cropTwinStage">Berry growth</span></div>
       </div>
       <div class="twin3d-controls">
-        <div class="card"><h3>Twin controls</h3><div class="grid g2"><label>Crop<select id="cropTwinCrop"><option value="vineyard" selected>Vineyard</option><option value="apple">Apple · secondary</option></select></label><label>Display mode<select id="cropTwinMode"><option value="architecture" selected>Parametric crop Twin</option><option value="pointcloud">Point cloud</option><option value="realistic">Representative 3D mesh</option><option value="hologram">Responsive Hologram Twin</option></select></label><label class="vineyard-only">Vineyard cultivar<select id="vineyardTwinCultivar"><option value="chardonnay" selected>Chardonnay · representative</option><option value="pinot_noir">Pinot Noir</option><option value="sauvignon">Sauvignon Blanc</option><option value="lagrein">Lagrein</option></select></label><label class="vineyard-only">Trial block<select id="vineyardTwinBlock"><option value="terrace" selected>Representative terraced block</option><option value="flat">Representative flat block</option><option value="laimburg_pending">Laimburg block · data pending</option></select></label><label class="vineyard-only">Phenology stage<select id="vineyardTwinStage"><option value="auto" selected>Auto · timeline</option><option value="budbreak">Budbreak</option><option value="flowering">Flowering / fruit set</option><option value="berry">Berry growth</option><option value="veraison">Véraison</option><option value="ripening">Ripening</option></select></label><label class="vineyard-only">Data status<select id="vineyardTwinDataStatus" disabled><option>Open proxy + synthetic demo</option></select></label><label class="apple-only is-hidden">Apple cultivar<select id="appleTwinCultivar"><option value="rosy">Rosy Glow / Pink Lady®</option><option value="gala">Gala</option><option value="fuji">Fuji</option><option value="honeycrisp">Honeycrisp</option></select></label><label class="apple-only is-hidden">Rootstock<select id="appleTwinRootstock"><option value="m9">M.9 · dwarf</option><option value="m26">M.26 · semi-dwarf</option><option value="g41">G.41 · dwarf</option></select></label><label class="apple-only is-hidden">Training system<select id="appleTwinTraining"><option value="tall">Tall Spindle</option><option value="slender">Slender Spindle</option><option value="super">Super Spindle</option><option value="biaxis">Biaxis / Fruiting Wall</option></select></label><label class="apple-only is-hidden">Tree age<select id="appleTwinAge"><option value="nursery">Feathered nursery tree</option><option value="year1">Year 1</option><option value="year3" selected>Year 3</option><option value="mature">Mature</option></select></label><label>Detail level<select id="cropTwinDetail"><option value="low">Low · mobile</option><option value="medium" selected>Medium</option><option value="high">High · desktop</option></select></label><label>Forecast horizon<select id="cropTwinHorizon"><option value="7">7 days</option><option value="14">14 days</option><option value="30" selected>30 days</option></select></label></div><div class="factor-link" id="factorLinkNotice"><b>Factors connected</b> · Select a factor to update the parametric tree.</div><label style="margin-top:9px">Past ← timeline → Future<input id="cropTwinTime" type="range" min="0" max="100" value="50"></label><div class="twin3d-timeline"><span id="twinPast">PAST</span><span class="active" id="twinNow">NOW</span><span id="twinFuture">FUTURE</span></div><div class="twin3d-buttons" style="margin-top:9px"><button class="primary" id="cropTwinPlay">▶ Animate</button><button class="baseline-button" id="cropTwinPause">Ⅱ Pause</button><button class="baseline-button" id="cropTwinReset">Reset view</button></div><p class="muted" style="font-size:10px">Drag to rotate · wheel/pinch to zoom</p></div>
+        <div class="card"><h3>Twin controls</h3><div class="grid g2"><label>Crop<select id="cropTwinCrop"><option value="vineyard" selected>Vineyard</option><option value="apple">Apple · secondary</option></select></label><label>Display mode<select id="cropTwinMode"><option value="webgl" selected>3D model (WebGL)</option><option value="architecture">Parametric crop Twin</option><option value="pointcloud">Point cloud</option><option value="realistic">Representative 3D mesh</option><option value="hologram">Responsive Hologram Twin</option></select></label><label class="vineyard-only">Vineyard cultivar<select id="vineyardTwinCultivar"><option value="chardonnay" selected>Chardonnay · representative</option><option value="pinot_noir">Pinot Noir</option><option value="sauvignon">Sauvignon Blanc</option><option value="lagrein">Lagrein</option></select></label><label class="vineyard-only">Trial block<select id="vineyardTwinBlock"><option value="terrace" selected>Representative terraced block</option><option value="flat">Representative flat block</option><option value="laimburg_pending">Laimburg block · data pending</option></select></label><label class="vineyard-only">Phenology stage<select id="vineyardTwinStage"><option value="auto" selected>Auto · timeline</option><option value="budbreak">Budbreak</option><option value="flowering">Flowering / fruit set</option><option value="berry">Berry growth</option><option value="veraison">Véraison</option><option value="ripening">Ripening</option></select></label><label class="vineyard-only">Data status<select id="vineyardTwinDataStatus" disabled><option>Open proxy + synthetic demo</option></select></label><label class="apple-only is-hidden">Apple cultivar<select id="appleTwinCultivar"><option value="rosy">Rosy Glow / Pink Lady®</option><option value="gala">Gala</option><option value="fuji">Fuji</option><option value="honeycrisp">Honeycrisp</option></select></label><label class="apple-only is-hidden">Rootstock<select id="appleTwinRootstock"><option value="m9">M.9 · dwarf</option><option value="m26">M.26 · semi-dwarf</option><option value="g41">G.41 · dwarf</option></select></label><label class="apple-only is-hidden">Training system<select id="appleTwinTraining"><option value="tall">Tall Spindle</option><option value="slender">Slender Spindle</option><option value="super">Super Spindle</option><option value="biaxis">Biaxis / Fruiting Wall</option></select></label><label class="apple-only is-hidden">Tree age<select id="appleTwinAge"><option value="nursery">Feathered nursery tree</option><option value="year1">Year 1</option><option value="year3" selected>Year 3</option><option value="mature">Mature</option></select></label><label>Detail level<select id="cropTwinDetail"><option value="low">Low · mobile</option><option value="medium" selected>Medium</option><option value="high">High · desktop</option></select></label><label>Forecast horizon<select id="cropTwinHorizon"><option value="7">7 days</option><option value="14">14 days</option><option value="30" selected>30 days</option></select></label></div><div class="factor-link" id="factorLinkNotice"><b>Factors connected</b> · Select a factor to update the parametric tree.</div><label style="margin-top:9px">Past ← timeline → Future<input id="cropTwinTime" type="range" min="0" max="100" value="50"></label><div class="twin3d-timeline"><span id="twinPast">PAST</span><span class="active" id="twinNow">NOW</span><span id="twinFuture">FUTURE</span></div><div class="twin3d-buttons" style="margin-top:9px"><button class="primary" id="cropTwinPlay">▶ Animate</button><button class="baseline-button" id="cropTwinPause">Ⅱ Pause</button><button class="baseline-button" id="cropTwinReset">Reset view</button></div><p class="muted" style="font-size:10px">Drag to rotate · wheel/pinch to zoom</p></div>
         <div class="card"><h3>Future environment scenario</h3><label>Temperature change <span class="scenario-delta" id="twinTempValue">+0.0°C</span><input id="twinTemp" type="range" min="-5" max="5" step=".5" value="0"></label><label>Rainfall change <span class="scenario-delta" id="twinRainValue">0%</span><input id="twinRain" type="range" min="-60" max="60" step="5" value="0"></label><label>Irrigation change <span class="scenario-delta" id="twinIrrigationValue">0%</span><input id="twinIrrigation" type="range" min="-30" max="60" step="5" value="0"></label></div>
         <div class="card"><h3>Model output</h3><div class="twin3d-kpis" id="cropTwinKpis"></div><p class="notice" id="appleSystemMeta" style="font-size:10px;line-height:1.45"></p><div class="factor-impact" id="appleFactorImpact"></div><p class="muted" id="cropTwinExplanation" style="font-size:10px;line-height:1.45"></p></div>
       </div>
@@ -2074,7 +2076,7 @@ function renderVineyardIntelligence(s){
  const chart=sizeTwinCanvas(vineGrowthCanvas,68),cc=chart.ctx,cw=chart.width,gh=chart.height;cc.clearRect(0,0,cw,gh);cc.fillStyle='#071c18';cc.fillRect(0,0,cw,gh);const harvestX=cw*.82;cc.fillStyle='rgba(218,166,59,.13)';cc.fillRect(harvestX,5,cw-harvestX-4,gh-10);cc.strokeStyle='#48dcb4';cc.lineWidth=2;cc.beginPath();for(let i=0;i<=20;i++){const q=i/20,x=5+q*(cw-10),growth=1-Math.exp(-3*q),y=gh-7-growth*(gh-18);i?cc.lineTo(x,y):cc.moveTo(x,y)}cc.stroke();const nowX=5+stage.time*(cw-10);cc.strokeStyle='#f2c85b';cc.beginPath();cc.moveTo(nowX,5);cc.lineTo(nowX,gh-5);cc.stroke();
 }
 document.querySelectorAll('[data-vine-layer]').forEach(button=>button.addEventListener('click',()=>{const layer=button.dataset.vineLayer;if(vineLayerState.has(layer))vineLayerState.delete(layer);else vineLayerState.add(layer);button.classList.toggle('active',vineLayerState.has(layer));renderVineyardIntelligence(twinScenario())}));
-function renderCropTwin(timestamp=0){twinClock=timestamp;const rect=twinCanvas.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1),w=Math.max(300,rect.width),height=Math.max(360,rect.height);if(twinCanvas.width!==Math.floor(w*dpr)||twinCanvas.height!==Math.floor(height*dpr)){twinCanvas.width=Math.floor(w*dpr);twinCanvas.height=Math.floor(height*dpr);twinCtx.setTransform(dpr,0,0,dpr,0,0)}twinCtx.clearRect(0,0,w,height);const glow=twinCtx.createRadialGradient(w/2,height*.48,10,w/2,height*.48,w*.42);glow.addColorStop(0,'rgba(64,224,179,.13)');glow.addColorStop(1,'rgba(3,18,15,0)');twinCtx.fillStyle=glow;twinCtx.fillRect(0,0,w,height);drawTwinGround(w,height);const s=twinScenario(),stageEl=twinCanvas.closest('.twin3d-stage'),mode=cropTwinMode.value;stageEl.classList.toggle('mode-hologram',mode==='hologram');stageEl.classList.toggle('mode-pointcloud',mode==='pointcloud');stageEl.classList.toggle('mode-architecture',mode==='architecture');if(s.crop==='apple'){if(mode==='architecture')drawTrainingAppleTwin(s,w,height);else{drawAppleTwin(s,w,height);drawAppleDetail(s,w,height)}}else{drawVineTwin(s,w,height);if(mode==='hologram')drawVineHologramDetail(s,w,height)}if(mode==='hologram'){twinCtx.fillStyle='rgba(121,255,220,.045)';for(let y=8;y<height;y+=7)twinCtx.fillRect(0,y,w,1)}updateCropTwinUI(s);requestAnimationFrame(renderCropTwin)}
+function renderCropTwin(timestamp=0){twinClock=timestamp;const rect=twinCanvas.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1),w=Math.max(300,rect.width),height=Math.max(360,rect.height);if(twinCanvas.width!==Math.floor(w*dpr)||twinCanvas.height!==Math.floor(height*dpr)){twinCanvas.width=Math.floor(w*dpr);twinCanvas.height=Math.floor(height*dpr);twinCtx.setTransform(dpr,0,0,dpr,0,0)}const glStage=twinCanvas.closest('.twin3d-stage');if(cropTwinMode.value==='webgl'&&window.cropGL){const s=twinScenario();glStage.classList.remove('mode-hologram','mode-pointcloud','mode-architecture');glStage.classList.add('mode-webgl');cropGL.frame(s,timestamp);updateCropTwinUI(s);requestAnimationFrame(renderCropTwin);return}glStage.classList.remove('mode-webgl');twinCtx.clearRect(0,0,w,height);const glow=twinCtx.createRadialGradient(w/2,height*.48,10,w/2,height*.48,w*.42);glow.addColorStop(0,'rgba(64,224,179,.13)');glow.addColorStop(1,'rgba(3,18,15,0)');twinCtx.fillStyle=glow;twinCtx.fillRect(0,0,w,height);drawTwinGround(w,height);const s=twinScenario(),stageEl=twinCanvas.closest('.twin3d-stage'),mode=cropTwinMode.value;stageEl.classList.toggle('mode-hologram',mode==='hologram');stageEl.classList.toggle('mode-pointcloud',mode==='pointcloud');stageEl.classList.toggle('mode-architecture',mode==='architecture');if(s.crop==='apple'){if(mode==='architecture')drawTrainingAppleTwin(s,w,height);else{drawAppleTwin(s,w,height);drawAppleDetail(s,w,height)}}else{drawVineTwin(s,w,height);if(mode==='hologram')drawVineHologramDetail(s,w,height)}if(mode==='hologram'){twinCtx.fillStyle='rgba(121,255,220,.045)';for(let y=8;y<height;y+=7)twinCtx.fillRect(0,y,w,1)}updateCropTwinUI(s);requestAnimationFrame(renderCropTwin)}
 function updateCropTwinUI(s){
  const phase=s.time<.45?'PAST RECONSTRUCTION':s.time<.58?'CURRENT MODEL':'FUTURE SCENARIO',stage=s.crop==='apple'?(s.time<.25?'Flowering':s.time<.5?'Fruit set':s.time<.78?'Fruit enlargement':'Ripening'):vineyardStageState(s).label;
  cropTwinState.textContent=phase+' · '+cropTwinMode.value.toUpperCase();cropTwinStage.textContent=stage;
@@ -2123,7 +2125,7 @@ function updateAppleFactorSummary(s){
 appleFactorInputs.concat(vineyardFactorInputs).forEach(input=>input.addEventListener('change',()=>{ensureParametricTwin(input.options[input.selectedIndex].text);updateAppleFactorSummary(twinScenario())}));
 scenarioFactorInputs.forEach(input=>input.addEventListener('input',()=>ensureParametricTwin('Scenario factor')));
 cropTwinCrop.addEventListener('change',()=>{syncCropControlVisibility();syncCropMeshMode();updateAppleFactorSummary(twinScenario())});
-cropTwinPlay.addEventListener('click',()=>{ensureParametricTwin('Timeline animation');cancelAnimationFrame(twinAnimation);const step=()=>{cropTwinTime.value=Math.min(100,+cropTwinTime.value+.22);if(+cropTwinTime.value<100)twinAnimation=requestAnimationFrame(step)};twinAnimation=requestAnimationFrame(step)});
+cropTwinPlay.addEventListener('click',()=>{ensureParametricTwin('Timeline animation');cancelAnimationFrame(twinAnimation);let position=+cropTwinTime.value>=100?0:+cropTwinTime.value;const step=()=>{position=Math.min(100,position+.22);cropTwinTime.value=position;if(position<100)twinAnimation=requestAnimationFrame(step)};twinAnimation=requestAnimationFrame(step)});
 cropTwinPause.addEventListener('click',()=>cancelAnimationFrame(twinAnimation));
 cropTwinReset.addEventListener('click',()=>{twinYaw=-.45;twinPitch=-.15;twinZoom=1;cropTwinTime.value=50});
 twinCanvas.addEventListener('pointerdown',e=>{twinDragging=true;twinLastX=e.clientX;twinLastY=e.clientY;twinCanvas.setPointerCapture(e.pointerId)});
@@ -2139,5 +2141,223 @@ cropMeshFrame.addEventListener('load',()=>{cropTwinStageEl.classList.add('mesh-r
 cropMeshFrame.addEventListener('error',()=>{cropTwinStageEl.classList.add('mesh-failed');cropTwinStageEl.classList.remove('mesh-ready');cropMeshStatus.textContent='FALLBACK ACTIVE'});vineyardMeshFrame.addEventListener('load',()=>{if(cropTwinCrop.value==='vineyard'&&cropTwinMode.value==='realistic')cropMeshStatus.textContent=vineyardMeshFrame.dataset.resolved==='true'?'VINEYARD 3D MODEL LOADED':'VINEYARD MODEL LINK LOADED'});vineyardMeshFrame.addEventListener('error',()=>{if(cropTwinCrop.value==='vineyard'&&cropTwinMode.value==='realistic')cropMeshStatus.textContent='VINEYARD MODEL UNAVAILABLE · OPEN LINK'});
 cropTwinMode.addEventListener('change',()=>{syncCropMeshMode();updateAppleFactorSummary(twinScenario())});syncCropControlVisibility();syncCropMeshMode();updateAppleFactorSummary(twinScenario());
 </script>
+<script id="cropGLScript">
+/* LiDO2 WebGL crop twin: procedural apple tree and VSP grapevine row built with three.js.
+ * Geometry is generated from the same controls as the parametric twin (cultivar, rootstock,
+ * training system, tree age, vineyard cultivar/block/phenology, timeline and scenario).
+ * It is a representative model, not a scan of a LiDO, Laimburg or Punchbowl Haven plant. */
+(function(){
+ const THREE_URL='https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js';
+ const THREE_SRI='sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu';
+ const host=document.getElementById('cropTwinGL'),stageEl=host.closest('.twin3d-stage'),section=document.getElementById('crop3d');
+ const reduceMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let T=null,loading=null,failed=false,renderer=null,scene=null,camera=null,sun=null,content=null,sway=[],lastKey='',lastSize='';
+ const view={yaw:-.62,pitch:.3,zoom:1},DEFAULT_VIEW={yaw:-.62,pitch:.3,zoom:1};
+ let target=null,baseDist=6;
+
+ function loadThree(){
+  if(window.THREE)return Promise.resolve(window.THREE);
+  if(loading)return loading;
+  loading=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src=THREE_URL;sc.integrity=THREE_SRI;sc.crossOrigin='anonymous';sc.onload=()=>window.THREE?resolve(window.THREE):reject(new Error('three.js did not initialise'));sc.onerror=()=>reject(new Error('three.js could not be loaded'));document.head.appendChild(sc)});
+  return loading;
+ }
+ function fallback(reason){
+  failed=true;host.innerHTML='';stageEl.classList.remove('mode-webgl');
+  const opt=cropTwinMode.querySelector('option[value="webgl"]');if(opt){opt.disabled=true;opt.textContent='3D model (WebGL) · unavailable'}
+  cropTwinMode.value='architecture';if(typeof syncCropMeshMode==='function')syncCropMeshMode();
+  factorLinkNotice.className='factor-link warning';factorLinkNotice.innerHTML='<b>3D model unavailable</b> · '+reason+' Showing the parametric twin instead.';
+  cropMeshStatus.textContent='3D MODEL UNAVAILABLE · PARAMETRIC VIEW';stageEl.title=reason;
+ }
+ function init(){
+  T=window.THREE;
+  try{renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){fallback('WebGL is not available in this browser.');return}
+  renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+  renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+  host.appendChild(renderer.domElement);renderer.domElement.setAttribute('aria-label','Interactive 3D crop model');
+  scene=new T.Scene();scene.fog=new T.Fog(lin(0xd9e7ea),12,34);
+  camera=new T.PerspectiveCamera(38,1,.05,120);target=new T.Vector3(0,1.5,0);
+  scene.add(new T.HemisphereLight(0xdfefff,0x5b5a3c,.75));
+  sun=new T.DirectionalLight(0xfff4e0,1.25);sun.position.set(5,9,4);sun.castShadow=true;sun.shadow.bias=-.0005;
+  const sc=sun.shadow.camera;sc.left=-8;sc.right=8;sc.top=8;sc.bottom=-4;sc.near=1;sc.far=30;scene.add(sun);scene.add(sun.target);
+  bindControls(renderer.domElement);
+ }
+
+ /* ---------- helpers ---------- */
+ function rng(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return((s>>>0)%100000)/100000}}
+ const V=(x,y,z)=>new T.Vector3(x,y,z);
+ // merge many cylinder segments into one geometry (one draw call per plant)
+ function WoodBuilder(){const pos=[],nor=[];const up=V(0,1,0),q=new T.Quaternion(),m=new T.Matrix4();
+  return{seg(a,b,r1,r2,sides=7){const dir=b.clone().sub(a),len=dir.length();if(len<1e-4)return;const g=new T.CylinderGeometry(r2,r1,len,sides,1,false).toNonIndexed();q.setFromUnitVectors(up,dir.clone().normalize());m.compose(a.clone().add(b).multiplyScalar(.5),q,V(1,1,1));g.applyMatrix4(m);pos.push(...g.attributes.position.array);nor.push(...g.attributes.normal.array);g.dispose()},
+   build(mat){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(nor,3));const mesh=new T.Mesh(g,mat);mesh.castShadow=true;mesh.receiveShadow=true;return mesh}}}
+ function instanced(geo,mat,items,shadow=true){
+  if(!items.length)return null;const mesh=new T.InstancedMesh(geo,mat,items.length),m=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler();
+  items.forEach((it,i)=>{e.set(it.rx||0,it.ry||0,it.rz||0);q.setFromEuler(e);m.compose(it.p,q,V(it.s,it.s*(it.sy||1),it.s));mesh.setMatrixAt(i,m);if(it.c)mesh.setColorAt(i,it.c)});
+  mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;mesh.castShadow=shadow;mesh.receiveShadow=true;return mesh;
+ }
+ function appleLeafGeometry(){const s=new T.Shape();s.moveTo(0,0);s.bezierCurveTo(.42,.25,.38,.78,0,1);s.bezierCurveTo(-.38,.78,-.42,.25,0,0);const g=new T.ShapeGeometry(s,4);g.translate(0,0,0);return g}
+ function grapeLeafGeometry(){const s=new T.Shape(),pts=[[0,0],[.18,.12],[.46,.2],[.36,.38],[.5,.62],[.28,.62],[.24,.86],[.08,.74],[0,1],[-.08,.74],[-.24,.86],[-.28,.62],[-.5,.62],[-.36,.38],[-.46,.2],[-.18,.12]];s.moveTo(0,0);pts.slice(1).forEach(([x,y])=>s.lineTo(x,y));s.lineTo(0,0);return new T.ShapeGeometry(s)}
+ const lin=c=>new T.Color(c).convertSRGBToLinear();
+ const mix=(a,b,t)=>new T.Color(a).lerp(new T.Color(b),Math.max(0,Math.min(1,t))).convertSRGBToLinear();
+ function leafColor(stress,r,autumn=0){return new T.Color().setHSL(.27-stress*.13-autumn*.12+(r-.5)*.035,.55-stress*.15,.24+(r-.5)*.08+stress*.07).convertSRGBToLinear()}
+ function detail(){return({low:.45,medium:1,high:1.7})[cropTwinDetail.value]||1}
+
+ /* ---------- ground and trellis ---------- */
+ function ground(group,slope,stripColor,rowZs){
+  const g=new T.PlaneGeometry(240,240,1,1);g.rotateX(-Math.PI/2);const grass=new T.Mesh(g,new T.MeshStandardMaterial({color:lin(0x6f8f45),roughness:1}));grass.receiveShadow=true;grass.rotation.z=0;grass.position.y=-.002;
+  if(slope){grass.rotation.order='YXZ'}
+  const tilt=new T.Group();tilt.rotation.z=Math.atan(slope);tilt.add(grass);
+  rowZs.forEach(z=>{const s=new T.Mesh(new T.PlaneGeometry(40,.9).rotateX(-Math.PI/2),new T.MeshStandardMaterial({color:lin(stripColor),roughness:1}));s.position.set(0,.002,z);s.receiveShadow=true;tilt.add(s)});
+  group.add(tilt);
+ }
+ function trellis(group,{x0,x1,heights,z=0,slope=0,posts,postH,pairs=[]}){
+  const wood=WoodBuilder(),wire=WoodBuilder(),y=x=>x*slope;
+  posts.forEach(x=>wood.seg(V(x,y(x)-.05,z),V(x,y(x)+postH,z),.045,.04,8));
+  heights.forEach(h=>wire.seg(V(x0,y(x0)+h,z),V(x1,y(x1)+h,z),.003,.003,4));
+  pairs.forEach(h=>[-.13,.13].forEach(dz=>wire.seg(V(x0,y(x0)+h,z+dz),V(x1,y(x1)+h,z+dz),.003,.003,4)));
+  group.add(wood.build(new T.MeshStandardMaterial({color:lin(0x8b7f70),roughness:.85})));
+  const w=wire.build(new T.MeshStandardMaterial({color:lin(0xb8c2c4),metalness:.6,roughness:.4}));w.castShadow=false;group.add(w);
+ }
+
+ /* ---------- apple tree ---------- */
+ function appleStage(t){return t<.25?'flower':t<.5?'set':t<.78?'enlarge':'ripen'}
+ function appleTree(s,seed,detailF,mats){
+  const sys=APPLE_TRAINING_SYSTEMS[appleTwinTraining.value],root=APPLE_ROOTSTOCKS[appleTwinRootstock.value],age=APPLE_AGES[appleTwinAge.value],cv=APPLE_CULTIVARS[appleTwinCultivar.value];
+  const r=rng(seed),scale=age.growth*root.vigor*(.76+.24*s.growth),H=sys.height*scale,stress=s.stress/100,stage=appleStage(s.time),nursery=appleTwinAge.value==='nursery';
+  const trunkR=.012+.045*root.trunk*age.growth,wood=WoodBuilder(),leaves=[],fruit=[],flowers=[],g=new T.Group();
+  const leaders=[];
+  if(sys.leaders===2){const fork=.55*Math.min(1,scale+.2);wood.seg(V(0,0,0),V(0,fork,0),trunkR*1.15,trunkR);[-1,1].forEach(side=>{const pts=[V(0,fork,0),V(side*.22,fork+(H-fork)*.35,0),V(side*.34,H,0)];for(let i=0;i<2;i++)wood.seg(pts[i],pts[i+1],trunkR*(i?.55:.8),trunkR*(i?.18:.55));leaders.push({pts,from:fork})})}
+  else{const pts=[];for(let i=0;i<=6;i++){const h=H*i/6;pts.push(V((r()-.5)*.04*(i?1:0),h,(r()-.5)*.04*(i?1:0)))}for(let i=0;i<6;i++)wood.seg(pts[i],pts[i+1],trunkR*(1-i/6*.85)*1.1,trunkR*(1-(i+1)/6*.85)*1.1);leaders.push({pts,from:0})}
+  const leaderAt=(L,h)=>{const pts=L.pts,top=pts[pts.length-1].y,bot=pts[0].y,t=Math.max(0,Math.min(.999,(h-bot)/(top-bot)))*(pts.length-1),i=Math.floor(t);return pts[i].clone().lerp(pts[i+1],t-i)};
+  const nBranches=Math.max(4,Math.round(sys.branches*age.branchFactor*(nursery?.85:1))),planar=sys.leaders===2||appleTwinTraining.value==='super';
+  const fruitPerBranch=age.fruitLoad*(stage==='flower'?0:6.5)*(.65+.35*s.growth)*(1-stress*.25),flowerPerBranch=stage==='flower'?(nursery?1.5:7):0;
+  const fruitR=stage==='set'?.014:stage==='enlarge'?.016+.024*Math.min(1,(s.time-.5)/.28):.04*(1-stress*.2),ripeness=Math.max(0,Math.min(1,(s.time-.55)/.33));
+  leaders.forEach((L,li)=>{
+   const count=Math.round(nBranches/leaders.length),start=Math.max(L.from+.15,.5*Math.min(1,scale+.3)),span=Math.max(.2,H*.92-start);
+   for(let i=0;i<count;i++){
+    const f=i/Math.max(1,count-1),h=start+span*f,base=leaderAt(L,h),taper=Math.pow(1-(h/H),.75);
+    let az=i*2.39996+li*1.3+r()*.4;if(planar)az=(i%2?0:Math.PI)+(r()-.5)*.5;
+    const len=(.12+sys.width*taper*(.75+r()*.45))*(nursery?.55:1)*Math.sqrt(age.growth),dir=V(Math.cos(az),0,Math.sin(az));
+    const droop=.12+age.fruitLoad*.25+stress*.1,mid=base.clone().add(dir.clone().multiplyScalar(len*.5)).add(V(0,len*.1,0)),end=base.clone().add(dir.clone().multiplyScalar(len)).add(V(0,-len*droop+len*.05,0));
+    const br=Math.max(.004,trunkR*.42*taper+.003);wood.seg(base,mid,br,br*.7,5);wood.seg(mid,end,br*.7,br*.25,5);
+    const nLeaves=Math.round((26+len*85)*detailF*(.55+.45*s.growth));
+    for(let k=0;k<nLeaves;k++){const t=.15+r()*.85,p=t<.5?base.clone().lerp(mid,t*2):mid.clone().lerp(end,(t-.5)*2);p.add(V((r()-.5)*.26,(r()-.35)*.2,(r()-.5)*.26));const sz=(.07+r()*.04)*(.6+.4*s.growth);leaves.push({p,s:sz,rx:r()*6.28,ry:r()*6.28,rz:r()*6.28,c:leafColor(stress,r())})}
+    const nf=Math.floor(fruitPerBranch*(.5+r())*Math.min(1,len/.5+.3));
+    for(let k=0;k<nf;k++){const t=.3+r()*.65,p=(t<.5?base.clone().lerp(mid,t*2):mid.clone().lerp(end,(t-.5)*2)).add(V((r()-.5)*.08,-fruitR*1.6-r()*.05,(r()-.5)*.08));const blush=cv.secondary&&appleTwinCultivar.value==='honeycrisp'?r()*.5:0;fruit.push({p,s:fruitR*(.85+r()*.3),sy:.92,c:mix('#9bbf4e',mix(cv.color,cv.secondary,blush),ripeness*(.75+r()*.25))})}
+    const nfl=Math.floor(flowerPerBranch*(.5+r()));
+    for(let k=0;k<nfl;k++){const t=.2+r()*.8,p=(t<.5?base.clone().lerp(mid,t*2):mid.clone().lerp(end,(t-.5)*2)).add(V((r()-.5)*.1,.02+r()*.05,(r()-.5)*.1));flowers.push({p,s:.018+r()*.01,c:mix('#ffffff','#f6b6c8',r()*.6)})}
+   }
+   // leaves around the leader top
+   const top=L.pts[L.pts.length-1];const nTop=Math.round(110*detailF*(.6+.4*s.growth));
+   for(let k=0;k<nTop;k++){const p=leaderAt(L,H*(.55+r()*.45)).add(V((r()-.5)*.25,(r()-.5)*.1,(r()-.5)*.25));leaders.length&&leaves.push({p,s:(.05+r()*.03)*(.55+.45*s.growth),rx:r()*6.28,ry:r()*6.28,rz:r()*6.28,c:leafColor(stress,r())})}
+  });
+  g.add(wood.build(mats.bark));
+  [instanced(mats.appleLeafGeo,mats.leaf,leaves),instanced(mats.sphere,mats.fruit,fruit),instanced(mats.blossomGeo,mats.blossom,flowers,false)].forEach(m=>m&&g.add(m));
+  const foliage=g.children[1];if(foliage)sway.push({obj:foliage,amp:.012,phase:seed%7});
+  return{group:g,H,leaves:leaves.length,fruit:fruit.length,flowers:flowers.length};
+ }
+ function buildApple(s){
+  const sys=APPLE_TRAINING_SYSTEMS[appleTwinTraining.value],d=detail(),mats=materials(),root=new T.Group();
+  ground(root,0,0x6e5a44,[0,-sys.rowSpacing,sys.rowSpacing]);
+  const xs=[-sys.spacing,0,sys.spacing];let center=null;
+  xs.forEach((x,i)=>{const t=appleTree(s,101+i*37,i===1?d:d*.7,mats);t.group.position.x=x;root.add(t.group);if(i===1)center=t});
+  const needsTrellis=appleTwinTraining.value!=='slender',postX=sys.spacing*1.5+.35;
+  if(needsTrellis)trellis(root,{x0:-postX,x1:postX,heights:[.8,1.5,2.2,sys.height].filter(h=>h<=sys.height+.01),posts:[-postX,postX],postH:sys.height+.3});
+  else{const st=WoodBuilder();xs.forEach(x=>st.seg(V(x+.06,0,0),V(x+.06,2.3,0),.012,.012,6));root.add(st.build(mats.post))}
+  if(d>=1){const back=-sys.rowSpacing;[-2,-1,0,1,2].forEach((k,i)=>{const t=appleTree(s,500+i*13,.35,mats);t.group.position.set(k*sys.spacing,0,back);root.add(t.group)})}
+  target.set(0,Math.max(1,center.H*.5),0);baseDist=Math.max(5.2,center.H*1.85+2.2);
+  return{root,summary:'Apple · '+APPLE_CULTIVARS[appleTwinCultivar.value].label+' · '+APPLE_ROOTSTOCKS[appleTwinRootstock.value].label+' · '+sys.label+' · '+APPLE_AGES[appleTwinAge.value].label,stats:center}
+ }
+
+ /* ---------- grapevine (VSP) ---------- */
+ function vineGrowth(stageKey){return({budbreak:.1,flowering:.55,berry:.85,veraison:1,ripening:1})[stageKey]}
+ function grapevine(s,x,seed,detailF,mats,slope){
+  const r=rng(seed),cv=VINEYARD_CULTIVARS[vineyardTwinCultivar.value],stage=vineyardStageState(s),stress=s.stress/100,y0=x*slope;
+  const wood=WoodBuilder(),leaves=[],berries=[],g=new T.Group(),grow=vineGrowth(stage.key)*(.72+.28*s.growth)*(1-stress*.18),cordonY=.8;
+  const tr=[V(x,y0,0),V(x+(r()-.5)*.05,y0+.3,(r()-.5)*.04),V(x+(r()-.5)*.06,y0+.58,(r()-.5)*.04),V(x,y0+cordonY-.02,0)];
+  for(let i=0;i<3;i++)wood.seg(tr[i],tr[i+1],.034-i*.004,.03-i*.004,7);
+  const arm=[-1,1].map(side=>{const a=V(x,y0+cordonY,0),b=V(x+side*.25,y0+side*.25*slope+cordonY+.01,0),c=V(x+side*.48,y0+side*.48*slope+cordonY,0);wood.seg(tr[3],a,.026,.024,6);wood.seg(a,b,.022,.019,6);wood.seg(b,c,.019,.012,6);return[a,b,c]});
+  const shootsPerArm=Math.max(3,Math.round(4*Math.sqrt(detailF))),leafStep=stage.key==='budbreak'?.05:.075,ripe=stage.key==='ripening'?1:stage.key==='veraison'?.55:0;
+  arm.forEach((pts,ai)=>{for(let i=0;i<shootsPerArm;i++){
+   const t=(i+.5)/shootsPerArm,base=pts[0].clone().lerp(pts[2],t),len=.12+1.0*grow*(.8+r()*.35),lean=(r()-.5)*.12;
+   const top=base.clone().add(V(lean*.5,len,(r()-.5)*.1)),mid=base.clone().add(V(lean*.25,len*.55,(r()-.5)*.08));
+   wood.seg(base,mid,.006,.005,4);wood.seg(mid,top,.005,.003,4);
+   const nl=Math.max(1,Math.round(len/leafStep*Math.min(1.2,detailF)));
+   for(let k=0;k<nl;k++){const f=(k+1)/nl,p=(f<.55?base.clone().lerp(mid,f/.55):mid.clone().lerp(top,(f-.55)/.45)).add(V((r()-.5)*.1,(r()-.5)*.04,(k%2?.09:-.09)+(r()-.5)*.08));const sz=(stage.key==='budbreak'?.04:.12+r()*.06)*(1-stress*.15);leaves.push({p,s:sz,rx:-1.2+(r()-.5)*.8,ry:(k%2?0:Math.PI)+(r()-.5)*.8,rz:(r()-.5)*.6,c:leafColor(stress,r(),stage.key==='ripening'?r()*.35:0)})}
+   if(stage.key!=='budbreak'&&i%2===0){
+    const ct=V(base.x+(r()-.5)*.05,base.y-.06,(r()-.5)*.08),rows=stage.key==='flowering'?5:7,br=stage.key==='flowering'?.0045:stage.key==='berry'?.0075:.009;
+    for(let rI=0;rI<rows;rI++){const ring=Math.max(1,Math.round((rows-rI)*1.6*Math.min(1,detailF+.2))),rad=(rows-rI)*br*1.05;
+     for(let k=0;k<ring;k++){const a=k/ring*6.283+rI*.6+r()*.3,p=ct.clone().add(V(Math.cos(a)*rad,-rI*br*1.7,Math.sin(a)*rad));const isRipe=r()<ripe;
+      berries.push({p,s:br*(.85+r()*.3),c:stage.key==='flowering'?mix('#c9d58e','#e6e2a8',r()):isRipe?mix(cv.ripe,cv.berry,r()*.35):mix('#8fb05a','#a9c46a',r())})}}
+   }
+  }});
+  g.add(wood.build(mats.vineBark));
+  [instanced(mats.grapeLeafGeo,mats.leaf,leaves),instanced(mats.sphere,mats.berry,berries)].forEach(m=>m&&g.add(m));
+  if(g.children[1])sway.push({obj:g.children[1],amp:.01,phase:seed%5});
+  return{group:g,leaves:leaves.length,berries:berries.length};
+ }
+ function buildVineyard(s){
+  const block=VINEYARD_BLOCKS[vineyardTwinBlock.value],slope=block.tilt*.35,d=detail(),mats=materials(),root=new T.Group();
+  ground(root,slope,0x6b5843,[0,-2.2,2.2]);
+  const xs=[-2,-1,0,1,2];let stats={leaves:0,berries:0};
+  xs.forEach((x,i)=>{const v=grapevine(s,x,211+i*31,x===0?d:d*.75,mats,slope);root.add(v.group);stats.leaves+=v.leaves;stats.berries+=v.berries});
+  trellis(root,{x0:-2.7,x1:2.7,heights:[.8,1.85],pairs:[1.15,1.5],posts:[-2.7,0,2.7],postH:1.95,slope});
+  if(d>=1){const back=new T.Group();[-2,-1,0,1,2].forEach((x,i)=>{const v=grapevine(s,x,800+i*17,.35,mats,slope);back.add(v.group)});trellis(back,{x0:-2.7,x1:2.7,heights:[.8,1.85],pairs:[1.15,1.5],posts:[-2.7,0,2.7],postH:1.95,slope});back.position.z=-2.2;root.add(back)}
+  target.set(0,1.05,0);baseDist=5.6;
+  const st=vineyardStageState(s);
+  return{root,summary:'Vineyard · '+VINEYARD_CULTIVARS[vineyardTwinCultivar.value].label+' · '+block.label+' · '+st.label,stats}
+ }
+
+ let matCache=null;
+ function materials(){
+  if(matCache)return matCache;
+  const leaf=new T.MeshStandardMaterial({color:0xffffff,roughness:.75,side:T.DoubleSide});
+  matCache={leaf,bark:new T.MeshStandardMaterial({color:lin(0x6e5440),roughness:.95}),vineBark:new T.MeshStandardMaterial({color:lin(0x5b4331),roughness:1}),post:new T.MeshStandardMaterial({color:lin(0x8b7f70),roughness:.85}),
+   fruit:new T.MeshStandardMaterial({color:0xffffff,roughness:.42,metalness:0}),berry:new T.MeshStandardMaterial({color:0xffffff,roughness:.32,metalness:0}),blossom:new T.MeshStandardMaterial({color:0xffffff,roughness:.8,side:T.DoubleSide}),
+   sphere:new T.SphereGeometry(1,12,10),appleLeafGeo:appleLeafGeometry(),grapeLeafGeo:grapeLeafGeometry(),blossomGeo:new T.CircleGeometry(1,5)};
+  return matCache;
+ }
+ function disposeContent(){if(!content)return;content.traverse(o=>{if(o.geometry&&!Object.values(matCache||{}).includes(o.geometry))o.geometry.dispose()});scene.remove(content);content=null;sway=[]}
+
+ function structuralKey(s){
+  const apple=s.crop==='apple';
+  return[s.crop,cropTwinDetail.value,Math.round(s.growth*24),Math.round(s.stress/7),
+   apple?[appleTwinCultivar.value,appleTwinRootstock.value,appleTwinTraining.value,appleTwinAge.value,appleStage(s.time),Math.round(s.time*30)].join(','):[vineyardTwinCultivar.value,vineyardTwinBlock.value,vineyardStageState(s).key].join(',')].join('|');
+ }
+ function rebuild(s){
+  const t0=performance.now();disposeContent();const built=s.crop==='apple'?buildApple(s):buildVineyard(s);content=built.root;scene.add(content);
+  const hi=cropTwinDetail.value;renderer.shadowMap.enabled=hi!=='low';sun.shadow.mapSize.set(hi==='high'?2048:1024,hi==='high'?2048:1024);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
+  cropMeshStatus.textContent='WEBGL 3D · GENERATED MODEL';
+  host.dataset.summary=built.summary;host.dataset.buildMs=Math.round(performance.now()-t0);
+ }
+ function resize(){const w=host.clientWidth||600,h=host.clientHeight||560,key=w+'x'+h;if(key===lastSize)return;lastSize=key;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+ function placeCamera(){const d=baseDist/view.zoom,cp=Math.cos(view.pitch);camera.position.set(target.x+d*cp*Math.sin(view.yaw),target.y+d*Math.sin(view.pitch),target.z+d*cp*Math.cos(view.yaw));camera.lookAt(target);sun.target.position.copy(target)}
+
+ function bindControls(el){
+  let drag=null;const pts=new Map();
+  el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});drag={x:e.clientX,y:e.clientY,dist:null}});
+  el.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   if(pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(drag.dist)view.zoom=Math.max(.45,Math.min(3.2,view.zoom*d/drag.dist));drag.dist=d;return}
+   view.yaw-=(e.clientX-drag.x)*.008;view.pitch=Math.max(.02,Math.min(1.35,view.pitch+(e.clientY-drag.y)*.006));drag.x=e.clientX;drag.y=e.clientY});
+  const end=e=>{pts.delete(e.pointerId);if(!pts.size)drag=null;else if(drag)drag.dist=null};el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+  el.addEventListener('wheel',e=>{e.preventDefault();view.zoom=Math.max(.45,Math.min(3.2,view.zoom*(e.deltaY>0?.92:1.08)))},{passive:false});
+  el.addEventListener('dblclick',()=>Object.assign(view,DEFAULT_VIEW));
+  cropTwinReset.addEventListener('click',()=>Object.assign(view,DEFAULT_VIEW));
+ }
+
+ window.cropGL={
+  frame(s,t){
+   if(failed)return false;
+   if(!renderer){if(!T&&!loading){loadThree().then(init).catch(err=>fallback('The 3D library could not be loaded ('+err.message+').'))}return true}
+   if(!section.classList.contains('active'))return true;
+   resize();const key=structuralKey(s);if(key!==lastKey){lastKey=key;rebuild(s)}
+   if(!reduceMotion)sway.forEach(w=>{w.obj.rotation.z=Math.sin(t*.0011+w.phase)*w.amp;w.obj.rotation.x=Math.sin(t*.0008+w.phase*1.7)*w.amp*.6});
+   if(cropMeshStatus.textContent!=='WEBGL 3D · GENERATED MODEL')cropMeshStatus.textContent='WEBGL 3D · GENERATED MODEL';
+   placeCamera();renderer.render(scene,camera);return true;
+  },
+  get info(){return{ready:!!renderer,failed,summary:host.dataset.summary||'',calls:renderer?renderer.info.render.calls:0,buildMs:+(host.dataset.buildMs||0),triangles:renderer?renderer.info.render.triangles:0}}
+ };
+})();
+
+</script><!-- /cropGLScript -->
 </body>
 </html>
