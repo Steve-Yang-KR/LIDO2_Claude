@@ -132,6 +132,112 @@ button,input,select{font:inherit}
 .phac-mode {grid-template-columns:repeat(3,minmax(0,1fr))}
 .phac-mode button {min-width:0;overflow-wrap:anywhere;padding-inline:5px}
 @media(max-width:1100px){.phac-layout{grid-template-columns:minmax(0,1fr)}}
+/* PHAC UI refresh: one readable column of controls, no nested scrolling, 12px minimum text. */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#phac .phac-hero{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:stretch;padding:24px;gap:18px}
+#phac .phac-hero h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1}
+#phac .phac-hero p{font-size:15px;max-width:62ch}
+.phac-hero-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:16px}
+.phac-hero-links span{font-size:12px;opacity:.78}
+.phac-terrain-link{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;background:#ffd23f;color:#1b1a10;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.phac-terrain-link:hover{background:#ffe07a}
+.phac-terrain-link:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#phac .phac-source{align-content:center}
+#phac .phac-source small{font-size:12px}
+#phac .phac-layout{grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start}
+.phac-side{display:grid;gap:14px;align-content:start;min-width:0}
+#phac .phac-controls{gap:14px}
+#phac .phac-controls h3{margin:0 0 4px}
+#phac .phac-controls label{font-size:13px;font-weight:700;color:var(--ink,#18332b)}
+#phac .phac-controls label output{float:right;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+/* segmented soil-view switch */
+#phac .phac-mode{display:flex;gap:0;padding:4px;border-radius:12px;background:#eef4f0;border:1px solid var(--line)}
+#phac .phac-mode button{flex:1 1 0;min-height:40px;padding:0 6px;border:0;border-radius:9px;background:transparent;font-size:13px;font-weight:700;color:#2f4d43;white-space:nowrap;overflow-wrap:normal}
+#phac .phac-mode button:hover{background:#ffffffb3}
+#phac .phac-mode button.active{background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(28,122,85,.28)}
+#phac .phac-mode button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#phac input[type=range]:disabled{opacity:.45}
+#phac .phac-dose{display:grid;gap:2px}
+#phac .phac-dose small{font-size:12px;color:var(--muted)}
+#phac .phac-dose b{font-size:26px;font-variant-numeric:tabular-nums}
+#phac .phac-dose .muted{font-size:12px;line-height:1.45}
+#phac .phac-warning{font-size:12.5px;line-height:1.5}
+/* scenario-controls card */
+#phac .phac-scenario-control-box{border-top:0;padding-top:0}
+#phac .phac-scenario-control-box>summary{list-style:none;padding:2px 0}
+#phac .phac-scenario-control-box>summary::-webkit-details-marker{display:none}
+#phac .phac-scenario-control-box>summary b{font-size:17px}
+#phac .phac-scenario-control-box>summary small{font-size:12px}
+#phac .phac-scenario-control-box #phacScenarioControls{max-height:none;overflow:visible;padding-right:0}
+#phac .phac-scenario-control-box .presetbar{display:flex;flex-wrap:wrap;gap:6px}
+#phac .phac-scenario-control-box .presetbar button{font-size:12.5px;min-height:34px}
+#phac .control-group{background:transparent}
+#phac .control-group h4{font-size:15px;margin:0}
+#phac .control-row label{font-size:12.5px;font-weight:700}
+#phac .control-row output{font-size:12.5px;font-variant-numeric:tabular-nums}
+.phac-footnote{font-size:12px;margin:10px 0 0;line-height:1.45}
+.phac-weather-box{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:#f8fbf9}
+.phac-weather-box>summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 12px;list-style:none}
+.phac-weather-box>summary::-webkit-details-marker{display:none}
+.phac-weather-box>summary::after{content:"+";font-weight:800;color:var(--accent);font-size:18px;line-height:1}
+.phac-weather-box[open]>summary::after{content:"−"}
+.phac-weather-box>summary small{color:var(--muted);font-size:12px;margin-left:auto}
+#phacWeather{border:0;padding:0 12px 12px;display:grid;gap:9px}
+#phacWeather label{display:grid;gap:5px;font-size:12.5px;font-weight:700}
+#phacWeather input[type=date],#phacWeather select{min-height:38px;padding:0 9px;border:1px solid var(--line);border-radius:9px;background:#fff;font:inherit;font-size:13px}
+#phacWeather input[type=file]{font-size:12.5px}
+#phacWeather input[type=file]::file-selector-button{margin-right:8px;padding:7px 11px;border:1px solid var(--accent);border-radius:8px;background:#fff;color:var(--accent);font-weight:700;cursor:pointer}
+#phacWeather .muted{font-size:12px;line-height:1.5;margin:0}
+#phacWeather .presetbar{display:flex;flex-wrap:wrap;gap:6px}
+/* soil card */
+#phac .phac-kpi small{font-size:11.5px;letter-spacing:0;text-transform:none;font-weight:700}
+#phac .phac-kpi b{font-size:24px;font-variant-numeric:tabular-nums}
+#phac .phac-table{min-width:640px;border-spacing:0 6px}
+#phac .phac-table th{font-size:12px;font-weight:700}
+#phac .phac-table td{font-size:13px;padding:9px 8px;font-variant-numeric:tabular-nums}
+#phac .phac-table td:first-child{font-weight:700}
+#phac .phac-table td small{font-size:11.5px;color:var(--muted);font-weight:500}
+#phac .phac-table td:nth-child(n+2):nth-child(-n+4){text-align:right}
+#phac .phac-table th:nth-child(n+2):nth-child(-n+4){text-align:right}
+#phac .soil-status{font-size:11px;padding:4px 8px}
+.soil-range{position:relative;height:10px;min-width:110px;border-radius:999px;background:#e5ece8}
+.soil-range i{position:absolute;top:0;bottom:0;border-radius:999px;background:#bfe3cf}
+.soil-range b{position:absolute;top:50%;width:14px;height:14px;margin-left:-7px;transform:translateY(-50%);border-radius:50%;border:2px solid #fff;background:var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.25);transition:left .35s}
+.soil-range b.low{background:#315f87}.soil-range b.high{background:#b77b1d}
+#phac .phac-action small{font-size:12px}
+#phac .phac-action b{font-size:14px}
+#phac .phac-action span{font-size:12.5px;line-height:1.45}
+#phac .phac-model-note{font-size:12.5px;line-height:1.55}
+/* KPI rows */
+.phac-row-title{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 8px;font-size:14px}
+#phac .phac-results{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:0}
+#phac .phac-results .result{padding:10px 11px}
+#phac .phac-results .result small{display:block;font-size:12px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#phac .phac-results .result b{font-size:22px;font-variant-numeric:tabular-nums}
+#phac .phac-results-base .result{background:transparent;border-style:dashed}
+#phac .phac-results-base .result b{font-size:18px;color:#4d665d}
+#phac .comparison-table th,#phac .comparison-table td{font-size:13px}
+.phac-opt-form{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin-top:10px}
+.phac-opt-form label{display:grid;gap:5px;font-size:12.5px;font-weight:700}
+.phac-opt-form input{width:120px;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:14px;background:#fff}
+.phac-opt-form .primary{min-height:40px}
+#phac .phac-table{min-width:0;table-layout:auto}
+#phac .phac-table td:first-child{min-width:120px}
+#phac .phac-table td,#phac .phac-table th{white-space:nowrap}
+#phac .phac-table td:first-child{white-space:normal}
+#phac .soil-range{min-width:80px}
+#phac .phac-results{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:1500px){#phac .phac-results{grid-template-columns:repeat(6,minmax(0,1fr))}}
+#phac .phac-group>summary{list-style:none;cursor:pointer;padding:2px 0}
+#phac .phac-group>summary::-webkit-details-marker{display:none}
+#phac .phac-group>summary h4{gap:8px}
+#phac .phac-group>summary h4::before{content:"▸";color:var(--accent);font-size:12px;margin-right:2px;transition:transform .2s}
+#phac .phac-group[open]>summary h4::before{transform:rotate(90deg)}
+#phac .phac-group>summary h4{justify-content:flex-start}#phac .phac-group>summary h4 .badge{margin-left:auto;white-space:nowrap;flex:none}
+#phac .phac-group:first-of-type{border-top:0;padding-top:0;margin-top:0}
+@media(max-width:1100px){#phac .phac-layout{grid-template-columns:minmax(0,1fr)}#phac .phac-results{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){#phac .phac-hero{grid-template-columns:minmax(0,1fr)}#phac .phac-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#phac .phac-results{grid-template-columns:repeat(2,minmax(0,1fr))}#phac .phac-actions{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.soil-range b{transition:none}}
 </style>
 </head>
 <body>
@@ -236,22 +342,25 @@ button,input,select{font:inherit}
 
   <section id="phac" class="view">
     <div class="phac-hero">
-      <div><span class="badge">PHAC · measured soil baseline</span><h2>Punchbowl Haven Soil Scenario Lab</h2><p>Apply the June 2026 parcel 1004 soil test to a transparent treatment model and compare the measured baseline with the expected response to dolomitic lime.</p></div>
+      <div><span class="badge">PHAC · measured soil baseline</span><h2>Punchbowl Haven Soil Scenario Lab</h2><p>Apply the June 2026 parcel 1004 soil test to a transparent treatment model and compare the measured baseline with the expected response to dolomitic lime.</p><div class="phac-hero-links"><a class="phac-terrain-link" href="https://claude.ai/artifact/6hM9ZJTTWfz3Z1uQLL73ZJ" target="_blank" rel="noopener">Open 3D terrain analysis <span aria-hidden="true">↗</span></a><span>Punchbowl Haven parcel terrain and boundaries · opens in a new tab</span></div></div>
       <div class="phac-source"><div><small>Field</small><b>Hyeon-ri 1004 · 10,705 m²</b></div><div><small>Crop prescription</small><b>Apple · years 1-4</b></div><div><small>Sample / issue date</small><b>16 June 2026</b></div></div>
     </div>
     <div class="phac-layout">
+      <div class="phac-side">
       <div class="card phac-controls">
         <div><h3>Soil treatment controls</h3><p class="muted">Compare the measured field with a modelled amendment response.</p></div>
-        <div class="phac-mode"><button data-phac-mode="neutral">Scenario controls only</button><button class="active" data-phac-mode="current">Current soil</button><button data-phac-mode="lime">After dolomitic lime</button></div>
+        <div class="phac-mode" role="group" aria-label="Soil view"><button data-phac-mode="neutral" title="Scenario controls only">Scenario only</button><button class="active" data-phac-mode="current" title="Current measured soil">Current soil</button><button data-phac-mode="lime" title="After dolomitic lime">After lime</button></div>
         <label>Application rate <output id="phacRateOut">100%</output><input type="range" id="phacRate" min="0" max="120" value="100" step="5"></label>
         <label>Reaction period <output id="phacMonthsOut">6 months</output><input type="range" id="phacMonths" min="1" max="12" value="6" step="1"></label>
         <div class="phac-dose"><small>Modelled field application</small><b id="phacDose">1,068 kg</b><span class="muted">Prescription value for 10,705 m². The report also shows 1,210 kg parenthetically.</span></div>
         <div class="phac-warning" id="phacWarning"><b>Important:</b> Projected values are planning estimates, not measured outcomes. Incorporate evenly and confirm with a follow-up soil test before additional liming.</div>
+      </div>
+      <div class="card phac-controls phac-scenario-card">
         <details class="phac-scenario-control-box" open>
           <summary><b>Scenario controls</b><small>Environment → field → market assumptions</small></summary>
           <div class="phac-control-toolbar"><span class="badge" id="phacActiveScenario">Standard baseline</span><button class="primary" id="resetPhacScenario" type="button">Reset</button></div>
           <div class="presetbar" style="margin-top:9px"><button data-phac-preset="heat">Heat wave</button><button data-phac-preset="wet">Wet disease period</button><button data-phac-preset="delay">Harvest/logistics delay</button><button data-phac-preset="efficient">Resource-efficient</button><button data-phac-preset="thinning">Flower thinning window</button></div>
-          <fieldset id="phacWeather"><legend>Haean historical weather</legend>
+          <details class="phac-weather-box"><summary><b>Haean historical weather</b><small>Optional · load .xlsx or .csv</small></summary><fieldset id="phacWeather"><legend class="sr-only">Haean historical weather</legend>
 <label>Load weather files (.xlsx or .csv)<input id="phacWeatherFiles" type="file" accept=".xlsx,.csv" multiple></label>
 <label>Source<select id="phacWeatherSource" disabled></select></label>
 <label>Start date<input id="phacWeatherDate" type="date" disabled></label>
@@ -260,10 +369,11 @@ button,input,select{font:inherit}
 <p class="muted" id="phacWeatherStatus" role="status">Files are read in this browser and are not uploaded.</p>
 <div id="phacWeatherData" hidden></div>
 <p class="muted">Apply weather averages available daily inputs over the selected period (rainfall is mm/day). Temperature anomaly and the solar index use the selected file’s calendar-month averages as references, not climate normals. The current KPI model uses temperature anomaly, humidity, VPD and soil moisture; rainfall, radiation and wind update controls but do not independently change KPIs.</p>
-</fieldset>
+</fieldset></details>
           <div id="phacScenarioControls"></div>
-          <p class="muted" style="font-size:9px;margin:8px 0 0">Soil EC is controlled by the measured or projected PHAC soil profile. Other controls are independent from the original Scenario Lab.</p>
+          <p class="muted phac-footnote">Soil EC is controlled by the measured or projected PHAC soil profile. Other controls are independent from the original Scenario Lab.</p>
         </details>
+      </div>
       </div>
       <div>
         <div class="card">
@@ -275,8 +385,8 @@ button,input,select{font:inherit}
         </div>
         <div class="card" style="margin-top:13px">
           <div class="section-head"><div><h3>PHAC soil impact on orchard KPIs</h3><p class="muted">The same six KPI outputs used in Scenario Lab, isolated here for Punchbowl Haven soil treatment analysis.</p></div><span class="badge" id="phacKpiMode">MEASURED BASELINE</span></div>
-          <h4 style="margin:10px 0 7px">Scenario-controls baseline <span class="badge" id="phacBaselineLabel">Standard baseline · neutral soil</span></h4>
-          <div class="results">
+          <h4 class="phac-row-title">Scenario-controls baseline <span class="badge" id="phacBaselineLabel">Standard baseline · neutral soil</span></h4>
+          <div class="results phac-results phac-results-base">
             <div class="result"><small>Crop quality</small><b id="phacBaseQuality">84</b></div>
             <div class="result"><small>Yield index</small><b id="phacBaseYield">98</b></div>
             <div class="result"><small>Water efficiency</small><b id="phacBaseWater">96%</b></div>
@@ -284,8 +394,8 @@ button,input,select{font:inherit}
             <div class="result"><small>Gross value index</small><b id="phacBaseValue">91</b></div>
             <div class="result"><small>Confidence</small><b id="phacBaseConfidence">0.76</b></div>
           </div>
-          <h4 style="margin:13px 0 7px">Selected PHAC soil profile</h4>
-          <div class="results">
+          <h4 class="phac-row-title">Selected PHAC soil profile</h4>
+          <div class="results phac-results">
             <div class="result"><small>Crop quality</small><b id="phacImpactQuality">79</b></div>
             <div class="result"><small>Yield index</small><b id="phacImpactYield">92</b></div>
             <div class="result"><small>Water efficiency</small><b id="phacImpactWater">95%</b></div>
@@ -298,12 +408,14 @@ button,input,select{font:inherit}
             <div class="comparison-head"><b>Measured soil vs treatment scenario</b><span id="phacImpactMeta">Baseline: Hyeon-ri 1004 soil test</span></div>
             <table class="comparison-table"><thead><tr><th>KPI</th><th>Scenario baseline</th><th>Measured soil</th><th id="phacImpactCurrentHead">Current view</th><th>Soil Δ</th><th>Treatment Δ</th></tr></thead><tbody id="phacImpactBody"></tbody></table>
           </div>
-          <div class="notice">
+          <div class="notice phac-opt">
             <h4>Find best quality and yield</h4>
             <p>Compare measured soil and the selected lime projection over an irrigation range. All other scenario inputs, including any applied weather, stay fixed. Yield Index is a model score, not kg.</p>
+            <div class="phac-opt-form">
             <label>Minimum irrigation (mm) <input id="phacOptMin" type="number" min="0" max="40" step="1" value="0"></label>
             <label>Maximum irrigation (mm) <input id="phacOptMax" type="number" min="0" max="40" step="1" value="40"></label>
             <button type="button" class="primary" id="phacOptimize">Compare scenarios</button>
+            </div>
             <div id="phacOptResults" class="table-wrap" style="overflow:auto" aria-live="polite"></div>
           </div>
           <div class="notice"><b>Interpretation:</b> <span id="phacImpactRecommendation">Current acidity and low calcium/magnesium constrain the modeled orchard outcome.</span></div>
@@ -496,7 +608,7 @@ let phacScenarioLabel='Standard baseline';
 function setPhacScenarioLabel(label){phacScenarioLabel=label;phacActiveScenario.textContent=label}
 function resetPhacScenarioState(){PHAC_CONTROL_GROUPS.forEach(group=>group.items.forEach(item=>phacScenarioState[item[0]]=item[5]))}
 function renderPhacScenarioControls(){
- phacScenarioControls.innerHTML=PHAC_CONTROL_GROUPS.map(group=>'<div class="control-group"><h4>'+group.name+'<span class="badge">'+group.items.length+' parameters</span></h4>'+group.items.map(item=>{const disabled=item[0]==='ec'?' disabled':'';return '<div class="control-row"><div><label for="phac-'+item[0]+'">'+item[1]+'</label><input id="phac-'+item[0]+'" type="range" min="'+item[3]+'" max="'+item[4]+'" step="'+(item[4]-item[3]>20?1:.1)+'" value="'+phacScenarioState[item[0]]+'"'+disabled+'></div><output id="phac-'+item[0]+'Out">'+phacScenarioState[item[0]]+' '+item[2]+'</output></div>'}).join('')+'</div>').join('');
+ phacScenarioControls.innerHTML=PHAC_CONTROL_GROUPS.map((group,groupIndex)=>'<details class="control-group phac-group"'+(groupIndex<2?' open':'')+'><summary><h4>'+group.name+'<span class="badge">'+group.items.length+' parameters</span></h4></summary>'+group.items.map(item=>{const disabled=item[0]==='ec'?' disabled':'';return '<div class="control-row"><div><label for="phac-'+item[0]+'">'+item[1]+'</label><input id="phac-'+item[0]+'" type="range" min="'+item[3]+'" max="'+item[4]+'" step="'+(item[4]-item[3]>20?1:.1)+'" value="'+phacScenarioState[item[0]]+'"'+disabled+'></div><output id="phac-'+item[0]+'Out">'+phacScenarioState[item[0]]+' '+item[2]+'</output></div>'}).join('')+'</details>').join('');
  PHAC_CONTROL_GROUPS.forEach(group=>group.items.forEach(item=>{if(item[0]==='ec')return;document.getElementById('phac-'+item[0]).addEventListener('input',event=>{phacScenarioState[item[0]]=+event.target.value;document.getElementById('phac-'+item[0]+'Out').textContent=phacScenarioState[item[0]]+' '+item[2];setPhacScenarioLabel('Custom scenario');document.querySelectorAll('[data-phac-preset]').forEach(x=>x.classList.remove('active'));renderPhacSoil()})}));
 }
 
@@ -695,7 +807,7 @@ function renderPhacSoil(){
  document.getElementById('phacScore').textContent=score+'/100';document.getElementById('phacKpiPh').textContent=values[0].projected.toFixed(2);document.getElementById('phacKpiCa').textContent=values[4].projected.toFixed(2);document.getElementById('phacKpiMg').textContent=values[5].projected.toFixed(2);
  document.getElementById('phacScenarioTitle').textContent=neutral?'Scenario controls only':phacMode==='lime'?'Modelled soil after dolomitic lime':'Current measured soil';document.getElementById('phacScenarioSub').textContent=neutral?'No Punchbowl soil-test or lime-treatment values are applied.':phacMode==='lime'?'Planning estimate at '+rate+'% application after '+months+' months.':'Laboratory baseline from the official orchard fertilizer prescription.';document.getElementById('phacScenarioBadge').textContent=neutral?'SOIL DATA NOT APPLIED':phacMode==='lime'?'PROJECTED · NOT MEASURED':'MEASURED';document.getElementById('phacProjectedHead').textContent=neutral?'Neutral reference':phacMode==='lime'?'Projected':'Current';
  document.getElementById('phacWarning').innerHTML=neutral?'<b>Scenario-only mode:</b> KPI outputs use Scenario controls without Punchbowl soil-test values.':rate>100?'<b>Over-application caution:</b> This exceeds the prescription rate. Apply only with agronomic confirmation and retest before additional material.':'<b>Important:</b> Projected values are planning estimates, not measured outcomes. Incorporate evenly and confirm with a follow-up soil test before additional liming.';
- document.getElementById('phacSoilRows').innerHTML=values.map(item=>{const status=phacStatus(item.projected,item),range=Math.max(.01,item.max-item.min),plotMin=Math.min(0,item.min-range),plotMax=item.max+range,position=Math.max(2,Math.min(100,(item.projected-plotMin)/(plotMax-plotMin)*100)),delta=item.projected-item.current,fmt=v=>v.toFixed(item.decimals);return '<tr><td>'+item.label+'<br><small>'+item.unit+'</small></td><td>'+fmt(item.current)+'</td><td><b>'+fmt(item.projected)+'</b></td><td>'+fmt(item.min)+'-'+fmt(item.max)+'</td><td><div class="soil-bar"><span style="width:'+position+'%"></span></div></td><td><span class="soil-status '+status+'">'+(status==='ok'?'IN RANGE':status.toUpperCase())+'</span></td><td class="soil-delta">'+(delta===0?'—':(delta>0?'+':'')+fmt(delta))+'</td></tr>'}).join('');
+ document.getElementById('phacSoilRows').innerHTML=values.map(item=>{const status=phacStatus(item.projected,item),range=Math.max(.01,item.max-item.min),plotMin=Math.min(0,item.min-range),plotMax=item.max+range,position=Math.max(2,Math.min(100,(item.projected-plotMin)/(plotMax-plotMin)*100)),delta=item.projected-item.current,fmt=v=>v.toFixed(item.decimals);return '<tr><td>'+item.label+'<br><small>'+item.unit+'</small></td><td>'+fmt(item.current)+'</td><td><b>'+fmt(item.projected)+'</b></td><td>'+fmt(item.min)+'-'+fmt(item.max)+'</td><td><div class="soil-range" title="Target '+fmt(item.min)+'-'+fmt(item.max)+'"><i style="left:'+((item.min-plotMin)/(plotMax-plotMin)*100)+'%;width:'+((item.max-item.min)/(plotMax-plotMin)*100)+'%"></i><b class="'+status+'" style="left:'+position+'%"></b></div></td><td><span class="soil-status '+status+'">'+(status==='ok'?'IN RANGE':status.toUpperCase())+'</span></td><td class="soil-delta">'+(delta===0?'—':(delta>0?'+':'')+fmt(delta))+'</td></tr>'}).join('');
  renderPhacImpact(values);
 }
 document.querySelectorAll('[data-phac-mode]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-phac-mode]').forEach(x=>x.classList.remove('active'));button.classList.add('active');phacMode=button.dataset.phacMode;renderPhacSoil()}));
