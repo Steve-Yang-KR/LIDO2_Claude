@@ -132,6 +132,7 @@ button,input,select{font:inherit}
 .phac-mode {grid-template-columns:repeat(3,minmax(0,1fr))}
 .phac-mode button {min-width:0;overflow-wrap:anywhere;padding-inline:5px}
 @media(max-width:1100px){.phac-layout{grid-template-columns:minmax(0,1fr)}}
+#scenario .presetbar button.active{background:var(--accent);border-color:var(--accent);color:#fff}
 /* PHAC UI refresh: one readable column of controls, no nested scrolling, 12px minimum text. */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 #phac .phac-hero{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:stretch;padding:24px;gap:18px}
@@ -509,6 +510,14 @@ button,input,select{font:inherit}
   </section>
 
   <script>
+/* Soil-chemistry penalty from scenario_engine.py. Values missing from a state use the engine's neutral defaults. */
+function scenarioSoilPenalty(s){
+ const v=(key,fallback)=>Number.isFinite(+s[key])?+s[key]:fallback;
+ const ph=v('soilPh',6.25),om=v('organicMatter',30),p=v('availablePhosphorus',250),k=v('exchangeableK',.45),ca=v('exchangeableCa',5.5),mg=v('exchangeableMg',1.75),ec=v('ec',.8);
+ return Math.max(0,6-ph)*4+Math.max(0,ph-6.5)*3+Math.max(0,25-om)*.2+Math.min(2,Math.max(0,p-300)/150)+Math.min(2,Math.max(0,k-.6)*5)+Math.max(0,5-ca)+Math.max(0,1.5-mg)*2+Math.max(0,ec-2)*2;
+}
+</script>
+<script>
   (function(){
   const outcomeDefs={
    quality:{label:'predicted quality',fmt:v=>Math.round(v),metric:'fruit/wine quality assessments (firmness, Brix, sensory panel)'},
@@ -524,9 +533,10 @@ button,input,select{font:inherit}
    const bio=s.stress*.18+s.disease*.22+Math.abs(s.cropLoad-100)*.08;
    const ops=s.harvestDelay*.18+s.cooling*.35+(100-s.handling)*.22+(100-s.cold)*.25;
    const chain=s.lead*.28+s.shelf*.35+s.claims*.08;
-   const quality=Math.max(35,96-climate-water-bio-ops-chain*.35+s.pack*.04);
-   const yieldIdx=Math.max(40,104-climate*.45-water*.7-bio*.5-Math.max(0,100-s.labor)*.2);
-   const waterEff=Math.max(30,96-Math.abs(s.irrigation-18)*1.2-Math.max(0,s.vpd-1.5)*5+(s.drainage-75)*.08);
+   const soilChemistry=scenarioSoilPenalty(s);
+   const quality=Math.max(35,96-climate-water-bio-soilChemistry*.65-ops-chain*.35+s.pack*.04);
+   const yieldIdx=Math.max(40,104-climate*.45-water*.7-bio*.5-soilChemistry*.8-Math.max(0,100-s.labor)*.2);
+   const waterEff=Math.max(30,96-Math.abs(s.irrigation-18)*1.2-Math.max(0,s.vpd-1.5)*5+(s.drainage-75)*.08-soilChemistry*.15);
    const waste=Math.max(2,100-quality+s.cooling*.25+s.lead*.25);
    const value=Math.max(30,(quality*.55+yieldIdx*.35+s.price*.1)-Math.max(0,s.energy-100)*.08);
    const conf=Math.max(.42,Math.min(.94,.82-(s.disease+s.stress)*.0015-Math.abs(s.temperature)*.006));
@@ -1670,9 +1680,10 @@ function calc(){
  const bio=state.stress*.18+state.disease*.22+Math.abs(state.cropLoad-100)*.08;
  const ops=state.harvestDelay*.18+state.cooling*.35+(100-state.handling)*.22+(100-state.cold)*.25;
  const chain=state.lead*.28+state.shelf*.35+state.claims*.08;
- const quality=Math.max(35,96-climate-water-bio-ops-chain*.35+state.pack*.04);
- const yieldIdx=Math.max(40,104-climate*.45-water*.7-bio*.5-Math.max(0,100-state.labor)*.2);
- const waterEff=Math.max(30,96-Math.abs(state.irrigation-18)*1.2-Math.max(0,state.vpd-1.5)*5+(state.drainage-75)*.08);
+ const soilChemistry=scenarioSoilPenalty(state);
+ const quality=Math.max(35,96-climate-water-bio-soilChemistry*.65-ops-chain*.35+state.pack*.04);
+ const yieldIdx=Math.max(40,104-climate*.45-water*.7-bio*.5-soilChemistry*.8-Math.max(0,100-state.labor)*.2);
+ const waterEff=Math.max(30,96-Math.abs(state.irrigation-18)*1.2-Math.max(0,state.vpd-1.5)*5+(state.drainage-75)*.08-soilChemistry*.15);
  const waste=Math.max(2,100-quality+state.cooling*.25+state.lead*.25);
  const value=Math.max(30,(quality*.55+yieldIdx*.35+state.price*.1)-Math.max(0,state.energy-100)*.08);
  const conf=Math.max(.42,Math.min(.94,.82-(state.disease+state.stress)*.0015-Math.abs(state.temperature)*.006));
@@ -1836,8 +1847,9 @@ function renderLifecycle(x){
 }
 updateScenario();
 
-document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.preset;if(p==='heat'){Object.assign(state,{temperature:7,vpd:3.2,soil:18,stress:62,irrigation:12})}if(p==='wet'){Object.assign(state,{rain:85,humidity:94,disease:68,solar:55,handling:78})}if(p==='delay'){Object.assign(state,{harvestDelay:36,cooling:26,cold:62,lead:18,shelf:10})}if(p==='efficient'){Object.assign(state,{irrigation:17,waterCost:85,energy:78,carbon:76,biodiversity:82,wasteTarget:35})}if(p==='thinning'){Object.assign(state,{temperature:4,vpd:0.8,humidity:70,solar:105,phenology:16,canopy:40,cropLoad:130,stress:10,disease:8,pollenTube:62})}if(p==='lido'){Object.assign(state,{canopy:58,disease:12,spray:92,stress:18,labor:88,cooling:4,harvestDelay:2,cold:96,handling:90})}renderControls();updateScenario();if(p==='thinning'){stakeholderName.textContent='Flower thinning decision:';recommendation.textContent='Warm bloom weather ('+Math.round(state.temperature)+'°C above normal) is speeding up pollen tube growth — tubes are already an estimated '+Math.round(state.pollenTube)+'% of the way to the ovary. Crop load is running high ('+Math.round(state.cropLoad)+'% of target). The classical thinning window closes once fertilization completes, so a chemical or mechanical thinning decision is time-sensitive here.'}if(p==='lido'){stakeholderName.textContent='LiDO reference site:';recommendation.textContent="Modeled on Laimburg's own LiDO field labs — a 0.65 ha Rosy Glow Pink Lady® apple orchard on a flat, multi-axis Guyot canopy built for cameras and robots, and a 0.4 ha Chardonnay vineyard on slopes up to 70%. Both sites already run fixed precision-spraying, automated irrigation, fibre-optic connectivity and a central InfluxDB data platform — the well-instrumented, low-uncertainty baseline this scenario reflects."}}));
-resetBtn.addEventListener('click',()=>{groups.forEach(g=>g.items.forEach(i=>state[i[0]]=i[5]));renderControls();updateScenario()});
+function resetScenarioState(){groups.forEach(g=>g.items.forEach(i=>state[i[0]]=i[5]))}
+document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.preset;resetScenarioState();document.querySelectorAll('[data-preset]').forEach(x=>x.classList.toggle('active',x===b));if(p==='heat'){Object.assign(state,{temperature:7,vpd:3.2,soil:18,stress:62,irrigation:12})}if(p==='wet'){Object.assign(state,{rain:85,humidity:94,disease:68,solar:55,handling:78})}if(p==='delay'){Object.assign(state,{harvestDelay:36,cooling:26,cold:62,lead:18,shelf:10})}if(p==='efficient'){Object.assign(state,{irrigation:17,waterCost:85,energy:78,carbon:76,biodiversity:82,wasteTarget:35})}if(p==='thinning'){Object.assign(state,{temperature:4,vpd:0.8,humidity:70,solar:105,phenology:16,canopy:40,cropLoad:130,stress:10,disease:8,pollenTube:62})}if(p==='lido'){Object.assign(state,{canopy:58,disease:12,spray:92,stress:18,labor:88,cooling:4,harvestDelay:2,cold:96,handling:90})}renderControls();updateScenario();if(p==='thinning'){stakeholderName.textContent='Flower thinning decision:';recommendation.textContent='Warm bloom weather ('+Math.round(state.temperature)+'°C above normal) is speeding up pollen tube growth — tubes are already an estimated '+Math.round(state.pollenTube)+'% of the way to the ovary. Crop load is running high ('+Math.round(state.cropLoad)+'% of target). The classical thinning window closes once fertilization completes, so a chemical or mechanical thinning decision is time-sensitive here.'}if(p==='lido'){stakeholderName.textContent='LiDO reference site:';recommendation.textContent="Modeled on Laimburg's own LiDO field labs — a 0.65 ha Rosy Glow Pink Lady® apple orchard on a flat, multi-axis Guyot canopy built for cameras and robots, and a 0.4 ha Chardonnay vineyard on slopes up to 70%. Both sites already run fixed precision-spraying, automated irrigation, fibre-optic connectivity and a central InfluxDB data platform — the well-instrumented, low-uncertainty baseline this scenario reflects."}}));
+resetBtn.addEventListener('click',()=>{resetScenarioState();document.querySelectorAll('[data-preset]').forEach(x=>x.classList.remove('active'));renderControls();updateScenario()});
 globalCrop.addEventListener('change',()=>{buildMatrix();updateScenario()});globalRole.addEventListener('change',()=>{renderPersonas();updateScenario()});
 
 chatSend.addEventListener('click',()=>{const q=chatInput.value.trim();if(!q)return;const u=document.createElement('div');u.className='msg user';u.textContent=q;chat.appendChild(u);chatInput.value='';const x=latestScenarioResult||calc();setTimeout(()=>{const a=document.createElement('div');a.className='msg ai';a.innerHTML=`<b>${copilotObjective.value} · ${copilotStyle.value}</b><br>${answerQuery(q,globalRole.value,x)}<br><small>Risk tolerance: ${copilotRisk.value}.</small>`;chat.appendChild(a);chat.scrollTop=chat.scrollHeight},220)});

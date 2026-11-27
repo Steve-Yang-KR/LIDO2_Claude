@@ -425,6 +425,22 @@ class ApiValidationTests(unittest.TestCase):
         self.assertIn("soilDelta=neutral?null:measured", response.text)
         self.assertIn("No Punchbowl soil-test or lime-treatment values", response.text)
 
+    def test_scenario_lab_presets_replace_instead_of_stacking(self) -> None:
+        response = self.client.get("/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("function resetScenarioState()", response.text)
+        self.assertIn("const p=b.dataset.preset;resetScenarioState();", response.text)
+
+    def test_browser_previews_include_soil_chemistry(self) -> None:
+        response = self.client.get("/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("function scenarioSoilPenalty(s)", response.text)
+        self.assertIn("const soilChemistry=scenarioSoilPenalty(state);", response.text)
+        self.assertIn("const soilChemistry=scenarioSoilPenalty(s);", response.text)
+        self.assertEqual(response.text.count("-soilChemistry*.65-ops"), 3)
+
     def test_original_scenario_lab_is_not_replaced_by_phac_controls(self) -> None:
         response = self.client.get("/")
 
