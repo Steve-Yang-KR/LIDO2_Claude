@@ -172,6 +172,12 @@ def build() -> str:
         if html.count(tab_anchor) != 1 or html.count(panel_anchor) != 1:
             raise SystemExit("Build assumption failed: Orientation anchors for private content")
         html = html.replace(tab_anchor, tab_anchor + tab).replace(panel_anchor, panel + panel_anchor)
+    # Optional private fragments dropped into marked slots of the public Orientation.
+    for slot, name in (("nursery", "orientation_nursery.html"), ("business-model", "orientation_business_model.html")):
+        fragment = PRIVATE_ORIENTATION.parent / name
+        marker = f"<!-- or-private:{slot} -->"
+        if fragment.exists() and html.count(marker) == 1:
+            html = html.replace(marker, fragment.read_text(encoding="utf-8"))
 
     snapshot_js = "const ERA5_SNAPSHOT=" + json.dumps(snapshot, separators=(",", ":")).replace("<", "\\u003c") + ";\n"
     html = html[:first_script] + DOWNLOAD_SHIM + "<script>\n" + snapshot_js + api + "\n</script>\n" + html[first_script:]

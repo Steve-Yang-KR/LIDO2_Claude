@@ -465,12 +465,19 @@ class ApiValidationTests(unittest.TestCase):
         self.assertIn('<button data-view="orientation">🎓 Orientation</button>', response.text)
         self.assertIn('<section id="orientation" class="view">', response.text)
         self.assertIn("orientation:['Orientation',", response.text)
-        for tab in ("start", "company", "farm", "season", "work", "plan", "marketing"):
+        for tab in ("start", "company", "farm", "season", "twin", "work", "plan", "marketing"):
             self.assertIn(f'data-or-panel="{tab}"', response.text)
         self.assertIn("lido2-orientation-checks", response.text)
         # The internal business plan is only added to the private Claude build (artifact/private, not committed).
         self.assertNotIn('data-or-panel="business"', response.text)
         self.assertNotIn("Internal planning assumptions.", response.text)
+        # Field twin: corrected active design, module anchors, private slots left empty in the public page.
+        self.assertIn("1,183", response.text)
+        for anchor in ("ft-blocks", "ft-design", "ft-plants", "ft-ops", "ft-drone", "ft-gate", "ft-demo", "ft-secretary", "ft-platform"):
+            self.assertIn(f'id="{anchor}"', response.text)
+        self.assertIn("<!-- or-private:nursery -->", response.text)
+        for private in ("Unit price", "capital efficiency", "Youngsaeng"):
+            self.assertNotIn(private, response.text)
 
     def test_original_scenario_lab_is_not_replaced_by_phac_controls(self) -> None:
         response = self.client.get("/")
