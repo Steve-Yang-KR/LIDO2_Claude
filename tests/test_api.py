@@ -476,6 +476,11 @@ class ApiValidationTests(unittest.TestCase):
         for anchor in ("ft-blocks", "ft-design", "ft-plants", "ft-ops", "ft-drone", "ft-gate", "ft-demo", "ft-secretary", "ft-platform"):
             self.assertIn(f'id="{anchor}"', response.text)
         self.assertIn("<!-- or-private:nursery -->", response.text)
+        # 3D terraced block map (with 2D fallback) and the private orientation-lead slot.
+        self.assertIn('id="orMap3d"', response.text)
+        self.assertIn('id="orMap2d" hidden', response.text)
+        self.assertIn("<!-- or-private:lead -->", response.text)
+        self.assertNotIn("Steve Yang", response.text)
         for private in ("Unit price", "capital efficiency", "Youngsaeng"):
             self.assertNotIn(private, response.text)
 

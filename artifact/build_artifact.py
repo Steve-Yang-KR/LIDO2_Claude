@@ -173,7 +173,7 @@ def build() -> str:
             raise SystemExit("Build assumption failed: Orientation anchors for private content")
         html = html.replace(tab_anchor, tab_anchor + tab).replace(panel_anchor, panel + panel_anchor)
     # Optional private fragments dropped into marked slots of the public Orientation.
-    for slot, name in (("nursery", "orientation_nursery.html"), ("business-model", "orientation_business_model.html")):
+    for slot, name in (("nursery", "orientation_nursery.html"), ("business-model", "orientation_business_model.html"), ("lead", "orientation_lead.html")):
         fragment = PRIVATE_ORIENTATION.parent / name
         marker = f"<!-- or-private:{slot} -->"
         if fragment.exists() and html.count(marker) == 1:
