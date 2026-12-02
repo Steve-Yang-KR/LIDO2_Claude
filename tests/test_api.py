@@ -481,6 +481,9 @@ class ApiValidationTests(unittest.TestCase):
         self.assertIn('id="orMap2d" hidden', response.text)
         self.assertIn("<!-- or-private:lead -->", response.text)
         self.assertNotIn("Steve Yang", response.text)
+        # Marketing tab rebuilt from the Closed Loop Marketing deck.
+        for marker in ('data-mk-stage="retention"', 'data-mk-step="review"', 'id="mkOutStaff"', 'id="mkTocOut"', 'class="mk-temple"', 'class="or-table mk-src"'):
+            self.assertIn(marker, response.text)
         for private in ("Unit price", "capital efficiency", "Youngsaeng"):
             self.assertNotIn(private, response.text)
 
