@@ -22,6 +22,8 @@ SOURCE = ROOT / "index.html"
 LOCAL_API = ROOT / "artifact" / "local_api.js"
 SNAPSHOT = ROOT / "artifact" / "era5_snapshot.json"
 OUTPUT = ROOT / "artifact" / "dist" / "index.html"
+# Optional, never committed: internal Orientation content (e.g. the business plan) for the private Claude page.
+PRIVATE_ORIENTATION = ROOT / "artifact" / "private" / "orientation_business.html"
 
 LIDO_LATITUDE, LIDO_LONGITUDE = 46.3827, 11.2881
 HOURLY_VARIABLES = (
@@ -163,6 +165,14 @@ def build() -> str:
     first_script = html.find(marker)
     if first_script < 0:
         raise SystemExit("No <script> tag found in index.html")
+    if PRIVATE_ORIENTATION.exists():
+        tab, panel = PRIVATE_ORIENTATION.read_text(encoding="utf-8").split("\n<!--PANEL-->\n", 1)
+        tab_anchor = '<button type="button" role="tab" data-or-tab="marketing">Marketing</button>'
+        panel_anchor = '  <p class="or-source">'
+        if html.count(tab_anchor) != 1 or html.count(panel_anchor) != 1:
+            raise SystemExit("Build assumption failed: Orientation anchors for private content")
+        html = html.replace(tab_anchor, tab_anchor + tab).replace(panel_anchor, panel + panel_anchor)
+
     snapshot_js = "const ERA5_SNAPSHOT=" + json.dumps(snapshot, separators=(",", ":")).replace("<", "\\u003c") + ";\n"
     html = html[:first_script] + DOWNLOAD_SHIM + "<script>\n" + snapshot_js + api + "\n</script>\n" + html[first_script:]
 

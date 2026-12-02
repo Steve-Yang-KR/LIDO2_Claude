@@ -458,6 +458,20 @@ class ApiValidationTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("position=Math.min(100,position+.22);cropTwinTime.value=position", response.text)
 
+    def test_orientation_menu_is_served(self) -> None:
+        response = self.client.get("/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('<button data-view="orientation">🎓 Orientation</button>', response.text)
+        self.assertIn('<section id="orientation" class="view">', response.text)
+        self.assertIn("orientation:['Orientation',", response.text)
+        for tab in ("start", "company", "farm", "season", "work", "plan", "marketing"):
+            self.assertIn(f'data-or-panel="{tab}"', response.text)
+        self.assertIn("lido2-orientation-checks", response.text)
+        # The internal business plan is only added to the private Claude build (artifact/private, not committed).
+        self.assertNotIn('data-or-panel="business"', response.text)
+        self.assertNotIn("Internal planning assumptions.", response.text)
+
     def test_original_scenario_lab_is_not_replaced_by_phac_controls(self) -> None:
         response = self.client.get("/")
 
