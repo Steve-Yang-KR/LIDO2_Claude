@@ -119,7 +119,7 @@ DOWNLOAD_SHIM = r"""
   };
   const nativeClick = HTMLAnchorElement.prototype.click;
   HTMLAnchorElement.prototype.click = function () {
-    if (!this.hasAttribute('download')) return nativeClick.call(this);
+    if (!this.hasAttribute('download') || !(window.claude && window.claude.use)) return nativeClick.call(this);
     const href = this.href, filename = this.getAttribute('download') || 'lido2-export.txt';
     const data = href.startsWith('data:') ? dataUrlToBlob(href) : blobs.get(href);
     if (!data) return nativeClick.call(this);
