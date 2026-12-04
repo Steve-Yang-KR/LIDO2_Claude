@@ -487,6 +487,32 @@ class ApiValidationTests(unittest.TestCase):
         for private in ("Unit price", "capital efficiency", "Youngsaeng"):
             self.assertNotIn(private, response.text)
 
+    def test_drone_survey_simulation_is_served(self) -> None:
+        response = self.client.get("/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('<button data-view="drone">🚁 Drone Survey</button>', response.text)
+        self.assertIn('<section id="drone" class="view">', response.text)
+        self.assertIn("drone:['Drone Survey',", response.text)
+        # Linked to the terraced block map and the 1,183 design tree positions.
+        self.assertIn("window.PB_PARCELS=DATA;", response.text)
+        self.assertIn('"rows":{"positions":[[', response.text)
+        self.assertLess(response.text.index("window.PB_PARCELS=DATA;"), response.text.index('<script id="droneScript">'))
+        for marker in ('id="dsStage"', 'id="dsGate"', 'id="dsFly"', 'id="dsProcess"', 'data-ds-layer="ndvi"', 'data-ds-layer="delta"', 'id="dsAnalysis"'):
+            self.assertIn(marker, response.text)
+        # Mavic 3M camera model, flight limits and the regulatory gate before the first flight.
+        self.assertIn("rgb:{label:'RGB · 4/3 CMOS, 20 MP',k:36.5,w:5280,h:3956}", response.text)
+        self.assertIn("ms:{label:'Multispectral · 4 × 5 MP (G, R, RE, NIR)',k:21.6,w:2592,h:1944}", response.text)
+        self.assertIn('id="dsAlt" min="30" max="120"', response.text)
+        self.assertIn("MAX_WIND=12", response.text)
+        self.assertIn("Drone One-Stop airspace / flight approval recorded", response.text)
+        self.assertIn('<button type="button" class="or-btn" id="dsFly" disabled>', response.text)
+        # Clearly simulated, tree IDs from the design, human validation before the twin is updated.
+        self.assertIn("Simulation · no aircraft is controlled", response.text)
+        self.assertIn("'B6-'+p[3]+'-'+String(p[4]).padStart(3,'0')", response.text)
+        self.assertIn("lido2-drone-survey-1004-simulated.csv", response.text)
+        self.assertIn('data-ds-v="re"', response.text)
+
     def test_original_scenario_lab_is_not_replaced_by_phac_controls(self) -> None:
         response = self.client.get("/")
 

@@ -128,3 +128,16 @@ Vineyard mode can display the replacement Sketchfab model shared at https://skfb
 ## WebGL 3D crop model
 
 The 3D Crop Twin now opens in **3D model (WebGL)** mode. It builds a procedural apple row (three trees in the row plus a background row, trellis or stakes) or a VSP grapevine row (trunks, bilateral cordons, shoots, five-lobed leaves, berry clusters, catch wires) with three.js r128, loaded from jsDelivr with a pinned Subresource Integrity hash. Geometry is regenerated from the existing controls: apple cultivar, rootstock, training system and tree age; vineyard cultivar, trial block slope and phenology stage; and the timeline and temperature/rain/irrigation scenario through `twinScenario()` (growth, stress, flowering, fruit size and colour, berry colour at véraison). Drag to orbit, scroll or pinch to zoom, double-click or **Reset view** to recentre. If WebGL or the library is unavailable, the page falls back to the parametric canvas twin. The model is generated geometry, labelled as such, and is not a LiDO, Laimburg or Punchbowl Haven scan.
+
+## Drone Survey simulation
+
+**🚁 Drone Survey** simulates a DJI Mavic 3M mapping flight over the Punchbowl Haven terraced block map (the same cadastral outlines and terrace bands as the Orientation 3D map, shared through `window.PB_PARCELS`).
+
+- **Plan:** choose a block (B6 = parcel 1004), altitude AGL (30–120 m), speed, front/side overlap, sensor, trigger interval, wind and capture hour. A lawnmower path is laid along the block's long axis; the panel reports GSD (RGB ≈ H/36.5 cm, multispectral ≈ H/21.6 cm), flight lines, capture points, flight time, batteries and data volume, with warnings for low overlap, too-fast triggers, coarse crowns, low sun and wind.
+- **Gate 0:** the seven go/no-go records from the Field Ops twin must be ticked and wind must be ≤ 12 m/s before **Fly mission** is enabled.
+- **Fly & capture:** the drone flies the path in 3D with a live camera footprint, capture points and a HUD.
+- **Process & analyse:** synthetic NDVI/NDRE are computed for all 1,183 design tree positions in parcel 1004 (IDs such as `B6-U4-014`), with a change layer against a previous mission, a histogram, row means and a per-tree CSV export.
+- **Validate:** findings (canopy decline cluster, water-stress pattern, missing trees) are confirmed, rejected or sent back as re-observation requests by a person before the twin is updated.
+
+Everything is simulated: no aircraft is controlled and no real imagery is used. Check the current DJI specification and Korean flight rules before a real mission.
+
