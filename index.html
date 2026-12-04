@@ -528,6 +528,7 @@ button,input,select{font:inherit}
 #drone .ds-steps li:before{content:counter(ds);display:inline-grid;place-items:center;width:19px;height:19px;margin-right:6px;border-radius:50%;background:#dfe9e3;color:var(--ink);font-size:11px}
 #drone .ds-steps li.done{color:var(--accent)}#drone .ds-steps li.done:before{content:'✓';background:var(--accent);color:#fff}
 #drone .ds-steps li.now{border-color:var(--accent);background:var(--soft);color:var(--ink)}#drone .ds-steps li.now:before{background:var(--ink);color:#fff}
+#drone .ds-layout>*,#drone .ds-vgrid>*,#drone .ds-charts>*,#drone #dsAnalysis>*{min-width:0}#drone canvas{max-width:100%}
 #drone .ds-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,.75fr);gap:12px;align-items:start}
 #drone .ds-stage{position:relative;height:560px;border-radius:18px;overflow:hidden;background:linear-gradient(#bcd6e2,#e5eef0);border:1px solid var(--line)}
 #drone .ds-stage canvas{display:block;width:100%!important;height:100%!important;cursor:grab;touch-action:none}
@@ -589,6 +590,48 @@ button,input,select{font:inherit}
 #drone .ds-actions button.hi{border-color:var(--warn);color:#815c16}
 #drone .ds-state{font-size:12px;font-weight:800;color:var(--accent)}
 #drone .ds-note{font-size:12px;color:var(--muted);line-height:1.5;margin:10px 0 0}
+#drone .ds-feed{position:absolute;right:10px;top:62px;margin:0;width:min(240px,38%);border-radius:10px;overflow:hidden;border:2px solid #0d221d;background:#0d221d;box-shadow:0 6px 18px #0005;pointer-events:none}
+#drone .ds-feed canvas{display:block;width:100%!important;height:auto!important;cursor:default}
+#drone .ds-feed figcaption{padding:3px 7px;font-size:10px;font-weight:800;color:#cfe9df}#drone .ds-feed figcaption i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff4d4d;margin-right:5px;animation:dsBlink 1s infinite}
+@keyframes dsBlink{50%{opacity:.2}}
+#drone .ds-gallery{margin-top:10px;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:10px}
+#drone .ds-ghead{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:13px;margin-bottom:8px}#drone .ds-ghead .muted{font-size:12px}
+#drone .ds-count{padding:1px 8px;border-radius:99px;background:var(--soft);font-weight:800;font-size:12px}
+#drone .ds-strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;min-height:60px}#drone .ds-strip>p{margin:0;font-size:12.5px}
+#drone .ds-thumb{flex:0 0 auto;border:2px solid transparent;border-radius:8px;padding:0;background:#0d221d;cursor:pointer;overflow:hidden;position:relative}
+#drone .ds-thumb canvas{display:block;width:112px;height:84px}#drone .ds-thumb span{position:absolute;left:3px;bottom:3px;padding:1px 5px;border-radius:5px;background:#000a;color:#fff;font-size:10px;font-weight:700}
+#drone .ds-thumb.on{border-color:#ffd23f}#drone .ds-thumb.blur span{background:#b77b1dcc}
+#drone .ds-viewer{margin-top:12px}
+#drone .ds-vnav{display:flex;gap:6px;flex-wrap:wrap}#drone .ds-vnav button,#drone .ds-zoom button{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff;font-weight:800;font-size:12px;cursor:pointer;color:var(--ink)}
+#drone .ds-vgrid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px;margin-top:8px}
+#drone .ds-vimg canvas{display:block;width:100%;height:auto;border-radius:10px;background:#0d221d;cursor:grab;touch-action:none}#drone .ds-vimg canvas:active{cursor:grabbing}
+#drone .ds-vtools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:8px}
+#drone .ds-vtools .ds-layers button{background:#e9f0ec;color:var(--ink)}#drone .ds-vtools .ds-layers button.on{background:#ffd23f;color:#1b1a10}
+#drone .ds-ovl{display:flex;gap:6px;align-items:center;font-size:12.5px;font-weight:800}
+#drone .ds-zoom{display:flex;gap:4px;align-items:center;font-size:12px;font-weight:800}#drone .ds-zoom span{min-width:84px;text-align:center}
+#drone .ds-vside canvas{display:block;width:100%;height:auto;border-radius:8px;cursor:crosshair}
+#drone .ds-hint{font-size:12px;font-weight:700;color:var(--accent2);margin:0 0 8px}
+#drone .ds-exif{width:100%;border-collapse:collapse;font-size:11.5px}#drone .ds-exif th{text-align:left;color:var(--muted);font-weight:700;padding:3px 6px 3px 0;vertical-align:top;white-space:nowrap}#drone .ds-exif td{padding:3px 0;border-bottom:1px solid var(--line)}
+#drone .ds-tree h4{margin:10px 0 4px;font-size:13px}
+#drone .ds-chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}#drone .ds-chips figure{margin:0}#drone .ds-chips canvas{display:block;width:100%;height:auto;border-radius:8px}#drone .ds-chips figcaption{font-size:10.5px;color:var(--muted);margin-top:2px}
+#drone .ds-pill{padding:4px 9px;border-radius:99px;font-size:11px;font-weight:900;background:#eef2ef}#drone .ds-pill.ok{background:#e4f5ec;color:#1b6b47}#drone .ds-pill.warn{background:#fff3d6;color:#815c16}#drone .ds-pill.bad{background:#fdeeed;color:#9b3a33}
+#drone .ds-attr{display:grid;gap:4px}#drone .ds-attr div{display:grid;grid-template-columns:118px 1fr 44px;gap:6px;align-items:center;font-size:11px}
+#drone .ds-attr span{color:var(--muted)}#drone .ds-attr s{position:relative;height:10px;text-decoration:none;background:linear-gradient(90deg,transparent calc(50% - .5px),#b9c8bf calc(50% - .5px),#b9c8bf calc(50% + .5px),transparent calc(50% + .5px))}
+#drone .ds-attr i{position:absolute;top:0;height:10px;border-radius:3px}#drone .ds-attr i.up{background:#e0702f}#drone .ds-attr i.dn{background:#5aa36a}#drone .ds-attr b{text-align:right}
+#drone .ds-spark{width:100%;height:auto}#drone .ds-spark text{font-size:9px;fill:var(--muted)}
+#drone .ds-ai{border-left:4px solid var(--accent)}#drone .ds-lead{font-size:14px;line-height:1.6;margin:10px 0}
+#drone .ds-sum{margin:0 0 10px;padding-left:20px;display:grid;gap:6px;font-size:13.5px;line-height:1.5}
+#drone .ds-charts{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:14px}#drone .ds-charts h4{margin:0 0 6px}#drone #dsScatter{width:100%;height:auto;display:block}
+#drone .ds-f{border-left:4px solid var(--c)}
+#drone .ds-probs{display:grid;gap:3px;margin:4px 0}#drone .ds-probs div{display:grid;grid-template-columns:150px 1fr 38px;gap:6px;align-items:center;font-size:11.5px}#drone .ds-probs i{display:block;height:8px;border-radius:4px}#drone .ds-probs b{text-align:right}
+#drone .ds-ev{margin:4px 0;padding:0;list-style:none;display:grid;gap:3px;font-size:12px;line-height:1.4}#drone .ds-ev li{padding-left:18px;position:relative}
+#drone .ds-ev li:before{content:'•';position:absolute;left:4px;color:var(--muted)}#drone .ds-ev li.pro:before{content:'✓';color:var(--ok)}#drone .ds-ev li.con:before{content:'✗';color:var(--danger)}#drone .ds-ev li.alt:before{content:'↔';color:var(--warn)}
+#drone .ds-ev em{font-style:normal;color:var(--muted);font-size:11px}
+#drone .ds-stats{font-size:11.5px;color:var(--muted)}#drone .ds-change,#drone .ds-do{font-size:12px}
+#drone .ds-ids button{border:0;background:none;padding:0;cursor:pointer}#drone .ds-ids button code{text-decoration:underline dotted}
+@media(max-width:1100px){#drone .ds-vgrid,#drone .ds-charts{grid-template-columns:1fr}}
+@media(max-width:1100px){#drone .ds-vside canvas{max-width:220px}}
+@media(max-width:680px){#drone .ds-feed{top:auto;bottom:96px;width:44%}#drone .ds-probs div{grid-template-columns:110px 1fr 34px}}
 @media(max-width:1100px){#drone .ds-layout{grid-template-columns:1fr}#drone .ds-counts{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:680px){#drone .ds-stage{height:420px}#drone .ds-form{grid-template-columns:1fr}#drone .ds-counts{grid-template-columns:1fr 1fr}#drone .ds-hud span:nth-child(4){display:none}}
 </style>
@@ -1835,7 +1878,7 @@ document.getElementById('phacRate').addEventListener('input',renderPhacSoil);doc
   <!-- droneSection -->
   <section id="drone" class="view">
     <div class="data-source-banner">
-      <div><span class="badge">Simulation · no aircraft is controlled</span><h3>DJI Mavic 3M orchard survey</h3><p>Plan a mapping flight over a Punchbowl Haven block on the terraced 3D map, check the regulatory gate, fly it, then turn the capture into per-tree vigour data for parcel 1004. Imagery and indices are synthetic; the tree IDs come from the planting design.</p></div>
+      <div><span class="badge">Simulation · no aircraft is controlled</span><h3>DJI Mavic 3M orchard survey</h3><p>Plan a mapping flight over a Punchbowl Haven block on the terraced 3D map, check the regulatory gate and fly it. Every frame is rendered from the drone's camera over a simulated orchard, so you can open and zoom into what the sensor saw. A simulated AI pipeline then matches crowns to the planting design, scores each tree against its rootstock peers, finds spatial hotspots and explains the likely cause.</p></div>
       <div class="source-meta"><div><small>Map</small><b>Cadastral outlines · terrace model</b></div><div><small>Trees</small><b>1,183 design positions</b></div><div><small>Imagery</small><b>Simulated</b></div></div>
     </div>
     <ol class="ds-steps" aria-label="Survey workflow"><li data-ds-step="plan" class="now">Plan mission</li><li data-ds-step="gate">Gate 0 go / no-go</li><li data-ds-step="fly">Fly &amp; capture</li><li data-ds-step="process">Process</li><li data-ds-step="analyse">Analyse</li><li data-ds-step="validate">Validate &amp; update twin</li></ol>
@@ -1844,13 +1887,15 @@ document.getElementById('phacRate').addEventListener('input',renderPhacSoil);doc
         <div class="ds-stage" id="dsStage">
           <div class="ds-msg" id="dsStageMsg">Loading the 3D map…</div>
           <div class="ds-hud" id="dsHud" aria-live="polite"></div>
+          <figure class="ds-feed" id="dsFeedBox" hidden><canvas id="dsFeed" width="240" height="180" aria-label="Live camera view"></canvas><figcaption><i></i>LIVE · RGB · gimbal −90°</figcaption></figure>
           <div class="ds-bar">
-            <div class="ds-layers" role="group" aria-label="Map layer"><button type="button" data-ds-layer="rgb" class="on">RGB</button><button type="button" data-ds-layer="ndvi">NDVI</button><button type="button" data-ds-layer="ndre">NDRE</button><button type="button" data-ds-layer="delta">Change</button><button type="button" data-ds-layer="flags">Flags</button></div>
+            <div class="ds-layers" role="group" aria-label="Map layer"><button type="button" data-ds-layer="rgb" class="on">RGB</button><button type="button" data-ds-layer="ndvi">NDVI</button><button type="button" data-ds-layer="ndre">NDRE</button><button type="button" data-ds-layer="delta">Change</button><button type="button" data-ds-layer="ai">AI findings</button></div>
             <div class="ds-view"><label><input type="checkbox" id="dsFollow" checked> Follow drone</label><button type="button" id="dsResetView">Reset view</button></div>
           </div>
         </div>
         <div class="ds-legend" id="dsLegend"></div>
-        <p class="ds-note">Drag to orbit, scroll or pinch to zoom. Terrace heights are scaled down so the blocks stay readable; the drone is drawn about 20× larger than life. White dots mark capture points.</p>
+        <p class="ds-note">Drag to orbit, scroll or pinch to zoom. Terrace heights are scaled down so the blocks stay readable; the drone is drawn about 20× larger than life. White dots mark capture points. Click a tree to inspect it.</p>
+        <div class="ds-gallery"><div class="ds-ghead"><b>Captured frames</b> <span class="ds-count" id="dsCapCount">0</span><span class="muted">Select a frame to inspect it at full resolution.</span></div><div class="ds-strip" id="dsStrip"></div></div>
       </div>
       <div class="ds-panel">
         <div class="card"><h3>1 · Mission plan</h3>
@@ -1875,7 +1920,17 @@ document.getElementById('phacRate').addEventListener('input',renderPhacSoil);doc
           <div class="ds-run"><button type="button" class="or-btn" id="dsFly" disabled>Fly mission</button><button type="button" class="or-btn ghost" id="dsProcess" disabled>Process &amp; analyse</button></div>
           <div id="dsProcBox" hidden></div>
         </div>
+        <div class="card ds-tree" id="dsTreeCard" hidden></div>
         <p class="ds-note">Camera model: DJI Mavic 3M published values (RGB GSD ≈ H/36.5 cm, 5280 × 3956; multispectral GSD ≈ H/21.6 cm, 2592 × 1944; up to 43 min flight, planned at 25 min per battery). Check the current DJI spec sheet and Korean flight rules before a real mission.</p>
+      </div>
+    </div>
+    <div class="card ds-viewer" id="dsViewer" hidden>
+      <div class="ds-head"><div><h3 id="dsVTitle">Frame</h3><p class="muted" id="dsVSub"></p></div><div class="ds-vnav"><button type="button" id="dsVPrev">‹ Prev</button><button type="button" id="dsVNext">Next ›</button><button type="button" id="dsVMap">Show on map</button><button type="button" id="dsVClose">Close</button></div></div>
+      <div class="ds-vgrid">
+        <div class="ds-vimg"><canvas id="dsVCanvas" width="960" height="720" aria-label="Captured frame"></canvas>
+          <div class="ds-vtools"><div class="ds-layers" role="group" aria-label="Band"><button type="button" data-ds-band="rgb" class="on">RGB</button><button type="button" data-ds-band="nir">NIR</button><button type="button" data-ds-band="ndvi">NDVI</button></div><label class="ds-ovl"><input type="checkbox" id="dsVOverlay"> AI detections</label><div class="ds-zoom"><button type="button" data-ds-zoom="out" aria-label="Zoom out">−</button><span id="dsVZoom">1.0×</span><button type="button" data-ds-zoom="in" aria-label="Zoom in">+</button><button type="button" data-ds-zoom="fit">Fit</button></div></div>
+        </div>
+        <div class="ds-vside"><canvas id="dsVMini" width="200" height="150" aria-label="Whole frame; click to jump"></canvas><p class="ds-note" style="margin:4px 0 8px">Scroll, pinch or double-click to zoom, drag to pan, or click the small frame to jump. Zoom stops at the sensor's native resolution.</p><p class="ds-hint" id="dsVHint"></p><table class="ds-exif" id="dsVExif"></table></div>
       </div>
     </div>
     <div id="dsAnalysis" hidden></div>
@@ -3125,9 +3180,12 @@ cropTwinMode.addEventListener('change',()=>{syncCropMeshMode();updateAppleFactor
 <!-- droneScript -->
 <script id="droneScript">
 /* LiDO2 · Drone Survey simulation (DJI Mavic 3M over the Punchbowl Haven terraced map).
- * Plans a mapping mission over a block, checks the regulatory/weather gate, flies it in 3D over the
- * terraced map, "processes" the capture and analyses every planned tree in parcel 1004 (NDVI/NDRE).
- * Everything here is simulated: no aircraft is controlled and no real imagery is used.
+ * The orchard has a hidden "true" state (vigour, water stress, a disease patch, an early nutrient signal,
+ * dead trees). The drone flies a planned mission over the 3D scene and every capture is rendered from the
+ * drone's own camera position, so the frames show what the sensor would see (RGB, NIR, NDVI). Processing then
+ * runs a simulated AI pipeline: crown detection against the planting design, peer-normalised anomaly scores,
+ * Getis-Ord Gi* hotspots, change detection and an explainable cause classifier with soil and weather context.
+ * Everything is simulated: no aircraft is controlled and no real imagery or trained model is used.
  * Camera figures are DJI's published Mavic 3M values as used by this model; check the current spec sheet. */
 {
  const sec=document.getElementById('drone');
@@ -3135,229 +3193,508 @@ cropTwinMode.addEventListener('change',()=>{syncCropMeshMode();updateAppleFactor
  const THREE_URL='https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js',THREE_SRI='sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu';
  const $=id=>document.getElementById(id),fmt=(n,d=0)=>(+n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mean=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:0;
+ const median=a=>{const s=[...a].sort((x,y)=>x-y),n=s.length;return n?(n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2):0};
+ const pct=v=>Math.round(v*100)+'%',pct1=v=>(Math.floor(v*1000)/10).toFixed(1)+'%',lc=s=>s[0].toLowerCase()+s.slice(1),sgn=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(2),reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  // DJI Mavic 3M camera model (GSD = altitude / k, in cm/px)
  const CAM={rgb:{label:'RGB · 4/3 CMOS, 20 MP',k:36.5,w:5280,h:3956},ms:{label:'Multispectral · 4 × 5 MP (G, R, RE, NIR)',k:21.6,w:2592,h:1944}};
- const MAX_FLIGHT_MIN=43,USABLE_MIN=25,MAX_WIND=12,MB_PER_CAPTURE=52,VS=.35; // VS: vertical scale of the 3D view
- const CROWN={'G.935':1.6,'M26':1.8,'M9':1.2}; // planned year-3 crown diameters (m)
+ const MAX_FLIGHT_MIN=43,USABLE_MIN=25,MAX_WIND=12,MB_PER_CAPTURE=52,VS=.35,SWAP_S=150;
+ const CROWN={'G.935':1.6,'M26':1.8,'M9':1.2},HEIGHT={'G.935':2.6,'M26':2.9,'M9':2.3}; // planned year-3 crown diameter / tree height (m)
+ const SOIL={ph:5.4,ca:2.6,mg:1.1},WX={rain14:9,et0:4.6},DATE='20260715',PREV='17 June';
  const GATE=['Pilot block and site access confirmed','Aircraft, pilot, dates and mission purpose fixed','Drone One-Stop airspace / flight approval recorded','Aerial-photography / military coordination recorded (Haean-myeon)','Equipment / radio conformity confirmed','Weather, batteries, storage and backups checked','Written go/no-go record approved'];
- let PB=null,T=null,renderer,scene,camera,world,terrainGroup,treeMesh,pathLine,capMesh,drone,footprint,frustum,started=false;
- const view={yaw:-.75,pitch:.62,dist:1,follow:true};
- let plan=null,flight=null,analysis=null,layer='rgb',validations={},reobs=[];
+ const CAUSE={water:{label:'Water stress',col:'#3d8bd9'},disease:{label:'Foliar disease / pest',col:'#d9534f'},nutrient:{label:'Nutrient (Mg / Ca) deficiency',col:'#e0a100'},artefact:{label:'Illumination artefact',col:'#9b8fb5'}};
+ const KIND={gap:'#6b4f3a',unmatched:'#8e6bbf',isolated:'#e07b39'};
+ const ADVICE={
+  water:{title:'Water-stress pattern',change:'If drip pressure and emitters at the lower headland are normal, water stress drops and a root or soil problem moves up: add a soil-moisture reading at the same spot.',actions:['Check drip-line pressure and emitters at the lower headland today.','Read soil moisture at 20 and 40 cm in the flagged rows and in a healthy row.'],reobs:['Nadir · multispectral',40,'7 days after the irrigation check']},
+  disease:{title:'Canopy decline cluster',change:'If leaves show no lesions, spots or pests, look at root damage or herbicide drift; a lab ID of a leaf sample settles it.',actions:['Scout the patch on foot within 48 h; photograph leaves on both sides.','Take a leaf sample for lab identification; disinfect pruning tools between trees.'],reobs:['Oblique + nadir · RGB close-up',25,'within 48 h']},
+  nutrient:{title:'Early chlorophyll decline (NDRE-only)',change:'If leaf Mg and Ca come back in range, the red-edge signal is more likely early water or root stress.',actions:['Send a leaf tissue sample (Mg, Ca, K) from the flagged trees and from healthy M9 peers.','Compare with the dolomitic-lime scenario in the PHAC Soil Lab.'],reobs:['Nadir · multispectral',40,'in 14 days, same time of day']},
+  artefact:{title:'Likely illumination artefact',change:'If the pattern is still there in a flight between 11:00 and 13:00, treat it as real canopy stress.',actions:['No field action. Re-fly the edge rows between 11:00 and 13:00.'],reobs:['Nadir · multispectral',50,'next flight near solar noon']}};
+ let PB=null,T=null,renderer,scene,camera,capCam,sun,raycaster,crownMesh,ringMesh,pathLine,capMesh,drone,footprint,frustum,selFoot,started=false,MATS=[],COL=null,DISP=null,feedCtx=null,lastFeed=0;
+ const view={yaw:-.75,pitch:.62,dist:1,follow:true,target:null};
+ let plan=null,flight=null,analysis=null,layer='rgb',validations={},reobs=[],trees=[],rowsInfo={},caps=[],viewer=null,selTree=null,labelsFed=0;
 
- /* ---------- UI scaffolding ---------- */
- $('dsGate').innerHTML=GATE.map((g,i)=>'<label class="ds-check"><input type="checkbox" data-ds-gate="'+i+'"><span>'+esc(g)+'</span></label>').join('');
- const inputs=['dsBlock','dsAlt','dsFront','dsSide','dsSpeed','dsSensor','dsWind','dsHour','dsInterval'];
- const val=id=>$(id).value;
-
- /* ---------- geometry helpers ---------- */
+ /* ---------- small helpers ---------- */
+ function rng(seed){let s=(seed>>>0)||1;return()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return((s>>>0)%1e6)/1e6}}
+ function gauss(r){return Math.sqrt(-2*Math.log(r()+1e-9))*Math.cos(2*Math.PI*r())}
+ function ramp(v){v=clamp(v,0,1);const st=[[0,[178,34,34]],[.35,[230,126,34]],[.6,[241,196,15]],[.8,[124,179,66]],[1,[27,122,62]]];for(let i=1;i<st.length;i++)if(v<=st[i][0]){const[a,ca]=st[i-1],[b,cb]=st[i],k=(v-a)/(b-a);return'rgb('+ca.map((c,j)=>Math.round(c+(cb[j]-c)*k)).join(',')+')'}return'rgb(27,122,62)'}
+ const ndC=v=>ramp((v-.4)/.5),lin=c=>new T.Color(c).convertSRGBToLinear(),grey=v=>new T.Color(v,v,v).convertSRGBToLinear();
+ const val=id=>$(id).value,rowSort=(a,b)=>a[0]===b[0]?+a.slice(1)-+b.slice(1):a<b?1:-1;
  function blockRings(id){return PB.blocks[id].parcels.map(p=>PB.parcels[p].ring)}
- function terraceY(id){const e=PB.blocks[id].elev;return ((e[0]+e[1])/2-585)*VS}
+ function terraceY(id){const e=PB.blocks[id].elev;return((e[0]+e[1])/2-585)*VS}
  function pca(points){const n=points.length,mx=points.reduce((a,p)=>a+p[0],0)/n,mz=points.reduce((a,p)=>a+p[1],0)/n;let sxx=0,szz=0,sxz=0;points.forEach(p=>{sxx+=(p[0]-mx)**2;szz+=(p[1]-mz)**2;sxz+=(p[0]-mx)*(p[1]-mz)});const a=.5*Math.atan2(2*sxz,sxx-szz);return{c:[mx,mz],u:[Math.cos(a),Math.sin(a)],v:[-Math.sin(a),Math.cos(a)]}}
  const toST=(f,p)=>[(p[0]-f.c[0])*f.u[0]+(p[1]-f.c[1])*f.u[1],(p[0]-f.c[0])*f.v[0]+(p[1]-f.c[1])*f.v[1]];
  const toXZ=(f,s,t)=>[f.c[0]+s*f.u[0]+t*f.v[0],f.c[1]+s*f.u[1]+t*f.v[1]];
  function scan(ringsST,t){let xs=[];ringsST.forEach(r=>{for(let i=0;i<r.length;i++){const a=r[i],b=r[(i+1)%r.length];if((a[1]-t)*(b[1]-t)<0)xs.push(a[0]+(t-a[1])/(b[1]-a[1])*(b[0]-a[0]))}});xs.sort((a,b)=>a-b);return xs.length>=2?[xs[0],xs[xs.length-1]]:null}
+ function sunPos(h){const R=Math.PI/180,lat=38.28*R,dec=21.6*R,H=15*(h-12.47)*R,el=Math.asin(Math.sin(lat)*Math.sin(dec)+Math.cos(lat)*Math.cos(dec)*Math.cos(H)),az=Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(lat)-Math.tan(dec)*Math.cos(lat))+Math.PI;return{el:el/R,az:az/R}}
+ const clock=s=>{const t=Math.round(s);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+
+ /* ---------- the orchard's hidden true state (parcel 1004, mid-July of season 3) ---------- */
+ function makeTruth(){
+  const r=rng(1004),MISSING=[['U2',31],['U9',7],['L3',22],['L7',40],['L7',41],['L8',12],['L11',5],['L14',9],['U6',38]];
+  trees=PB.rows.positions.map((p,i)=>({i,x:p[0],z:p[1],root:p[2],row:p[3],pos:p[4],id:'B6-'+p[3]+'-'+String(p[4]).padStart(3,'0'),bank:p[3][0],n:+p[3].slice(1)}));
+  rowsInfo={};trees.forEach(t=>(rowsInfo[t.row]=rowsInfo[t.row]||[]).push(t));Object.values(rowsInfo).forEach(l=>l.sort((a,b)=>a.pos-b.pos));
+  trees.forEach(t=>{
+   const len=t.len=rowsInfo[t.row].length,v=({'G.935':1,'M26':1.05,'M9':.9})[t.root]*(1+gauss(r)*.05);
+   const base=.80+({'G.935':.005,'M26':.012,'M9':-.025})[t.root]+gauss(r)*.012,baseRe=.43+({'G.935':.004,'M26':.01,'M9':-.018})[t.root]+gauss(r)*.008;
+   let nd=base,re=baseRe,s=0,cause='',pl=0,plr=0,dc=1,tint=[0,0,0];
+   if(t.bank==='L'&&t.n>=12&&t.pos>18){s=Math.min(1,(t.pos-18)/(len-18))*(.55+.45*(t.n-11)/4);nd-=.02+.1*s;re-=.01+.05*s;cause='water';dc=1-.1*s;tint=[.8*s,0,.2*s]}
+   if(t.row==='U4'&&t.pos>=13&&t.pos<=26){s=Math.max(0,1-Math.abs(t.pos-19.5)/7);nd-=.04+.2*s;re-=.025+.11*s;cause='disease';pl=s>.6?.05+.12*(s-.6):0;plr=pl*.55;dc=1-.15*s;tint=[.15*s,.9*s,0]}
+   if((t.row==='L8'||t.row==='L9')&&t.pos>=30&&t.pos<=50){s=1-Math.abs(t.pos-40)/12;nd-=.012*s;re-=.065*s;cause='nutrient';pl=.006*s;plr=.035*s;tint=[.1*s,0,.6*s]}
+   t.dead=MISSING.some(([a,b])=>a===t.row&&b===t.pos);
+   if(t.dead){nd=.22+r()*.04;re=.11+r()*.02;cause='missing';s=1}
+   t.cause=cause;t.sev=s;t.tint=tint;t.truth={ndvi:nd,ndre:re};
+   t.prev=t.dead?{ndvi:nd+gauss(r)*.01,ndre:re}:{ndvi:base-.02-pl,ndre:baseRe-.012-plr};
+   t.hist=t.dead?nd:base-.07-pl*.3;
+   t.crownD=t.dead?0:CROWN[t.root]*v*dc;t.h=t.dead?1.1:HEIGHT[t.root]*v;
+  });
+ }
+
+ /* ---------- UI scaffolding ---------- */
+ $('dsGate').innerHTML=GATE.map((g,i)=>'<label class="ds-check"><input type="checkbox" data-ds-gate="'+i+'"><span>'+esc(g)+'</span></label>').join('');
+ const inputs=['dsBlock','dsAlt','dsFront','dsSide','dsSpeed','dsSensor','dsWind','dsHour','dsInterval'];
 
  /* ---------- mission planning ---------- */
  function makePlan(){
-  const block=val('dsBlock'),alt=+val('dsAlt'),front=+val('dsFront')/100,side=+val('dsSide')/100,speed=+val('dsSpeed'),sensor=val('dsSensor'),interval=+val('dsInterval');
-  const drive=sensor==='rgb'?CAM.rgb:CAM.ms; // the camera whose footprint sets the overlap
-  const gsdRgb=alt/CAM.rgb.k,gsdMs=alt/CAM.ms.k,gsd=alt/drive.k;
+  const block=val('dsBlock'),alt=+val('dsAlt'),front=+val('dsFront')/100,side=+val('dsSide')/100,speed=+val('dsSpeed'),sensor=val('dsSensor'),interval=+val('dsInterval'),wind=+val('dsWind'),hour=+val('dsHour');
+  const drive=sensor==='rgb'?CAM.rgb:CAM.ms,gsdRgb=alt/CAM.rgb.k,gsdMs=alt/CAM.ms.k,gsd=alt/drive.k;
   const fw=gsd*drive.w/100,fh=gsd*drive.h/100,lineGap=fw*(1-side),shotGap=fh*(1-front);
-  const rings=blockRings(block),pts=rings.flat(),f=pca(pts),rs=rings.map(r=>r.map(p=>toST(f,p)));
-  const tmin=Math.min(...rs.flat().map(p=>p[1])),tmax=Math.max(...rs.flat().map(p=>p[1]));
-  const nLines=Math.max(1,Math.ceil((tmax-tmin)/lineGap)),t0=(tmin+tmax)/2-(nLines-1)*lineGap/2;
-  const lines=[];for(let k=0;k<nLines;k++){const t=t0+k*lineGap;let iv=scan(rs,t);if(!iv){iv=scan(rs,Math.max(tmin+.5,Math.min(tmax-.5,t)));if(!iv)continue}let [a,b]=iv;a-=fh/2;b+=fh/2;if(k%2)[a,b]=[b,a];lines.push({t,a,b,len:Math.abs(b-a)})}
-  const y0=terraceY(block),yAlt=y0+alt*VS,shots=[];let dist=0;
-  const way=[];const home=toXZ(f,lines[0].a+(lines[0].a<lines[0].b?-25:25),lines[0].t);
-  way.push([home[0],y0+.5,home[1]],[home[0],yAlt,home[1]]);
-  lines.forEach((L,k)=>{const p0=toXZ(f,L.a,L.t),p1=toXZ(f,L.b,L.t);way.push([p0[0],yAlt,p0[1]],[p1[0],yAlt,p1[1]]);const n=Math.floor(L.len/shotGap)+1;for(let i=0;i<n;i++){const s=L.a+(L.b>L.a?1:-1)*i*shotGap;const q=toXZ(f,s,L.t);shots.push({x:q[0],z:q[1],line:k})}});
-  const last=way[way.length-1];way.push([home[0],yAlt,home[1]],[home[0],y0+.5,home[1]]);
-  for(let i=1;i<way.length;i++){const a=way[i-1],b=way[i];dist+=Math.hypot(b[0]-a[0],(b[1]-a[1])/VS,b[2]-a[2])}
-  const climb=2*alt/5,turns=lines.length*6,cruise=(dist-2*alt)/speed,timeS=cruise+climb+turns,minutes=timeS/60;
-  const area=PB.blocks[block].area/1e4,batteries=Math.max(1,Math.ceil(minutes/USABLE_MIN)),trigger=shotGap/speed;
-  // tree coverage (only B6 has planned trees)
-  const trees=block==='B6'?PB.rows.positions.map((p,i)=>{const st=toST(f,[p[0],p[1]]);const covered=lines.some(L=>Math.abs(st[1]-L.t)<=fw/2&&st[0]>=Math.min(L.a,L.b)&&st[0]<=Math.max(L.a,L.b));return{i,x:p[0],z:p[1],root:p[2],row:p[3],pos:p[4],id:'B6-'+p[3]+'-'+String(p[4]).padStart(3,'0'),covered}}):[];
-  const crownPx=Math.min(...Object.values(CROWN))/(gsdMs/100);
-  const wind=+val('dsWind'),hour=+val('dsHour'),warns=[];
+  const rings=blockRings(block),f=pca(rings.flat()),rs=rings.map(r=>r.map(p=>toST(f,p))),all=rs.flat();
+  const tmin=Math.min(...all.map(p=>p[1])),tmax=Math.max(...all.map(p=>p[1]));
+  const nLines=Math.max(1,Math.ceil((tmax-tmin)/lineGap)),t0=(tmin+tmax)/2-(nLines-1)*lineGap/2,lines=[];
+  for(let k=0;k<nLines;k++){const t=t0+k*lineGap,iv=scan(rs,t)||scan(rs,clamp(t,tmin+.5,tmax-.5));if(!iv)continue;let[a,b]=iv;a-=fh/2;b+=fh/2;if(lines.length%2)[a,b]=[b,a];lines.push({t,a,b,len:Math.abs(b-a),dir:b>a?1:-1})}
+  const y0=terraceY(block),yAlt=y0+alt*VS,W=(x,y,z,line=-1,wait=0)=>({p:[x,y,z],line,wait}),home=f.c,shots=[];
+  const way=[W(home[0],y0+.3,home[1]),W(home[0],yAlt,home[1])];
+  lines.forEach((L,k)=>{const p0=toXZ(f,L.a,L.t),p1=toXZ(f,L.b,L.t);way.push(W(p0[0],yAlt,p0[1],k),W(p1[0],yAlt,p1[1],k));const n=Math.floor(L.len/shotGap)+1;for(let i=0;i<n;i++){const s=L.a+L.dir*i*shotGap,q=toXZ(f,s,L.t);shots.push({x:q[0],z:q[1],line:k,s})}});
+  way.push(W(home[0],yAlt,home[1]),W(home[0],y0+.3,home[1]));
+  let dist=0;for(let i=1;i<way.length;i++){const a=way[i-1].p,b=way[i].p;dist+=Math.hypot(b[0]-a[0],b[2]-a[2])}
+  const timeS=dist/speed+alt/5+alt/3+lines.length*(speed/2.5+3),minutes=timeS/60,batteries=Math.max(1,Math.ceil(minutes/USABLE_MIN)),trigger=shotGap/speed;
+  const cov=new Uint8Array(trees.length);
+  if(block==='B6')trees.forEach(t=>{const st=toST(f,[t.x,t.z]);cov[t.i]=lines.some(L=>Math.abs(st[1]-L.t)<=fw/2&&st[0]>=Math.min(L.a,L.b)&&st[0]<=Math.max(L.a,L.b))?1:0});
+  const crownPx=Math.min(...Object.values(CROWN))/(gsdMs/100),sp=sunPos(hour),warns=[];
   if(front<.7||side<.65)warns.push(['warn','Overlap below 70 % front / 65 % side: tree crowns may not reconstruct cleanly in the orthomosaic.']);
-  if(trigger<interval)warns.push(['bad','Photos would be needed every '+fmt(trigger,1)+' s, faster than the '+fmt(interval,1)+' s trigger interval set: slow down or fly higher.']);
+  if(trigger<interval)warns.push(['bad','Photos would be needed every '+fmt(trigger,1)+' s, faster than the '+fmt(interval,1)+' s trigger interval: slow down or fly higher.']);
   if(crownPx<15)warns.push(['warn','Only about '+fmt(crownPx)+' multispectral pixels across the smallest crown (M9): tree-level matching becomes unreliable. Fly lower.']);
-  if(minutes>USABLE_MIN)warns.push(['warn','Mission needs '+batteries+' batteries at '+USABLE_MIN+' min usable each (of '+MAX_FLIGHT_MIN+' min maximum).']);
-  if(wind>8&&wind<=MAX_WIND)warns.push(['warn','Wind '+wind+' m/s: expect motion blur and less stable multispectral readings.']);
-  if(hour<10||hour>14)warns.push(['warn','Capture at '+hour+':00: low sun and long shadows bias the indices. 10:00–14:00 is preferred.']);
-  plan={block,alt,front,side,speed,sensor,gsdRgb,gsdMs,fw,fh,lineGap,shotGap,lines,way,shots,dist,timeS,minutes,area,batteries,trigger,trees,crownPx,f,y0,yAlt,warns,wind,hour,interval};
+  if(minutes>USABLE_MIN)warns.push(['warn','Mission needs '+batteries+' batteries at '+USABLE_MIN+' min usable each (of '+MAX_FLIGHT_MIN+' min maximum); the drone returns home to swap.']);
+  if(wind>8&&wind<=MAX_WIND)warns.push(['warn','Wind '+wind+' m/s: expect motion-blurred frames and less stable multispectral readings.']);
+  if(hour<10||hour>14)warns.push(['warn','Capture at '+hour+':00, sun '+Math.round(sp.el)+'° high: long shadows from trees and terrace banks bias the indices. 10:00–14:00 is preferred.']);
+  const xs=way.map(w=>w.p[0]),zs=way.map(w=>w.p[2]),ext=Math.max(160,Math.hypot(Math.max(...xs)-Math.min(...xs),Math.max(...zs)-Math.min(...zs)));
+  const blurP=(wind>8?.12:wind>5?.035:.006)+(speed>10?.05:0);
+  plan={block,alt,front,side,speed,sensor,gsdRgb,gsdMs,fw,fh,lineGap,shotGap,lines,way,shots,dist,timeS,minutes,area:PB.blocks[block].area/1e4,batteries,trigger,cov,crownPx,f,y0,yAlt,warns,wind,hour,interval,sun:sp,ext,blurP};
   return plan;
  }
  function gateStatus(){const all=[...sec.querySelectorAll('[data-ds-gate]')].every(c=>c.checked),wind=+val('dsWind');if(!all)return['nogo','NO-GO · regulatory gate 0 is not fully recorded'];if(wind>MAX_WIND)return['nogo','NO-GO · wind '+wind+' m/s exceeds the 12 m/s limit'];return['go','GO · gate recorded and weather within limits (simulation)']}
  function renderPlan(){
   const p=makePlan();
-  const kp=[['Area',fmt(p.area,2)+' ha'],['GSD RGB',fmt(p.gsdRgb,2)+' cm/px'],['GSD multispectral',fmt(p.gsdMs,2)+' cm/px'],['Flight lines',p.lines.length+' × '+fmt(p.lineGap,1)+' m apart'],['Capture points',fmt(p.shots.length)],['Flight time',fmt(p.minutes,1)+' min'],['Batteries',p.batteries],['Data volume','≈ '+fmt(p.shots.length*MB_PER_CAPTURE/1024,1)+' GB']];
+  const kp=[['Area',fmt(p.area,2)+' ha'],['GSD RGB',fmt(p.gsdRgb,2)+' cm/px'],['GSD multispectral',fmt(p.gsdMs,2)+' cm/px'],['Flight lines',p.lines.length+' × '+fmt(p.lineGap,1)+' m apart'],['Capture points',fmt(p.shots.length)],['Flight time','≈ '+fmt(p.minutes,1)+' min'],['Batteries',p.batteries],['Data volume','≈ '+fmt(p.shots.length*MB_PER_CAPTURE/1024,1)+' GB']];
   $('dsKpis').innerHTML=kp.map(([a,b])=>'<div><small>'+a+'</small><b>'+b+'</b></div>').join('');
   $('dsWarn').innerHTML=p.warns.length?p.warns.map(([c,t])=>'<li class="'+c+'">'+esc(t)+'</li>').join(''):'<li class="ok">Plan is within the recommended overlap, trigger and resolution ranges.</li>';
-  $('dsAltOut').textContent=p.alt+' m';$('dsFrontOut').textContent=Math.round(p.front*100)+' %';$('dsSideOut').textContent=Math.round(p.side*100)+' %';$('dsSpeedOut').textContent=p.speed+' m/s';$('dsWindOut').textContent=p.wind+' m/s';$('dsHourOut').textContent=p.hour+':00';
+  $('dsAltOut').textContent=p.alt+' m';$('dsFrontOut').textContent=Math.round(p.front*100)+' %';$('dsSideOut').textContent=Math.round(p.side*100)+' %';$('dsSpeedOut').textContent=p.speed+' m/s';$('dsWindOut').textContent=p.wind+' m/s';$('dsHourOut').textContent=p.hour+':00 · sun '+Math.round(p.sun.el)+'°';
   const g=gateStatus();$('dsGo').className='ds-go '+g[0];$('dsGo').textContent=g[1];
   $('dsFly').disabled=g[0]!=='go'||p.warns.some(w=>w[0]==='bad');
-  if(T){buildPlanScene();resetFlight()}
-  setStep('plan');
+  if(T){buildPlanScene();setSun()}
+  resetFlight();resetCaptures();setStep('plan');
  }
 
  /* ---------- 3D scene ---------- */
  function loadThree(){if(window.THREE)return Promise.resolve();return new Promise((res,rej)=>{let sc=document.querySelector('script[src="'+THREE_URL+'"]');if(sc){sc.addEventListener('load',res);sc.addEventListener('error',rej);return}sc=document.createElement('script');sc.src=THREE_URL;sc.integrity=THREE_SRI;sc.crossOrigin='anonymous';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})}
- const lin=c=>new T.Color(c).convertSRGBToLinear();
+ const L1=o=>{o.traverse(x=>x.layers.set(1));return o};
+ function genTex(mode,rep){ // cover crop / grass tile, 25 m across
+  const cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d'),r=rng(31);
+  const pal={rgb:['#6b8a3d','#7a9849','#5c7934','#8c8a55'],nir:['#a2a2a2','#b4b4b4','#909090','#7c7c7c'],ndvi:[ndC(.52),ndC(.57),ndC(.47),ndC(.38)]}[mode];
+  g.fillStyle=pal[0];g.fillRect(0,0,256,256);
+  for(let i=0;i<900;i++){g.fillStyle=pal[1+Math.floor(r()*3)];g.globalAlpha=.25+r()*.4;g.beginPath();g.ellipse(r()*256,r()*256,2+r()*9,1+r()*5,r()*3,0,7);g.fill()}
+  const tex=new T.CanvasTexture(cv);tex.encoding=T.sRGBEncoding;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(rep,rep);tex.anisotropy=4;return tex}
+ function terrainTex(mode){ // B6 surface: grass alleys, herbicide strips under the rows, drip lines
+  const pts=PB.blocks.B6.parcels.flatMap(p=>PB.parcels[p].ring),minX=Math.min(...pts.map(p=>p[0]))-3,maxX=Math.max(...pts.map(p=>p[0]))+3,minY=Math.min(...pts.map(p=>-p[1]))-3,maxY=Math.max(...pts.map(p=>-p[1]))+3;
+  const W=maxX-minX,H=maxY-minY,ppm=Math.min(10,4096/Math.max(W,H)),cw=Math.ceil(W*ppm),ch=Math.ceil(H*ppm);
+  const cv=document.createElement('canvas');cv.width=cw;cv.height=ch;const g=cv.getContext('2d'),r=rng(77);
+  const X=x=>(x-minX)*ppm,Y=z=>(1-((-z)-minY)/H)*ch;
+  const pal={rgb:{grass:'#6f8d3f',light:'#80a04d',dark:'#5b7833',soil:'#87715a',drip:'#262626'},nir:{grass:'#a8a8a8',light:'#b9b9b9',dark:'#939393',soil:'#4c4c4c',drip:'#202020'},ndvi:{grass:ndC(.55),light:ndC(.6),dark:ndC(.5),soil:ndC(.15),drip:ndC(.1)}}[mode];
+  g.fillStyle=pal.grass;g.fillRect(0,0,cw,ch);
+  for(let i=0;i<cw*ch/700;i++){g.fillStyle=r()<.5?pal.light:pal.dark;g.globalAlpha=.2+r()*.35;g.beginPath();g.ellipse(r()*cw,r()*ch,(.3+r()*1.4)*ppm,(.2+r()*.7)*ppm,r()*3,0,7);g.fill()}
+  g.globalAlpha=1;g.lineCap='round';
+  const line=(ax,az,bx,bz,w,col,a=1)=>{g.strokeStyle=col;g.globalAlpha=a;g.lineWidth=w;g.beginPath();g.moveTo(X(ax),Y(az));g.lineTo(X(bx),Y(bz));g.stroke();g.globalAlpha=1};
+  Object.values(rowsInfo).forEach(l=>{const a=l[0],b=l[l.length-1],dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz)||1,ux=dx/len,uz=dz/len,e=1.6,sp=a.bank==='U'?1.75:1.5;
+   const ax=a.x-ux*e,az=a.z-uz*e,bx=b.x+ux*e,bz=b.z+uz*e;
+   line(ax-uz*sp,az+ux*sp,bx-uz*sp,bz+ux*sp,1.4*ppm,pal.light,.5); // mower stripe in the alley
+   line(ax,az,bx,bz,1.1*ppm,pal.soil);                              // herbicide strip
+   line(ax+uz*.18,az-ux*.18,bx+uz*.18,bz-ux*.18,Math.max(1,.05*ppm),pal.drip,.8)}); // drip line
+  const tex=new T.CanvasTexture(cv);tex.encoding=T.sRGBEncoding;tex.anisotropy=8;tex.repeat.set(1/W,1/H);tex.offset.set(-minX/W,-minY/H);return tex}
+ function crownRGB(t){const c=new T.Color().setHSL((96+((t.i*37)%13)-6)/360,.42+((t.i*11)%5)/50,.25+((t.i*53)%7)/160);const[y,b,p]=t.tint;if(y)c.lerp(new T.Color('#b3ad55'),y*.85);if(b)c.lerp(new T.Color('#86653a'),Math.min(1,b*1.05));if(p)c.lerp(new T.Color('#a2c55e'),p*.8);return c.convertSRGBToLinear()}
  function init(){
   T=window.THREE;const stage=$('dsStage');
-  try{renderer=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){$('dsStageMsg').textContent='WebGL is not available in this browser; the plan and analysis still work.';return}
-  renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));renderer.outputEncoding=T.sRGBEncoding;renderer.shadowMap.enabled=true;
+  try{renderer=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){$('dsStageMsg').textContent='WebGL is not available in this browser; the plan still works, but frames and analysis need the 3D scene.';return}
+  renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));renderer.outputEncoding=T.sRGBEncoding;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
   stage.prepend(renderer.domElement);renderer.domElement.setAttribute('aria-label','3D view of the drone survey over the terraced blocks');
-  scene=new T.Scene();scene.fog=new T.Fog(0xcfe0e6,500,1600);camera=new T.PerspectiveCamera(40,1,.5,5000);
-  scene.add(new T.HemisphereLight(0xe8f2ff,0x4a4433,.85));const sun=new T.DirectionalLight(0xfff3dd,1.05);sun.position.set(-250,500,300);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-500,right:500,top:500,bottom:-500,near:10,far:2000});scene.add(sun);
-  const ground=new T.Mesh(new T.PlaneGeometry(5000,5000),new T.MeshStandardMaterial({color:lin('#5c7a49'),roughness:1}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
-  terrainGroup=new T.Group();scene.add(terrainGroup);
-  const wall=new T.MeshStandardMaterial({color:lin('#6b5639'),roughness:1});
-  for(const [id,b] of Object.entries(PB.blocks)){const top=terraceY(id);b.parcels.forEach(pid=>{const ring=PB.parcels[pid].ring,shape=new T.Shape(ring.map(([x,z])=>new T.Vector2(x,-z)));const geo=new T.ExtrudeGeometry(shape,{depth:top,bevelEnabled:false});geo.rotateX(-Math.PI/2);const m=new T.Mesh(geo,[new T.MeshStandardMaterial({color:lin(id==='B6'?'#6f9a4c':'#9a865e'),roughness:.95}),wall]);m.receiveShadow=true;m.castShadow=true;terrainGroup.add(m)})}
-  // trees in 1004
-  const pos=PB.rows.positions,geo=new T.ConeGeometry(1.2,3.6,6);geo.translate(0,1.8,0);
-  treeMesh=new T.InstancedMesh(geo,new T.MeshStandardMaterial({color:0xffffff,roughness:.8}),pos.length);const M=new T.Matrix4(),y=terraceY('B6');
-  pos.forEach((p,i)=>{M.makeTranslation(p[0],y,p[1]);treeMesh.setMatrixAt(i,M)});treeMesh.castShadow=true;scene.add(treeMesh);
-  // drone (drawn ×20 so it is visible at site scale)
-  drone=new T.Group();const body=new T.Mesh(new T.BoxGeometry(.35,.1,.22),new T.MeshStandardMaterial({color:0x3b3f44,metalness:.3,roughness:.5}));drone.add(body);
-  const armMat=new T.MeshStandardMaterial({color:0x2a2d31}),propMat=new T.MeshBasicMaterial({color:0xdfe6ea,transparent:true,opacity:.55,side:T.DoubleSide});drone.userData.props=[];
-  [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([a,b])=>{const arm=new T.Mesh(new T.BoxGeometry(.2,.025,.025),armMat);arm.position.set(a*.17,.02,b*.13);arm.rotation.y=Math.atan2(b*.13,a*.17);drone.add(arm);const prop=new T.Mesh(new T.CircleGeometry(.09,20),propMat);prop.rotation.x=-Math.PI/2;prop.position.set(a*.26,.06,b*.2);drone.add(prop);drone.userData.props.push(prop)});
-  const cam=new T.Mesh(new T.BoxGeometry(.07,.06,.07),new T.MeshStandardMaterial({color:0x111111}));cam.position.set(.17,-.06,0);drone.add(cam);
-  drone.scale.setScalar(20);scene.add(drone);
-  footprint=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:.22,side:T.DoubleSide,depthWrite:false}));footprint.rotation.x=-Math.PI/2;scene.add(footprint);
-  frustum=new T.LineSegments(new T.BufferGeometry(),new T.LineBasicMaterial({color:0xffd23f,transparent:true,opacity:.7}));scene.add(frustum);
-  bind();buildPlanScene();resetFlight();colourTrees();resize();new ResizeObserver(resize).observe(stage);requestAnimationFrame(loop);
+  scene=new T.Scene();scene.fog=new T.Fog(0xcfe0e6,600,1800);
+  camera=new T.PerspectiveCamera(40,1,.5,5000);camera.layers.enable(1);capCam=new T.PerspectiveCamera(50,4/3,1,600);raycaster=new T.Raycaster();
+  scene.add(new T.HemisphereLight(0xe8f2ff,0x4a4433,.7));
+  sun=new T.DirectionalLight(0xfff3dd,1.1);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;Object.assign(sun.shadow.camera,{left:-170,right:170,top:170,bottom:-170,near:10,far:1200});scene.add(sun,sun.target);
+  const S=o=>new T.MeshStandardMaterial(Object.assign({roughness:.95},o)),B=o=>new T.MeshBasicMaterial(o);
+  const gnd={rgb:S({map:genTex('rgb',200)}),nir:B({map:genTex('nir',200)}),ndvi:B({map:genTex('ndvi',200)})};
+  const ground=new T.Mesh(new T.PlaneGeometry(5000,5000),gnd.rgb);ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);MATS.push({mesh:ground,...gnd});
+  const gen={rgb:S({map:genTex('rgb',1/25)}),nir:B({map:genTex('nir',1/25)}),ndvi:B({map:genTex('ndvi',1/25)})};
+  const b6={rgb:S({map:terrainTex('rgb')}),nir:B({map:terrainTex('nir')}),ndvi:B({map:terrainTex('ndvi')})};
+  const wall={rgb:S({color:lin('#6b5639')}),nir:B({color:grey(.3)}),ndvi:B({color:lin(ndC(.15))})};
+  for(const[id,b]of Object.entries(PB.blocks)){const top=terraceY(id),tm=id==='B6'?b6:gen;b.parcels.forEach(pid=>{const shape=new T.Shape(PB.parcels[pid].ring.map(([x,z])=>new T.Vector2(x,-z))),geo=new T.ExtrudeGeometry(shape,{depth:top,bevelEnabled:false});geo.rotateX(-Math.PI/2);const m=new T.Mesh(geo,[tm.rgb,wall.rgb]);m.receiveShadow=true;m.castShadow=true;scene.add(m);MATS.push({mesh:m,rgb:[tm.rgb,wall.rgb],nir:[tm.nir,wall.nir],ndvi:[tm.ndvi,wall.ndvi]})})}
+  // trees of the planting design: crown, trunk, trellis posts
+  const y6=terraceY('B6'),M=new T.Matrix4(),Q=new T.Quaternion(),Sv=new T.Vector3(),P=new T.Vector3(),E=new T.Euler();
+  crownMesh=new T.InstancedMesh(new T.IcosahedronGeometry(.5,1),S({color:0xffffff,flatShading:true,roughness:.9}),trees.length);
+  trees.forEach(t=>{E.set(0,(t.i*2.39)%6.28,0);Q.setFromEuler(E);const dy=t.h*.78;if(t.dead)Sv.set(1e-4,1e-4,1e-4);else Sv.set(t.crownD,dy,t.crownD*(.88+((t.i*7)%5)/25));P.set(t.x,y6+t.h-dy/2,t.z);M.compose(P,Q,Sv);crownMesh.setMatrixAt(t.i,M);crownMesh.setColorAt(t.i,new T.Color(1,1,1))});
+  crownMesh.castShadow=true;crownMesh.receiveShadow=true;scene.add(crownMesh);MATS.push({mesh:crownMesh,rgb:crownMesh.material,nir:B({color:0xffffff}),ndvi:B({color:0xffffff})});
+  const tg=new T.CylinderGeometry(.05,.075,1,6);tg.translate(0,.5,0);const trunk=new T.InstancedMesh(tg,S({color:lin('#5a4632')}),trees.length);Q.identity();
+  trees.forEach(t=>{Sv.set(1,t.dead?t.h:t.h*.45,1);P.set(t.x,y6,t.z);M.compose(P,Q,Sv);trunk.setMatrixAt(t.i,M)});trunk.castShadow=true;scene.add(trunk);MATS.push({mesh:trunk,rgb:trunk.material,nir:B({color:grey(.35)}),ndvi:B({color:lin(ramp(.15))})});
+  const posts=[];Object.values(rowsInfo).forEach(l=>{const a=l[0],b=l[l.length-1],len=Math.hypot(b.x-a.x,b.z-a.z),n=Math.max(1,Math.round(len/10));for(let k=0;k<=n;k++){const f=k/n;posts.push([a.x+(b.x-a.x)*f,a.z+(b.z-a.z)*f])}});
+  const pg=new T.BoxGeometry(.1,3,.1);pg.translate(0,1.5,0);const post=new T.InstancedMesh(pg,S({color:lin('#a7a69d')}),posts.length);posts.forEach((p,i)=>{M.makeTranslation(p[0],y6,p[1]);post.setMatrixAt(i,M)});post.castShadow=true;scene.add(post);MATS.push({mesh:post,rgb:post.material,nir:B({color:grey(.4)}),ndvi:B({color:lin(ramp(.02))})});
+  COL={rgb:trees.map(crownRGB),nir:trees.map(t=>grey(clamp(.22+.75*(t.truth.ndvi-.2)/.65,0,1))),ndvi:trees.map(t=>lin(ndC(t.truth.ndvi)))};
+  // Mavic-style quadcopter (drawn 12× life size so it stays visible at site scale)
+  drone=new T.Group();const shell=S({color:0x55595f,metalness:.35,roughness:.45}),dark=S({color:0x222428,roughness:.6}),white=S({color:0xeeeeee});
+  drone.add(new T.Mesh(new T.BoxGeometry(.3,.085,.14),shell));const lid=new T.Mesh(new T.BoxGeometry(.18,.03,.1),dark);lid.position.y=.055;drone.add(lid);
+  const sens=new T.Mesh(new T.CylinderGeometry(.018,.018,.012,16),white);sens.position.set(-.05,.075,0);drone.add(sens);
+  const rtk=new T.Mesh(new T.SphereGeometry(.03,12,8,0,Math.PI*2,0,Math.PI/2),white);rtk.position.set(.04,.07,0);drone.add(rtk);
+  const prop=B({color:0xdfe6ea,transparent:true,opacity:.5,side:T.DoubleSide});drone.userData.props=[];
+  [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([a,b])=>{const arm=new T.Mesh(new T.BoxGeometry(.2,.02,.022),dark);arm.position.set(a*.15,.01,b*.1);arm.rotation.y=-Math.atan2(b*.1,a*.15);drone.add(arm);const mot=new T.Mesh(new T.CylinderGeometry(.018,.018,.03,12),dark);mot.position.set(a*.24,.03,b*.16);drone.add(mot);const pr=new T.Mesh(new T.CircleGeometry(.085,24),prop);pr.rotation.x=-Math.PI/2;pr.position.set(a*.24,.05,b*.16);drone.add(pr);drone.userData.props.push(pr)});
+  const gim=new T.Mesh(new T.BoxGeometry(.06,.05,.06),dark);gim.position.set(.15,-.055,0);drone.add(gim);const lens=new T.Mesh(new T.CylinderGeometry(.016,.016,.02,12),S({color:0x0b1d2a,metalness:.8,roughness:.2}));lens.position.set(.15,-.085,0);drone.add(lens);
+  drone.scale.setScalar(12);scene.add(L1(drone));
+  footprint=new T.Mesh(new T.PlaneGeometry(1,1),B({color:0xffd23f,transparent:true,opacity:.2,side:T.DoubleSide,depthWrite:false}));footprint.rotation.x=-Math.PI/2;scene.add(L1(footprint));
+  frustum=new T.LineSegments(new T.BufferGeometry(),new T.LineBasicMaterial({color:0xffd23f,transparent:true,opacity:.7}));scene.add(L1(frustum));
+  selFoot=new T.LineLoop(new T.BufferGeometry(),new T.LineBasicMaterial({color:0x2fa8ff}));selFoot.visible=false;scene.add(L1(selFoot));
+  const rg=new T.RingGeometry(1.3,1.75,28);rg.rotateX(-Math.PI/2);ringMesh=new T.InstancedMesh(rg,B({color:0xffd23f,transparent:true,opacity:.95,depthTest:false}),500);ringMesh.count=0;ringMesh.renderOrder=5;scene.add(L1(ringMesh));
+  bind();buildPlanScene();setSun();resetFlight();colourTrees();resize();new ResizeObserver(resize).observe(stage);requestAnimationFrame(loop);
  }
+ function setSun(){if(!sun||!plan)return;const R=Math.PI/180,{el,az}=plan.sun,c=PB.blocks.B6.center||[mean(trees.map(t=>t.x)),mean(trees.map(t=>t.z))],y=terraceY('B6'),d=[Math.sin(az*R)*Math.cos(el*R),Math.sin(el*R),-Math.cos(az*R)*Math.cos(el*R)];
+  sun.target.position.set(c[0],y,c[1]);sun.position.set(c[0]+d[0]*500,y+d[1]*500,c[1]+d[2]*500);sun.intensity=.35+.8*Math.sin(Math.max(5,el)*R);sun.target.updateMatrixWorld()}
  function buildPlanScene(){
   if(!T||!plan)return;
-  if(pathLine){scene.remove(pathLine);pathLine.geometry.dispose()}
-  if(capMesh){scene.remove(capMesh);capMesh.geometry.dispose()}
-  const g=new T.BufferGeometry().setFromPoints(plan.way.map(p=>new T.Vector3(p[0],p[1],p[2])));
-  pathLine=new T.Line(g,new T.LineDashedMaterial({color:0xffffff,dashSize:6,gapSize:4,transparent:true,opacity:.85}));pathLine.computeLineDistances();scene.add(pathLine);
-  capMesh=new T.InstancedMesh(new T.SphereGeometry(1.4,8,6),new T.MeshBasicMaterial({color:0xffffff}),Math.max(1,plan.shots.length));capMesh.count=0;scene.add(capMesh);
+  if(pathLine){scene.remove(pathLine);pathLine.geometry.dispose()}if(capMesh){scene.remove(capMesh);capMesh.geometry.dispose()}
+  pathLine=new T.Line(new T.BufferGeometry().setFromPoints(plan.way.map(w=>new T.Vector3(...w.p))),new T.LineDashedMaterial({color:0xffffff,dashSize:6,gapSize:4,transparent:true,opacity:.85}));pathLine.computeLineDistances();scene.add(L1(pathLine));
+  capMesh=new T.InstancedMesh(new T.SphereGeometry(.7,8,6),new T.MeshBasicMaterial({color:0xffffff}),Math.max(1,plan.shots.length));capMesh.count=0;scene.add(L1(capMesh));
+  selFoot.visible=false;setRings([]);
  }
  function resize(){const s=$('dsStage'),w=s.clientWidth,h=s.clientHeight;if(!renderer||!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
- function placeCamera(target){const ext=plan?Math.max(160,Math.hypot(...[0,1].map(i=>Math.max(...plan.way.map(p=>p[i===0?0:2]))-Math.min(...plan.way.map(p=>p[i===0?0:2]))))):400;const d=ext*1.1/view.dist,cp=Math.cos(view.pitch);camera.position.set(target.x+d*cp*Math.sin(view.yaw),target.y+d*Math.sin(view.pitch),target.z+d*cp*Math.cos(view.yaw));camera.lookAt(target)}
+ function centre(){return new T.Vector3(plan.f.c[0],plan.y0,plan.f.c[1])}
+ function placeCamera(target){const d=plan.ext*1.1/view.dist,cp=Math.cos(view.pitch);camera.position.set(target.x+d*cp*Math.sin(view.yaw),target.y+d*Math.sin(view.pitch),target.z+d*cp*Math.cos(view.yaw));camera.lookAt(target)}
+ function setRings(list){if(!ringMesh)return;const M=new T.Matrix4(),y=terraceY('B6')+.15;list=list.slice(0,500);list.forEach((t,i)=>{M.makeTranslation(t.x,y,t.z);ringMesh.setMatrixAt(i,M)});ringMesh.count=list.length;ringMesh.instanceMatrix.needsUpdate=true}
+
+ /* ---------- rendering what the drone camera sees ---------- */
+ const RT={};let tmpCv=null;
+ function setMode(m){const k=m==='display'?'rgb':m.slice(4);MATS.forEach(e=>e.mesh.material=e[k]);const arr=m==='display'?DISP:COL[k];if(arr){arr.forEach((c,i)=>crownMesh.setColorAt(i,c));crownMesh.instanceColor.needsUpdate=true}}
+ function poseCap(c){const alt=c.alt||plan.alt;capCam.clearViewOffset();capCam.position.set(c.x,plan.y0+alt,c.z);capCam.up.set(c.hx,0,c.hz);capCam.lookAt(c.x,plan.y0,c.z);capCam.fov=2*Math.atan(c.fh/2/alt)*180/Math.PI;capCam.aspect=c.fw/c.fh;capCam.near=1;capCam.far=alt*3+300;capCam.updateProjectionMatrix();capCam.updateMatrixWorld()}
+ function renderCap(c,mode,W,H,win,ss=1.5){
+  const rw=Math.round(W*ss),rh=Math.round(H*ss),key=rw+'x'+rh;let rt=RT[key];if(!rt){rt=RT[key]=new T.WebGLRenderTarget(rw,rh);rt.texture.encoding=T.sRGBEncoding}
+  poseCap(c);const fw=1000,fh=1000*c.fh/c.fw;capCam.setViewOffset(fw,fh,win.x*fw,win.y*fh,win.w*fw,win.h*fh);capCam.updateProjectionMatrix();
+  const fog=scene.fog;scene.fog=null;setMode(mode);renderer.setRenderTarget(rt);renderer.setClearColor(0x000000,1);renderer.clear();renderer.render(scene,capCam);
+  const buf=new Uint8Array(rw*rh*4);renderer.readRenderTargetPixels(rt,0,0,rw,rh,buf);renderer.setRenderTarget(null);renderer.setClearColor(0x000000,0);setMode('display');scene.fog=fog;
+  tmpCv=tmpCv||document.createElement('canvas');tmpCv.width=rw;tmpCv.height=rh;const g=tmpCv.getContext('2d'),img=g.createImageData(rw,rh),row=rw*4;
+  for(let y=0;y<rh;y++)img.data.set(buf.subarray((rh-1-y)*row,(rh-y)*row),y*row);g.putImageData(img,0,0);return tmpCv}
+ function drawCap(g,c,mode,W,H,win,ss){
+  const img=renderCap(c,mode,W,H,win,ss);g.save();if(c.blur)g.filter='blur('+(1.4*W/960/win.w>3?3:Math.max(.6,1.4*W/960/win.w)).toFixed(1)+'px)';g.drawImage(img,0,0,W,H);g.restore();
+  if(mode==='cap-rgb'){const v=g.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,W*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,'+(.28*Math.min(1,win.w*1.4))+')');g.fillStyle=v;g.fillRect(0,0,W,H)}}
+ function project(c,t){poseCap(c);const v=new T.Vector3(t.x,plan.y0+(t.h||1),t.z).project(capCam);return[(v.x+1)/2,(1-v.y)/2]}
 
  /* ---------- flight ---------- */
- function resetFlight(){flight={t:0,leg:1,legPos:0,running:false,done:false,shotsTaken:0,next:0,elapsed:0};if(capMesh)capMesh.count=0;if(plan&&drone){const w=plan.way[0];drone.position.set(w[0],w[1],w[2])}updateHud();$('dsProcess').disabled=true}
- function stepFlight(dt){
-  if(!flight.running)return;const speed=plan.speed*(+val('dsTimeScale'));let move=speed*dt;
-  while(move>0&&flight.leg<plan.way.length){const a=plan.way[flight.leg-1],b=plan.way[flight.leg],len=Math.hypot(b[0]-a[0],(b[1]-a[1])/VS,b[2]-a[2]);const left=len-flight.legPos;if(move<left){flight.legPos+=move;move=0}else{move-=left;flight.leg++;flight.legPos=0}}
-  flight.elapsed+=dt*(+val('dsTimeScale'));
-  if(flight.leg>=plan.way.length){flight.running=false;flight.done=true;flight.shotsTaken=plan.shots.length;capAll();const w=plan.way[plan.way.length-1];drone.position.set(w[0],w[1],w[2]);$('dsFly').textContent='Fly again';$('dsProcess').disabled=false;setStep('fly');updateHud();return}
-  const a=plan.way[flight.leg-1],b=plan.way[flight.leg],len=Math.max(1e-6,Math.hypot(b[0]-a[0],(b[1]-a[1])/VS,b[2]-a[2])),k=flight.legPos/len;
-  drone.position.set(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k);drone.rotation.y=Math.atan2(-(b[2]-a[2]),b[0]-a[0]);
-  // capture triggers: leg 3+2k flies survey line k from way[2+2k] to way[3+2k]
-  const k2=flight.leg-3;if(k2>=0&&k2%2===0){const line=k2/2;while(flight.next<plan.shots.length&&plan.shots[flight.next].line<line)addShot();const went=Math.hypot(drone.position.x-a[0],drone.position.z-a[2])+.01;while(flight.next<plan.shots.length&&plan.shots[flight.next].line===line&&Math.hypot(plan.shots[flight.next].x-a[0],plan.shots[flight.next].z-a[2])<=went)addShot()}
-  updateHud();
+ function resetFlight(){flight={leg:1,legPos:0,running:false,done:false,next:0,elapsed:0,batUsed:0,battery:1,wait:0,v:0,way:plan.way.map(w=>({p:[...w.p],line:w.line,wait:w.wait})),rb:rng(91+plan.alt+plan.speed*7+plan.wind*13),sats:26};if(capMesh)capMesh.count=0;if(drone){const w=plan.way[0].p;drone.position.set(...w)}if($('dsFeedBox'))$('dsFeedBox').hidden=true;updateHud();$('dsProcess').disabled=true}
+ function resetCaptures(){caps=[];analysis=null;validations={};reobs=[];selTree=null;layer='rgb';$('dsStrip').innerHTML='<p class="muted" id="dsStripEmpty">Frames appear here as the drone captures them.</p>';$('dsCapCount').textContent='0';$('dsViewer').hidden=true;$('dsTreeCard').hidden=true;$('dsAnalysis').hidden=true;$('dsProcBox').hidden=true;viewer=null;if(selFoot)selFoot.visible=false;setRings([]);syncLayerButtons();if(T)colourTrees()}
+ const legLen=(W,i)=>{const a=W[i-1].p,b=W[i].p;return Math.hypot(b[0]-a[0],(b[1]-a[1])/VS,b[2]-a[2])};
+ function stepFlight(dt){if(!flight.running)return;let s=dt*(+val('dsTimeScale'));while(s>0&&flight.running){const h=Math.min(s,.25);s-=h;tick(h)}updateHud()}
+ function tick(h){
+  flight.elapsed+=h;if(flight.wait>0){flight.wait-=h;if(flight.wait<=0){flight.batUsed=0;flight.battery++}return}
+  flight.batUsed+=h;flight.sats=clamp(flight.sats+(flight.rb()-.5)*.3,22,31);
+  const W=flight.way,a=W[flight.leg-1],b=W[flight.leg],len=legLen(W,flight.leg),hor=Math.hypot(b.p[0]-a.p[0],b.p[2]-a.p[2]);
+  let v;if(hor<.1)v=b.p[1]>a.p[1]?5:3;else{const brake=plan.speed**2/5+1,rem=len-flight.legPos;v=plan.speed*clamp(Math.min(flight.legPos+.6,rem)/brake,.3,1)}
+  flight.v=v;flight.legPos+=v*h;
+  if(flight.legPos>=len){flight.leg++;flight.legPos=0;if(flight.leg>=W.length){land();return}if(W[flight.leg-1].wait){flight.wait=W[flight.leg-1].wait;W[flight.leg-1].wait=0}}
+  const A=W[flight.leg-1].p,Bp=W[flight.leg].p,k=flight.legPos/Math.max(1e-6,legLen(W,flight.leg));
+  drone.position.set(A[0]+(Bp[0]-A[0])*k,A[1]+(Bp[1]-A[1])*k,A[2]+(Bp[2]-A[2])*k);
+  if(Math.hypot(Bp[0]-A[0],Bp[2]-A[2])>.1){flight.hx=(Bp[0]-A[0]);flight.hz=(Bp[2]-A[2]);const n=Math.hypot(flight.hx,flight.hz);flight.hx/=n;flight.hz/=n;drone.rotation.y=Math.atan2(-flight.hz,flight.hx)+Math.asin(clamp(plan.wind*.25/Math.max(2,plan.speed),-.3,.3))*.6}
+  const wa=W[flight.leg-1],wb=W[flight.leg];
+  if(wa.line>=0&&wa.line===wb.line){const kL=wa.line,Lk=plan.lines[kL],sd=toST(plan.f,[drone.position.x,drone.position.z])[0];
+   while(flight.next<plan.shots.length&&plan.shots[flight.next].line<kL)addShot();
+   while(flight.next<plan.shots.length&&plan.shots[flight.next].line===kL&&(sd-plan.shots[flight.next].s)*Lk.dir>=-.01)addShot();
+   if(flight.batUsed/60>=USABLE_MIN&&flight.next<plan.shots.length){const cur=[drone.position.x,drone.position.y,drone.position.z],hm=W[0].p;
+    W.splice(flight.leg,0,{p:cur,line:kL},{p:[hm[0],plan.yAlt,hm[2]],line:-1},{p:[hm[0],hm[1],hm[2]],line:-1,wait:SWAP_S},{p:[hm[0],plan.yAlt,hm[2]],line:-1},{p:[...cur],line:kL});flight.leg++;flight.legPos=0}}
  }
- function addShot(){const s=plan.shots[flight.next++],M=new T.Matrix4();M.makeTranslation(s.x,plan.y0+1.5,s.z);capMesh.setMatrixAt(capMesh.count++,M);capMesh.instanceMatrix.needsUpdate=true;flight.shotsTaken=flight.next}
- function capAll(){while(flight.next<plan.shots.length)addShot()}
- function updateHud(){if(!plan)return;const used=flight.elapsed/60,bat=plan.minutes>0?Math.min(plan.batteries,Math.floor(used/USABLE_MIN)+1):1,pct=Math.max(0,100-((used%USABLE_MIN)/MAX_FLIGHT_MIN)*100);
-  $('dsHud').innerHTML='<span><b>'+(flight.done?'Landed':flight.running?'Mapping':'Ready')+'</b>status</span><span><b>'+fmt(used,1)+' / '+fmt(plan.minutes,1)+'</b>min</span><span><b>'+flight.shotsTaken+' / '+plan.shots.length+'</b>captures</span><span><b>'+plan.alt+' m</b>AGL · RTK fix</span><span><b>'+bat+' / '+plan.batteries+' · '+Math.round(pct)+'%</b>battery</span>'}
+ function land(){flight.running=false;flight.done=true;while(flight.next<plan.shots.length)addShot();const w=flight.way[flight.way.length-1].p;drone.position.set(...w);$('dsFly').textContent='Fly again';$('dsProcess').disabled=false;$('dsFeedBox').hidden=true;setStep('process');updateHud()}
+ function addShot(){
+  const s=plan.shots[flight.next++],L=plan.lines[s.line],hx=plan.f.u[0]*L.dir,hz=plan.f.u[1]*L.dir,t0=plan.hour*3600+300+flight.elapsed,hh=String(Math.floor(t0/3600)).padStart(2,'0'),mm=String(Math.floor(t0%3600/60)).padStart(2,'0'),ss=String(Math.floor(t0%60)).padStart(2,'0');
+  const c={n:caps.length+1,x:s.x,z:s.z,hx,hz,fw:plan.fw,fh:plan.fh,line:s.line,t:flight.elapsed,time:hh+':'+mm+':'+ss,blur:flight.rb()<plan.blurP,sats:Math.round(flight.sats)};
+  c.base='DJI_'+DATE+hh+mm+ss+'_'+String(c.n).padStart(4,'0');caps.push(c);
+  if(capMesh){const M=new T.Matrix4();M.makeTranslation(s.x,plan.y0+1.5,s.z);capMesh.setMatrixAt(capMesh.count++,M);capMesh.instanceMatrix.needsUpdate=true}
+  addThumb(c);
+ }
+ function addThumb(c){
+  const e=$('dsStripEmpty');if(e)e.remove();const cv=document.createElement('canvas');cv.width=128;cv.height=96;c.thumb=cv;
+  const b=document.createElement('button');b.type='button';b.className='ds-thumb'+(c.blur?' blur':'');b.title=c.base+'_D.JPG';b.dataset.cap=c.n-1;b.append(cv);const sp=document.createElement('span');sp.textContent='#'+c.n+(c.blur?' · blur':'');b.append(sp);
+  b.addEventListener('click',()=>openViewer(c.n-1));const strip=$('dsStrip');strip.append(b);thumbIO.observe(b);strip.scrollLeft=strip.scrollWidth;$('dsCapCount').textContent=caps.length;
+ }
+ function ensureThumb(c){if(c.drawn)return;c.drawn=true;try{drawCap(c.thumb.getContext('2d'),c,'cap-rgb',128,96,{x:0,y:0,w:1,h:1},2)}catch(err){}}
+ const thumbIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const c=caps[+e.target.dataset.cap];if(c&&T)ensureThumb(c)}}),{root:$('dsStrip'),rootMargin:'0px 300px'});
+ function feed(){if(!feedCtx)feedCtx=$('dsFeed').getContext('2d');const alt=Math.max(2,(drone.position.y-plan.y0)/VS),k=alt/plan.alt;drawCap(feedCtx,{x:drone.position.x,z:drone.position.z,hx:flight.hx||plan.f.u[0],hz:flight.hz||plan.f.u[1],fw:plan.fw*k,fh:plan.fh*k,alt},'cap-rgb',240,180,{x:0,y:0,w:1,h:1},1.25)}
+ function status(){if(flight.done)return'Landed';if(!flight.running)return'Ready on the lane';if(flight.wait>0)return'Battery swap · '+clock(flight.wait);const W=flight.way,a=W[flight.leg-1],b=W[flight.leg];if(!a||!b)return'Landed';if(Math.hypot(b.p[0]-a.p[0],b.p[2]-a.p[2])<.1)return b.p[1]>a.p[1]?(flight.leg===1?'Take-off':'Climb'):'Landing';if(a.line>=0&&a.line===b.line)return'Mapping · line '+(a.line+1)+'/'+plan.lines.length;return b.line<0?'Return to home':'Transit'}
+ function updateHud(){if(!plan||!flight)return;const bat=Math.round(clamp(100-flight.batUsed/60/MAX_FLIGHT_MIN*110,0,100)),alt=drone&&!flight.done&&flight.running?Math.max(0,(drone.position.y-plan.y0-.3)/VS):0;
+  $('dsHud').innerHTML='<span><b>'+status()+'</b>'+plan.block+' · Mavic 3M</span><span><b>'+clock(flight.elapsed)+' / '+clock(plan.timeS)+'</b>flight time</span><span><b>'+caps.length+' / '+plan.shots.length+'</b>captures</span><span><b>'+fmt(alt)+' m · '+fmt(flight.running?flight.v:0,1)+' m/s</b>AGL · speed</span><span><b>'+bat+'% · '+flight.battery+'/'+plan.batteries+'</b>battery</span><span><b>RTK FIX · '+Math.round(flight.sats)+'</b>satellites</span>'}
 
- /* ---------- processing and analysis ---------- */
- function rng(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return((s>>>0)%1e6)/1e6}}
- function gauss(r){return Math.sqrt(-2*Math.log(r()+1e-9))*Math.cos(2*Math.PI*r())}
+ /* ---------- simulated AI pipeline ---------- */
  function analyse(){
-  const p=plan,r=rng(1004),trees=p.trees;if(!trees.length){analysis={empty:true};return}
-  const quality=Math.max(.35,Math.min(.98,.55+.025*(p.crownPx-10)-(p.wind>8?.08:0)-((p.hour<10||p.hour>14)?.08:0)-(p.front<.7||p.side<.65?.07:0)));
-  const rowOf=t=>t.row,upper=t=>t.row.startsWith('U');
-  trees.forEach(t=>{
-   let ndvi=.79+({'G.935':.01,'M26':.02,'M9':-.03})[t.root],ndre=.42+({'G.935':.01,'M26':.015,'M9':-.02})[t.root],prev=null,cause='';
-   const n=+t.row.slice(1);
-   if(!upper(t)&&n>=12&&t.pos>18){ndvi-=.09+r()*.03;ndre-=.05;cause='water'}             // lower headland: irrigation shortfall
-   if(t.row==='U4'&&t.pos>=14&&t.pos<=25){ndvi-=.16+r()*.06;ndre-=.09;cause='disease'}  // spreading canopy symptom
-   if([['U2',31],['U9',7],['L3',22],['L7',40],['L7',41],['L8',12],['L11',5],['L14',9],['U6',38]].some(([a,b])=>a===t.row&&b===t.pos)){ndvi=.24+r()*.06;ndre=.12;cause='missing'}
-   ndvi+=gauss(r)*.018*(1.4-quality);ndre+=gauss(r)*.012*(1.4-quality);
-   // previous mission four weeks earlier: the canopy symptom was smaller, the water deficit absent
-   prev=ndvi+(cause==='water'?.08:cause==='disease'?(t.pos>=17&&t.pos<=22?.07:.14):0)+gauss(r)*.01;
-   t.ndvi=Math.max(.05,Math.min(.95,ndvi));t.ndre=Math.max(.02,Math.min(.6,ndre));t.prev=Math.max(.05,Math.min(.95,prev));t.delta=t.ndvi-t.prev;t.cause=cause;
-   t.conf=t.covered?Math.max(.3,Math.min(.99,quality*(CROWN[t.root]/1.6)**.35+gauss(r)*.02)):0;
-   t.cls=!t.covered?'notcovered':t.ndvi<.35?'missing':t.ndvi<.6?'stressed':(t.ndvi<.7||t.delta<-.05)?'watch':'healthy';
-  });
-  // clusters
-  const flagged=trees.filter(t=>t.cls==='stressed'||t.cls==='missing'||(t.cls==='watch'&&t.delta<-.05));
-  const groups=[];const byRow={};flagged.forEach(t=>(byRow[t.row]=byRow[t.row]||[]).push(t));
-  Object.values(byRow).forEach(list=>{list.sort((a,b)=>a.pos-b.pos);let g=[list[0]];for(let i=1;i<list.length;i++){if(list[i].pos-list[i-1].pos<=2&&list[i].cls!=='missing'&&g[0].cls!=='missing')g.push(list[i]);else{groups.push(g);g=[list[i]]}}groups.push(g)});
-  // merge water-stress rows into one area finding
-  const water=groups.filter(g=>g.every(t=>t.cause==='water')),rest=groups.filter(g=>!g.every(t=>t.cause==='water'));
-  const findings=[];
-  if(water.length){const ts=water.flat();findings.push(finding('F-WATER','Water-stress pattern',ts,'Lower bank rows '+[...new Set(ts.map(t=>t.row))].join(', ')+', far end from the central lane','Check the drip line and pressure at the lower headland; compare with soil-moisture readings.','nadir',p.alt))}
-  const miss=rest.filter(g=>g[0].cls==='missing').flat(),canopy=rest.filter(g=>g[0].cls!=='missing');
-  canopy.forEach((g,i)=>findings.push(finding('F-CANOPY-'+(i+1),g.length>3?'Canopy decline cluster':'Canopy stress',g,g[0].row+' positions '+g[0].pos+(g.length>1?'–'+g[g.length-1].pos:''),'Inspect leaves and shoots for disease or pest symptoms; take samples if needed.','oblique',p.alt)));
-  if(miss.length)findings.push(finding('F-MISS','Missing or dead trees',miss,miss.length+' isolated positions across '+new Set(miss.map(t=>t.row)).size+' rows','Confirm each position on site; record replacements for the next nursery order.','nadir',p.alt));
-  findings.sort((a,b)=>b.sev-a.sev);
-  analysis={trees,quality,findings,counts:['healthy','watch','stressed','missing','notcovered'].reduce((o,k)=>(o[k]=trees.filter(t=>t.cls===k).length,o),{})};
+  const p=plan,lowSun=p.hour<10||p.hour>14,blurN=caps.filter(c=>c.blur).length,blurF=caps.length?blurN/caps.length:0,used=caps.length-blurN;
+  const ctx={lowSun,hour:p.hour,el:p.sun.el,blurN,used};
+  if(p.block!=='B6'){analysis={empty:true,ctx,steps:baseSteps(ctx)};return}
+  const r=rng(4242+p.alt*7+Math.round(p.front*100)+p.hour*13+p.wind*17+Math.round(p.side*100)*3+p.speed*5);
+  const q=clamp(.62+.006*(p.crownPx-20)-(p.wind>8?.08:p.wind>5?.03:0)-(lowSun?.06:0)-(p.front<.7||p.side<.65?.08:0)-blurF*.6,.35,.97),sd=.016*(1.45-q);ctx.q=q;
+  trees.forEach(t=>{const m=t.m={covered:!!p.cov[t.i]};if(!m.covered)return;
+   m.det=!t.dead&&r()<Math.min(.998,.86+p.crownPx/350-blurF*.3);m.detConf=m.det?clamp(.6+.004*p.crownPx*(t.crownD/1.6)+gauss(r)*.05,.5,.99):0;
+   m.ndvi=t.truth.ndvi+gauss(r)*sd;m.ndre=t.truth.ndre+gauss(r)*sd*.7;if(lowSun&&t.n===1&&!t.dead){m.ndvi-=.05+r()*.012;m.ndre-=.03;m.shade=true}
+   m.area=t.dead?0:Math.PI*(t.crownD/2)**2*(1+gauss(r)*.06);m.h=t.dead?0:t.h*(1+gauss(r)*.04);
+   m.prev=t.prev.ndvi+gauss(r)*.01;m.dN=m.ndvi-m.prev;m.hist=[t.hist+gauss(r)*.01,m.prev,m.ndvi]});
+  const live=trees.filter(t=>t.m.covered&&t.m.det),grp={};live.forEach(t=>(grp[t.root+t.bank]=grp[t.root+t.bank]||[]).push(t));
+  const stat=a=>{const md=median(a);return{md,s:1.4826*median(a.map(v=>Math.abs(v-md)))+1e-3}},peers={};
+  for(const[k,g]of Object.entries(grp))peers[k]={n:stat(g.map(t=>t.m.ndvi)),r:stat(g.map(t=>t.m.ndre)),a:stat(g.map(t=>t.m.area)),p:stat(g.map(t=>t.m.prev))};
+  const gmed=median(live.map(t=>t.m.ndvi));let naive=0,naiveM9=0;
+  live.forEach(t=>{const m=t.m,P=peers[t.root+t.bank];m.peer=P;m.zN=(m.ndvi-P.n.md)/P.n.s;m.zR=(m.ndre-P.r.md)/P.r.s;m.zA=(m.area-P.a.md)/P.a.s;m.prevAnom=(m.prev-P.p.md)<-.04;
+   m.c={N:-.55*m.zN,R:-.35*m.zR,A:-.1*m.zA};m.v=m.c.N+m.c.R+m.c.A;m.score=1/(1+Math.exp(-1.3*(m.v-2.2)));
+   if(m.ndvi<gmed-.025&&m.score<.5){naive++;if(t.root==='M9')naiveM9++}});
+  // Getis-Ord Gi* style hotspot statistic on the anomaly score (5 m neighbourhood)
+  const cell=5,grid=new Map(),key=(x,z)=>Math.floor(x/cell)+','+Math.floor(z/cell);live.forEach(t=>{const k=key(t.x,t.z);if(!grid.has(k))grid.set(k,[]);grid.get(k).push(t)});
+  const near=(t,r2)=>{const o=[],cx=Math.floor(t.x/cell),cz=Math.floor(t.z/cell);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const l=grid.get((cx+i)+','+(cz+j));if(l)l.forEach(u=>{if((u.x-t.x)**2+(u.z-t.z)**2<=r2)o.push(u)})}return o};
+  const sc=live.map(t=>t.m.score),ma=mean(sc),sa=Math.sqrt(mean(sc.map(v=>(v-ma)**2)))+1e-6;
+  live.forEach(t=>{const nb=near(t,25);t.m.gi=(mean(nb.map(o=>o.m.score))-ma)/(sa/Math.sqrt(nb.length));t.m.hot=t.m.gi>2.58&&t.m.score>.35});
+  const seen=new Set(),clusters=[];live.filter(t=>t.m.hot).forEach(t=>{if(seen.has(t))return;const st=[t],c=[];seen.add(t);while(st.length){const a=st.pop();c.push(a);near(a,20.25).forEach(o=>{if(o.m.hot&&!seen.has(o)){seen.add(o);st.push(o)}})}if(c.length>=3)clusters.push(c)});
+  const inCl=new Set(clusters.flat()),findings=[],art=[],kept=[];
+  clusters.forEach(ts=>(diagnose(ts,ctx).top==='artefact'?art:kept).push(ts));if(art.length)kept.push(art.flat()); // one artefact finding, not one per fragment
+  kept.forEach(ts=>{const d=diagnose(ts,ctx),A=ADVICE[d.top],w=where(ts);
+   findings.push({kind:'cluster',cause:d.top,title:A.title,trees:ts,where:w,d,conf:d.probs[d.top]*q,sev:d.probs[d.top]*({water:.8,disease:1,nutrient:.6,artefact:.2})[d.top]*(1+Math.min(ts.length,60)/30),actions:A.actions,change:A.change,reobs:A.reobs})});
+  const gaps=trees.filter(t=>t.m&&t.m.covered&&t.dead),unm=trees.filter(t=>t.m&&t.m.covered&&!t.dead&&!t.m.det),iso=live.filter(t=>t.m.score>.5&&!inCl.has(t));
+  if(gaps.length)findings.push({kind:'gap',title:'Missing or dead trees',trees:gaps,where:gaps.length+' design positions across '+new Set(gaps.map(t=>t.row)).size+' rows',conf:.9*q+.05,sev:.55,ev:['No crown in the surface model at the design position (height < 0.5 m)','NDVI at the position matches bare strip or grass ('+mean(gaps.map(t=>t.m.ndvi)).toFixed(2)+')','Same state on '+PREV+': not a new loss'],actions:['Confirm each position on site.','Add replacements to the next nursery order.'],reobs:['Nadir · RGB',35,'only if the field check disagrees']});
+  if(unm.length)findings.push({kind:'unmatched',title:'Unmatched design positions',trees:unm,where:unm.length+' positions where the detector found no confident crown',conf:.45,sev:.35,ev:['A tree is expected here but no crown passed the detection threshold','Often small or shaded crowns, or a blurred frame'],actions:['Do not treat as missing yet.','Re-fly these positions lower for a confident match.'],reobs:['Nadir · RGB',30,'next flight']});
+  if(iso.length)findings.push({kind:'isolated',title:'Isolated low-vigour trees',trees:iso,where:iso.length+' single trees, not spatially clustered',conf:.5*q,sev:.3,ev:['Below rootstock peers, but neighbours are normal (Gi* not significant)','Individual tree problems or measurement noise'],actions:['Check during the next routine walk; no dedicated trip.'],reobs:['Nadir · multispectral',40,'next routine mission']});
+  findings.sort((a,b)=>b.sev-a.sev);findings.forEach((f,i)=>{f.id='F-'+String(i+1).padStart(2,'0');f.trees.forEach(t=>t.m.f=f)});
+  // false detections the matcher rejected (grass clumps in the alleys)
+  const fps=[],nfp=Math.round(r()*3+(p.crownPx<30?3:0));for(let i=0;i<nfp;i++){const t=live[Math.floor(r()*live.length)];if(!t)break;const l=rowsInfo[t.row],a=l[0],b=l[l.length-1],dx=b.x-a.x,dz=b.z-a.z,n=Math.hypot(dx,dz),o=t.bank==='U'?1.75:1.5;fps.push({x:t.x-dz/n*o,z:t.z+dx/n*o,conf:.24+r()*.14,h:.4})}
+  trees.forEach(t=>{const m=t.m;if(!m)return;m.cls=!m.covered?'notcovered':t.dead?'gap':!m.det?'unmatched':m.score>.5?'flagged':(m.score>.25||m.dN<-.04)?'watch':'healthy'});
+  const rootMed=k=>median(live.filter(t=>t.root===k).map(t=>t.m.ndvi));
+  analysis={trees,q,ctx,findings,fps,naive,naiveM9,live,gaps,unm,gmed,rm:{'G.935':rootMed('G.935'),'M26':rootMed('M26'),'M9':rootMed('M9')},
+   counts:['healthy','watch','flagged','gap','unmatched','notcovered'].reduce((o,k)=>(o[k]=trees.filter(t=>t.m&&t.m.cls===k).length,o),{}),
+   declining:live.filter(t=>t.m.dN<-.05).length,clusters:clusters.length};
+  analysis.steps=steps(analysis);
  }
- function finding(id,title,ts,where,action,view,alt){const nd=ts.reduce((a,t)=>a+t.ndvi,0)/ts.length,dl=ts.reduce((a,t)=>a+t.delta,0)/ts.length,cf=ts.reduce((a,t)=>a+t.conf,0)/ts.length;
-  const sev=ts[0].cls==='missing'?.5:(.8-nd)*3+Math.min(ts.length,20)*.03+(dl<-.05?.4:0);return{id,title,trees:ts,where,action,ndvi:nd,delta:dl,conf:cf,sev,reobs:cf<.75||title.startsWith('Canopy decline'),view,alt:Math.max(25,Math.round(alt*.45))}}
- function colourFor(t){if(!analysis||analysis.empty)return '#3f8f45';
-  if(layer==='rgb')return t.cls==='missing'?'#8b7b5e':'#3f8f45';
-  if(t.cls==='notcovered')return '#7d7d7d';
-  if(layer==='flags')return({healthy:'#3f8f45',watch:'#e2b33c',stressed:'#e0702f',missing:'#b5483f'})[t.cls];
-  const v=layer==='ndvi'?(t.ndvi-.2)/.65:layer==='ndre'?(t.ndre-.1)/.38:.5+t.delta*4;return ramp(Math.max(0,Math.min(1,v)))}
- function ramp(v){const stops=[[0,[178,34,34]],[.35,[230,126,34]],[.6,[241,196,15]],[.8,[124,179,66]],[1,[27,122,62]]];for(let i=1;i<stops.length;i++)if(v<=stops[i][0]){const [a,ca]=stops[i-1],[b,cb]=stops[i],k=(v-a)/(b-a);return 'rgb('+ca.map((c,j)=>Math.round(c+(cb[j]-c)*k)).join(',')+')'}return 'rgb(27,122,62)'}
- function colourTrees(){if(!treeMesh)return;const ts=analysis&&analysis.trees||PB.rows.positions.map(p=>({root:p[2]}));ts.forEach((t,i)=>treeMesh.setColorAt(i,lin(colourFor(t))));treeMesh.instanceColor.needsUpdate=true;$('dsLegend').innerHTML=legendHtml()}
- function legendHtml(){if(!analysis||analysis.empty||layer==='rgb')return '<span><i style="background:#3f8f45"></i>Planned trees (1,183)</span>';if(layer==='flags')return [['#3f8f45','Healthy'],['#e2b33c','Watch'],['#e0702f','Stressed'],['#b5483f','Missing']].map(([c,t])=>'<span><i style="background:'+c+'"></i>'+t+'</span>').join('');
-  const lab=layer==='ndvi'?['0.2','NDVI','0.85']:layer==='ndre'?['0.10','NDRE','0.48']:['−0.12','ΔNDVI vs 4 weeks earlier','+0.12'];return '<span class="ds-ramp"><em>'+lab[0]+'</em><i></i><em>'+lab[2]+'</em></span><span>'+lab[1]+'</span>'}
+ function where(ts){const rows=[...new Set(ts.map(t=>t.row))].sort(rowSort),ps=ts.map(t=>t.pos);return(rows.length>4?rows[0]+'–'+rows[rows.length-1]:rows.join(', '))+' · positions '+Math.min(...ps)+'–'+Math.max(...ps)}
+ function diagnose(ts,ctx){
+  const n=ts.length,rows=[...new Set(ts.map(t=>t.row))].sort(rowSort),bankL=ts.every(t=>t.bank==='L'),edge=ts.every(t=>t.n===1);
+  const dN=mean(ts.map(t=>t.m.ndvi-t.m.peer.n.md)),dR=mean(ts.map(t=>t.m.ndre-t.m.peer.r.md)),ratio=dN<-.002?dR/dN:9;
+  const farEnd=mean(ts.map(t=>t.pos/t.len))>.6,down=bankL&&mean(ts.map(t=>t.n))>=11.5&&farEnd,compact=rows.length===1&&n>=4&&!edge;
+  const prevA=ts.filter(t=>t.m.prevAnom).length,expanding=prevA>0&&prevA<.75*n,newOn=prevA<=.1*n,aZ=mean(ts.map(t=>t.m.zA)),E=[],e=(c,w,txt)=>E.push({c,w,txt});
+  if(down){e('water',1.3,'Lower bank, far end from the central lane: the downslope end of the drip lines');e('disease',-1,'Follows the slope instead of spreading from one point')}
+  if(rows.length>=3)e('water',.7,'Spans '+rows.length+' adjacent rows, not a single row');
+  if(ratio<.9){e('water',.6,'NDVI falls as much as NDRE (ratio '+ratio.toFixed(2)+'): whole-canopy vigour loss');e('disease',.3,'Whole canopy affected (NDRE/NDVI ratio '+ratio.toFixed(2)+')')}
+  if(newOn){e('water',.5,'Not visible on '+PREV+': new onset within four weeks');if(edge)e('artefact',.6,'Absent in the previous mission flown at midday')}
+  e('water',WX.rain14<15?.5:-.3,'Scenario weather: '+WX.rain14+' mm rain in 14 days, ET₀ '+WX.et0+' mm/day');
+  if(aZ<-.8)e('water',.4,'Crowns smaller than rootstock peers: shoot growth slowed');
+  if(compact){e('disease',1.4,'Compact patch inside one row ('+rows[0]+', '+n+' trees)');e('water',-1.2,'Confined to one row although neighbouring rows share the same drip system')}
+  if(expanding)e('disease',1.1,'Grew from '+prevA+' to '+n+' trees since '+PREV+': spreading along the row');
+  if(dN<-.12)e('disease',.7,'Strong NDVI drop ('+dN.toFixed(2)+' vs peers): visible canopy damage');
+  if(ratio>2){e('nutrient',1.8,'NDRE drop is '+ratio.toFixed(1)+'× the NDVI drop: chlorophyll falling before the canopy thins');e('water',-.6,'Canopy density (NDVI) almost unchanged')}
+  e('nutrient',SOIL.mg<1.5?.7:-.3,'Soil report (16 Jun 2026): Mg '+SOIL.mg+' and Ca '+SOIL.ca+' cmol(+)/kg below target, pH '+SOIL.ph);
+  if(dN>-.03)e('nutrient',.4,'NDVI close to peers ('+dN.toFixed(3)+')');if(dN<-.08)e('nutrient',-.8,'NDVI loss too large for an early nutrient signal');
+  if(edge&&ctx.lowSun)e('artefact',2.2,'Only the bank-edge row, captured at '+ctx.hour+':00 with the sun '+Math.round(ctx.el)+'° above the horizon');
+  if(!ctx.lowSun)e('artefact',-1.2,'Captured near solar noon: little shadow from the terrace bank');
+  const lg={water:-.5,disease:-.5,nutrient:-.8,artefact:-1.5};E.forEach(x=>lg[x.c]+=x.w);
+  const ex={};for(const k in lg)ex[k]=Math.exp(lg[k]*.85);const S=Object.values(ex).reduce((a,b)=>a+b,0),probs={};for(const k in ex)probs[k]=ex[k]/S;
+  const order=Object.keys(probs).sort((a,b)=>probs[b]-probs[a]);return{probs,order,top:order[0],E,dN,dR,ratio,rows,prevA,n}
+ }
+ function baseSteps(ctx){return[['Image quality check',caps.length+' frames · '+ctx.blurN+' flagged for motion blur and excluded'],['Align images (RTK)',ctx.used+' aligned · RTK fix 100% · reprojection error '+(.55+plan.wind*.03).toFixed(2)+' px'],['Orthomosaic and surface model','GSD '+plan.gsdRgb.toFixed(2)+' cm/px RGB · '+plan.gsdMs.toFixed(2)+' cm/px multispectral'],['Radiometric calibration','Sunlight sensor + reflectance panel · sun '+Math.round(plan.sun.el)+'° high']]}
+ function steps(a){const c=a.counts,live=a.live.length+a.unm.length;return baseSteps(a.ctx).concat([
+  ['Crown detection','Detector (simulated, YOLO-style) matched '+a.live.length+' of '+live+' expected live trees · '+a.gaps.length+' empty positions · '+a.fps.length+' false detections rejected'],
+  ['Per-tree features','NDVI, NDRE, crown area and height for every matched tree'],
+  ['Anomaly scoring','Each tree vs its rootstock × bank peers · '+c.flagged+' scored above 0.5 · '+a.naive+' fixed-threshold alerts explained by rootstock'],
+  ['Spatial hotspots','Getis-Ord Gi*, 5 m neighbourhood · '+a.clusters+' significant clusters (p < 0.01)'],
+  ['Change detection','vs mission of '+PREV+' · '+a.declining+' trees with ΔNDVI < −0.05'],
+  ['Cause classifier','Pattern + soil report + weather context · '+a.findings.length+' findings, ranked']])}
+
+ /* ---------- colours on the 3D map ---------- */
+ function displayColour(t){
+  if(layer==='rgb'||!analysis||analysis.empty)return COL.rgb[t.i];const m=t.m;
+  if(!m||!m.covered)return lin('#8c8c8c');if(!m.det&&!t.dead)return lin(KIND.unmatched);
+  if(layer==='ndvi')return lin(ndC(m.ndvi));if(layer==='ndre')return lin(ramp((m.ndre-.1)/.38));if(layer==='delta')return lin(ramp(.5+m.dN*4));
+  if(t.dead)return lin(KIND.gap);if(m.f&&m.f.kind==='cluster')return lin(CAUSE[m.f.cause].col);if(m.f&&m.f.kind==='isolated')return lin(KIND.isolated);
+  return lin(m.cls==='watch'?'#c9c26a':'#6fae6a')}
+ function colourTrees(){if(!crownMesh)return;DISP=trees.map(displayColour);setMode('display');$('dsLegend').innerHTML=legendHtml()}
+ function legendHtml(){
+  if(!analysis||analysis.empty||layer==='rgb')return'<span><i style="background:#3f7a30"></i>Planned trees (1,183) · true colour</span>';
+  if(layer==='ai')return Object.entries(CAUSE).map(([k,v])=>'<span><i style="background:'+v.col+'"></i>'+v.label+'</span>').join('')+'<span><i style="background:'+KIND.gap+'"></i>Missing / dead</span><span><i style="background:'+KIND.unmatched+'"></i>Unmatched</span><span><i style="background:#6fae6a"></i>Normal</span>';
+  const lab=layer==='ndvi'?['0.40','NDVI','0.90']:layer==='ndre'?['0.10','NDRE','0.48']:['−0.12','ΔNDVI vs '+PREV,'+0.12'];return'<span class="ds-ramp"><em>'+lab[0]+'</em><i></i><em>'+lab[2]+'</em></span><span>'+lab[1]+'</span>'}
+ function syncLayerButtons(){sec.querySelectorAll('[data-ds-layer]').forEach(b=>{b.classList.toggle('on',b.dataset.dsLayer===layer);b.disabled=b.dataset.dsLayer!=='rgb'&&(!analysis||analysis.empty)})}
+ function setStep(s){const order=['plan','gate','fly','process','analyse','validate'],k=order.indexOf(s);sec.querySelectorAll('[data-ds-step]').forEach(el=>{const j=order.indexOf(el.dataset.dsStep);el.classList.toggle('done',j<k);el.classList.toggle('now',j===k)})}
+
+ /* ---------- frame viewer ---------- */
+ function bestCap(x,z){let best=null,bd=1e9;caps.forEach(c=>{const d=Math.hypot(c.x-x,c.z-z)+(c.blur?1e4:0);if(d<bd){bd=d;best=c}});return best}
+ function openViewer(i,opt={}){if(!T||!caps[i])return;viewer=Object.assign({i,band:viewer?viewer.band:'rgb',zoom:1,cx:.5,cy:.5,overlay:!!(analysis&&!analysis.empty)},opt);if(viewer.band==='ndvi'&&(!analysis||analysis.empty))viewer.band='rgb';$('dsViewer').hidden=false;
+  const c=caps[i];c.inFrame=c.inFrame||trees.map(t=>{const[u,v]=project(c,t);return[t,u,v]}).filter(([t,u,v])=>u>-.02&&u<1.02&&v>-.02&&v<1.02);
+  syncViewer();drawViewer();if(!opt.quiet)$('dsViewer').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})}
+ function syncViewer(){sec.querySelectorAll('[data-ds-band]').forEach(b=>{b.classList.toggle('on',b.dataset.dsBand===viewer.band);b.disabled=b.dataset.dsBand==='ndvi'&&(!analysis||analysis.empty)});const ov=$('dsVOverlay');ov.checked=viewer.overlay;ov.disabled=!analysis||analysis.empty;sec.querySelectorAll('.ds-thumb').forEach(b=>b.classList.toggle('on',+b.dataset.cap===viewer.i))}
+ let vPending=false;function requestDraw(){if(vPending)return;vPending=true;requestAnimationFrame(()=>{vPending=false;drawViewer()})}
+ function vWin(){const c=caps[viewer.i],maxZ=(viewer.band==='rgb'?CAM.rgb.w:CAM.ms.w)/960;viewer.zoom=clamp(viewer.zoom,1,maxZ);const w=1/viewer.zoom;viewer.cx=clamp(viewer.cx,w/2,1-w/2);viewer.cy=clamp(viewer.cy,w/2,1-w/2);return{x:viewer.cx-w/2,y:viewer.cy-w/2,w,h:w,maxZ,c}}
+ function drawViewer(){
+  if(!viewer)return;const win=vWin(),c=win.c,cv=$('dsVCanvas'),g=cv.getContext('2d'),W=cv.width,H=cv.height,band=viewer.band;
+  drawCap(g,c,'cap-'+band,W,H,win,band==='rgb'?1.5:Math.min(1.5,CAM.ms.w*win.w/W));viewer.hits=[];
+  if(viewer.overlay&&analysis&&!analysis.empty)drawDetections(g,c,win,W,H);
+  ensureThumb(c);const mg=$('dsVMini').getContext('2d');mg.drawImage(c.thumb,0,0,200,150);mg.strokeStyle='#ffd23f';mg.lineWidth=2;mg.strokeRect(win.x*200,win.y*150,win.w*200,win.h*150);
+  const gsd=(band==='rgb'?plan.gsdRgb:plan.gsdMs)*(band==='rgb'?CAM.rgb.w:CAM.ms.w)/(960*viewer.zoom);
+  $('dsVZoom').textContent=viewer.zoom.toFixed(1)+'×'+(viewer.zoom>=win.maxZ-.01?' · native':'');
+  const file=band==='rgb'?c.base+'_D.JPG':band==='nir'?c.base+'_MS_NIR.TIF':c.base+'_MS_R.TIF + _MS_NIR.TIF → NDVI';
+  $('dsVTitle').textContent='Frame #'+c.n+' of '+caps.length+(c.blur?' · motion blur':'');$('dsVSub').textContent=file;
+  const cnt=c.inFrame.filter(([t])=>t.m&&t.m.covered).length,flag=c.inFrame.filter(([t])=>t.m&&t.m.f).length;
+  $('dsVExif').innerHTML=[['Time','15 Jul 2026 '+c.time+' KST'],['Line / position','line '+(c.line+1)+' · E '+fmt(c.x-plan.f.c[0],1)+' m, N '+fmt(-(c.z-plan.f.c[1]),1)+' m (site grid)'],['Altitude','AGL '+plan.alt+' m · gimbal −90°'],['Positioning','RTK FIX ±2 cm · '+c.sats+' satellites'],['Sensor',band==='rgb'?CAM.rgb.label+' · 1/1000 s · ISO 100':CAM.ms.label],['Footprint',fmt(c.fw,1)+' × '+fmt(c.fh,1)+' m'],['On screen',fmt(gsd,2)+' cm per screen pixel'],['Sun','elevation '+Math.round(plan.sun.el)+'°, azimuth '+Math.round(plan.sun.az)+'°']].concat(analysis&&!analysis.empty?[['Trees in frame',cnt+' design positions · '+flag+' in findings']]:[]).map(([a,b])=>'<tr><th>'+a+'</th><td>'+esc(b)+'</td></tr>').join('');
+  $('dsVHint').textContent=c.blur?'Excluded from processing: motion blur detected by the image quality check.':analysis&&!analysis.empty?'Click a box to open that tree.':'Run Process & analyse to add NDVI and AI detections.';
+  if(selFoot){const a=plan.y0+.8,hx=c.hx,hz=c.hz,px=-hz,pz=hx,fw=c.fw/2,fh=c.fh/2,pts=[[1,1],[1,-1],[-1,-1],[-1,1]].map(([i,j])=>new T.Vector3(c.x+hx*fh*i+px*fw*j,a,c.z+hz*fh*i+pz*fw*j));selFoot.geometry.setFromPoints(pts);selFoot.visible=true}
+ }
+ function drawDetections(g,c,win,W,H){
+  let lbl;const k=Math.max(1,W/($('dsVCanvas').clientWidth||W)),s=W/win.w/c.fw,lab=s*1.6/k>30,pix=(u,v)=>[(u-win.x)/win.w*W,(v-win.y)/win.h*H];lbl=[];g.lineWidth=1.5*k;g.font='600 '+Math.round(11*k)+'px system-ui,sans-serif';
+  const box=(x,y,r,col,dash,text,t)=>{g.setLineDash(dash?[4,3]:[]);g.strokeStyle=col;if(dash)g.beginPath(),g.arc(x,y,r,0,7),g.stroke();else g.strokeRect(x-r,y-r,2*r,2*r);g.setLineDash([]);
+   if(text){const tw=g.measureText(text).width+6*k,L=[x-r,y-r-15*k,x-r+tw,y-r-k];if(lbl.some(o=>L[0]<o[2]&&L[2]>o[0]&&L[1]<o[3]&&L[3]>o[1]))text='';else lbl.push(L)}if(text){const tw=g.measureText(text).width+6*k;g.fillStyle='rgba(10,20,16,.78)';g.fillRect(x-r,y-r-15*k,tw,14*k);g.fillStyle='#fff';g.fillText(text,x-r+3*k,y-r-4*k)}if(t)viewer.hits.push([x-r,y-r,x+r,y+r,t])};
+  c.inFrame.forEach(([t,u,v])=>{const m=t.m;if(!m||!m.covered)return;const[x,y]=pix(u,v);if(x<-20||y<-20||x>W+20||y>H+20)return;const r=Math.max(5,(t.crownD||1.4)*s/2+2);
+   if(t.dead)return box(x,y,r,KIND.gap,true,lab?'gap · '+t.id:'',t);if(!m.det)return box(x,y,r,KIND.unmatched,true,lab?'unmatched · '+t.id:'',t);
+   const col=m.f?(m.f.kind==='cluster'?CAUSE[m.f.cause].col:KIND.isolated):m.cls==='watch'?'#e2c54a':'rgba(120,220,120,.85)',show=lab||(m.f&&s*1.6/k>14);
+   box(x,y,r,col,false,show?t.id.slice(3)+' '+m.detConf.toFixed(2)+(m.f?' · '+(m.f.kind==='cluster'?CAUSE[m.f.cause].label.split(' ')[0].toLowerCase():'low'):''):'',t)});
+  analysis.fps.forEach(fp=>{const[u,v]=project(c,fp);if(u<0||u>1||v<0||v>1)return;const[x,y]=pix(u,v);box(x,y,Math.max(4,.6*s),'rgba(220,220,220,.9)',true,lab?'rejected '+fp.conf.toFixed(2):'')});
+ }
+ function bindViewer(){
+  const cv=$('dsVCanvas'),pts=new Map();let drag=null,moved=0;
+  const fr=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height]};
+  const zoomAt=(f,k)=>{const w0=vWin(),fx=w0.x+f[0]*w0.w,fy=w0.y+f[1]*w0.h;viewer.zoom*=k;const w1=vWin();viewer.cx=fx-(f[0]-.5)*w1.w;viewer.cy=fy-(f[1]-.5)*w1.h;requestDraw()};
+  cv.addEventListener('wheel',e=>{if(!viewer)return;e.preventDefault();zoomAt(fr(e),e.deltaY<0?1.25:.8)},{passive:false});
+  cv.addEventListener('pointerdown',e=>{if(!viewer)return;cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);drag={x:e.clientX,y:e.clientY,d:null};moved=0});
+  cv.addEventListener('pointermove',e=>{if(!drag||!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);const b=cv.getBoundingClientRect();
+   if(pts.size===2){const[a,c]=[...pts.values()],d=Math.hypot(a[0]-c[0],a[1]-c[1]);if(drag.d){zoomAt([((a[0]+c[0])/2-b.left)/b.width,((a[1]+c[1])/2-b.top)/b.height],d/drag.d)}drag.d=d;moved=99;return}
+   const w=vWin();viewer.cx-=(e.clientX-drag.x)/b.width*w.w;viewer.cy-=(e.clientY-drag.y)/b.height*w.h;moved+=Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y);drag.x=e.clientX;drag.y=e.clientY;requestDraw()});
+  const up=e=>{if(pts.has(e.pointerId)&&moved<5&&viewer&&viewer.hits){const f=fr(e),x=f[0]*cv.width,y=f[1]*cv.height,h=viewer.hits.find(b=>x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3]);if(h)selectTree(h[4])}pts.delete(e.pointerId);if(!pts.size)drag=null};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);drag=null});
+  cv.addEventListener('dblclick',e=>zoomAt(fr(e),2));
+  sec.querySelectorAll('[data-ds-zoom]').forEach(b=>b.addEventListener('click',()=>{const z=b.dataset.dsZoom;if(z==='fit'){viewer.zoom=1;viewer.cx=viewer.cy=.5;requestDraw()}else zoomAt([.5,.5],z==='in'?1.6:1/1.6)}));
+  sec.querySelectorAll('[data-ds-band]').forEach(b=>b.addEventListener('click',()=>{viewer.band=b.dataset.dsBand;syncViewer();requestDraw()}));
+  $('dsVOverlay').addEventListener('change',e=>{viewer.overlay=e.target.checked;requestDraw()});
+  $('dsVPrev').addEventListener('click',()=>viewer&&openViewer((viewer.i-1+caps.length)%caps.length,{band:viewer.band,overlay:viewer.overlay,quiet:true}));
+  $('dsVNext').addEventListener('click',()=>viewer&&openViewer((viewer.i+1)%caps.length,{band:viewer.band,overlay:viewer.overlay,quiet:true}));
+  $('dsVClose').addEventListener('click',()=>{$('dsViewer').hidden=true;viewer=null;if(selFoot)selFoot.visible=false;syncThumbs()});
+  $('dsVMap').addEventListener('click',()=>{const c=caps[viewer.i];lookAt(c.x,c.z,Math.max(c.fw,c.fh))});
+  $('dsVMini').addEventListener('click',e=>{const b=e.target.getBoundingClientRect();viewer.cx=(e.clientX-b.left)/b.width;viewer.cy=(e.clientY-b.top)/b.height;if(viewer.zoom<1.5)viewer.zoom=2.5;requestDraw()});
+ }
+ function syncThumbs(){sec.querySelectorAll('.ds-thumb').forEach(b=>b.classList.toggle('on',!!viewer&&+b.dataset.cap===viewer.i))}
+ function lookAt(x,z,span){view.follow=false;$('dsFollow').checked=false;view.target=new T.Vector3(x,plan.y0,z);view.dist=clamp(plan.ext/(span*2.2+25),1,8);$('dsStage').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})}
+
+ /* ---------- tree inspector ---------- */
+ function selectTree(t){
+  selTree=t;const box=$('dsTreeCard'),m=t.m,c=caps.length?bestCap(t.x,t.z):null,inFrame=c&&Math.abs(toST(plan.f,[t.x,t.z])[1]-toST(plan.f,[c.x,c.z])[1])<c.fw/2;
+  setRings(m&&m.f&&m.f.trees.length<500?m.f.trees.concat([t]):[t]);box.hidden=false;
+  const cls={healthy:['Normal','ok'],watch:['Watch','warn'],flagged:['Flagged','bad'],gap:['Missing / dead','bad'],unmatched:['Unmatched','warn'],notcovered:['Not covered','']}[m&&m.cls]||['Not analysed',''];
+  let h='<div class="ds-head"><div><h3>'+t.id+'</h3><p class="muted">'+t.root+' · row '+t.row+', position '+t.pos+' of '+t.len+' · '+(t.bank==='U'?'upper':'lower')+' bank</p></div><span class="ds-pill '+cls[1]+'">'+cls[0]+'</span></div>';
+  h+=inFrame?'<div class="ds-chips"><figure><canvas id="dsChipA" width="150" height="150"></canvas><figcaption>RGB · frame #'+c.n+'</figcaption></figure><figure><canvas id="dsChipB" width="150" height="150"></canvas><figcaption>'+(analysis&&!analysis.empty?'NDVI':'NIR')+' · frame #'+c.n+'</figcaption></figure></div>':'<p class="muted">Fly the mission to capture this tree.</p>';
+  if(m&&m.covered&&(m.det||t.dead)&&analysis&&!analysis.empty){
+   const P=m.peer;h+='<table class="ds-exif"><tr><th></th><td><b>Tree</b></td><td><b>Peers</b></td><td><b>z</b></td></tr>'+(t.dead?'<tr><th>NDVI at position</th><td>'+m.ndvi.toFixed(2)+'</td><td>—</td><td>—</td></tr><tr><th>Crown height</th><td>&lt; 0.5 m</td><td>—</td><td>—</td></tr>':
+    '<tr><th>NDVI</th><td>'+m.ndvi.toFixed(3)+'</td><td>'+P.n.md.toFixed(3)+'</td><td>'+m.zN.toFixed(1)+'</td></tr><tr><th>NDRE</th><td>'+m.ndre.toFixed(3)+'</td><td>'+P.r.md.toFixed(3)+'</td><td>'+m.zR.toFixed(1)+'</td></tr><tr><th>Crown area</th><td>'+m.area.toFixed(2)+' m²</td><td>'+P.a.md.toFixed(2)+'</td><td>'+m.zA.toFixed(1)+'</td></tr><tr><th>Height (DSM)</th><td>'+m.h.toFixed(2)+' m</td><td></td><td></td></tr><tr><th>ΔNDVI vs '+PREV+'</th><td>'+sgn(m.dN)+'</td><td></td><td></td></tr><tr><th>Detection</th><td>'+m.detConf.toFixed(2)+'</td><td></td><td></td></tr>')+'</table>';
+   if(!t.dead){const parts=[['NDVI vs peers',m.c.N],['NDRE vs peers',m.c.R],['Crown area vs peers',m.c.A],['Neighbourhood (Gi*)',clamp(m.gi*.25,-1.5,3)]],mx=Math.max(1,...parts.map(p=>Math.abs(p[1])));
+    h+='<h4>Why the model scored '+m.score.toFixed(2)+'</h4><div class="ds-attr">'+parts.map(([k,v])=>'<div><span>'+k+'</span><s><i class="'+(v>0?'up':'dn')+'" style="width:'+(Math.abs(v)/mx*50)+'%;'+(v>0?'left:50%':'right:50%')+'"></i></s><b>'+(v>0?'+':'')+v.toFixed(2)+'</b></div>').join('')+'</div><p class="ds-note" style="margin:4px 0 8px">Bars to the right push the tree towards "anomalous".</p>';
+    const hs=m.hist,mn=Math.min(...hs,.5),mxh=Math.max(...hs,.85),y=v=>40-(v-mn)/(mxh-mn)*34;h+='<h4>NDVI history</h4><svg class="ds-spark" viewBox="0 0 220 52" role="img" aria-label="NDVI history"><polyline fill="none" stroke="#1c7a55" stroke-width="2" points="'+hs.map((v,i)=>(20+i*90)+','+y(v)).join(' ')+'"/>'+hs.map((v,i)=>'<circle cx="'+(20+i*90)+'" cy="'+y(v)+'" r="3" fill="#1c7a55"/><text x="'+(20+i*90)+'" y="51" text-anchor="middle">'+['May','Jun','Jul'][i]+' '+v.toFixed(2)+'</text>').join('')+'</svg>'}
+   if(m.f)h+='<p class="ds-note">Part of <b>'+m.f.id+' · '+esc(m.f.title)+'</b>'+(m.f.kind==='cluster'?' — most likely '+lc(CAUSE[m.f.cause].label)+' ('+pct(m.f.d.probs[m.f.cause])+').':'.')+'</p>';
+  }
+  h+='<div class="ds-actions">'+(inFrame?'<button type="button" id="dsTreeImg">Open in frame</button>':'')+'<button type="button" id="dsTreeMap">Show on map</button><button type="button" id="dsTreeClose">Close</button></div>';
+  box.innerHTML=h;
+  if(inFrame){const win=w=>{const[u,v]=project(c,t),a=6/c.fw,b=6/c.fh;return{x:u-a/2,y:v-b/2,w:a,h:b}};drawCap($('dsChipA').getContext('2d'),c,'cap-rgb',150,150,win(),2);drawCap($('dsChipB').getContext('2d'),c,analysis&&!analysis.empty?'cap-ndvi':'cap-nir',150,150,win(),1);
+   $('dsTreeImg').addEventListener('click',()=>{const[u,v]=project(c,t);openViewer(caps.indexOf(c),{zoom:4,cx:u,cy:v,overlay:!!(analysis&&!analysis.empty)})})}
+  $('dsTreeMap').addEventListener('click',()=>lookAt(t.x,t.z,12));$('dsTreeClose').addEventListener('click',()=>{box.hidden=true;selTree=null;setRings([])});
+  if(box.getBoundingClientRect().top>innerHeight||box.getBoundingClientRect().bottom<0)box.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});
+ }
+
+ /* ---------- analysis UI ---------- */
  function renderAnalysis(){
   const a=analysis,box=$('dsAnalysis');box.hidden=false;
-  if(a.empty){box.innerHTML='<div class="card"><h3>Baseline mapping only</h3><p class="muted">Block '+esc(plan.block)+' has no planned tree positions yet, so the capture would produce an orthomosaic, a surface model and cover-crop vigour maps. Select B6 (parcel 1004) to see tree-level analysis.</p></div>';return}
-  const c=a.counts,n=a.trees.length,hist=Array(13).fill(0);a.trees.filter(t=>t.covered).forEach(t=>hist[Math.max(0,Math.min(12,Math.floor((t.ndvi-.2)/.05)))]++);const hmax=Math.max(...hist);
-  const rows=[...new Set(a.trees.map(t=>t.row))].map(r=>{const ts=a.trees.filter(t=>t.row===r&&t.covered);const m=ts.reduce((s,t)=>s+t.ndvi,0)/Math.max(1,ts.length);return[r,m,ts[0]?ts[0].root:'']});
-  box.innerHTML='<div class="card"><div class="ds-head"><div><h3>Mission analysis · parcel 1004 (simulated)</h3><p class="muted">Scenario: mid-July of the third season after planting. Tree IDs come from the design positions, so every result lands on the same tree each mission.</p></div><button type="button" class="or-btn small" id="dsCsv">Download per-tree CSV</button></div>'+
-   '<div class="ds-counts">'+[['healthy','Healthy','#3f8f45'],['watch','Watch','#e2b33c'],['stressed','Stressed','#e0702f'],['missing','Missing / dead','#b5483f'],['notcovered','Not covered','#7d7d7d']].map(([k,l,col])=>'<div style="--c:'+col+'"><b>'+c[k]+'</b><small>'+l+'</small></div>').join('')+'<div><b>'+fmt(a.quality*100)+'%</b><small>tree-match confidence</small></div></div>'+
-   '<div class="grid g2"><div><h4>NDVI distribution</h4><div class="ds-hist">'+hist.map((v,i)=>'<span title="NDVI '+(.2+i*.05).toFixed(2)+'–'+(.25+i*.05).toFixed(2)+': '+v+' trees"><i style="height:'+(v/hmax*100)+'%;background:'+ramp(Math.min(1,(i*.05+.025)/.65))+'"></i><em>'+(i%2?'':(.2+i*.05).toFixed(1))+'</em></span>').join('')+'</div></div>'+
-   '<div><h4>Mean NDVI by row</h4><div class="ds-rows">'+rows.map(([r,m,root])=>'<div><code>'+r+'</code><span><i style="width:'+Math.max(0,(m-.4)/.45*100)+'%;background:'+ramp((m-.2)/.65)+'"></i></span><b>'+m.toFixed(2)+'</b><small>'+root+'</small></div>').join('')+'</div></div></div></div>'+
-   '<div class="card"><h3>AI triage · inspection queue</h3><p class="muted">Findings ranked by severity. A person validates each one before the twin is updated. Low-confidence findings ask for another look rather than a decision.</p><div class="ds-findings">'+a.findings.map(f=>{const v=validations[f.id];return '<article class="ds-f'+(v?' v-'+v:'')+'"><header><code>'+f.id+'</code><b>'+esc(f.title)+'</b><span class="ds-tag">'+f.trees.length+' tree'+(f.trees.length>1?'s':'')+'</span></header><p>'+esc(f.where)+' · NDVI '+f.ndvi.toFixed(2)+' · Δ '+(f.delta>=0?'+':'')+f.delta.toFixed(2)+' vs previous · confidence '+Math.round(f.conf*100)+'%</p><p class="muted">'+esc(f.action)+'</p><p class="ds-ids">'+f.trees.slice(0,6).map(t=>'<code>'+t.id+'</code>').join(' ')+(f.trees.length>6?' +'+(f.trees.length-6)+' more':'')+'</p><div class="ds-actions">'+(v?'<span class="ds-state">'+(v==='ok'?'Confirmed in the field · twin updated':v==='no'?'Rejected · kept as labelled evidence':'Re-observation requested')+'</span>':'<button type="button" data-ds-v="ok" data-f="'+f.id+'">Confirm</button><button type="button" data-ds-v="no" data-f="'+f.id+'">Reject</button><button type="button" data-ds-v="re" data-f="'+f.id+'"'+(f.reobs?' class="hi"':'')+'>Request re-observation</button>')+'</div></article>'}).join('')+'</div></div>'+
-   '<div class="card" id="dsReobsCard"'+(reobs.length?'':' hidden')+'><h3>Re-observation requests</h3><div class="or-scroll"><table class="or-table"><thead><tr><th>Request</th><th>Target</th><th>Reason</th><th>Viewpoint</th><th class="num">Altitude</th><th class="num">Confidence target</th><th>Authorisation</th></tr></thead><tbody id="dsReobs"></tbody></table></div><p class="muted">Each request becomes a scoped mission only after a person approves it and gate 0 still holds.</p></div>';
-  renderReobs();
-  box.querySelectorAll('[data-ds-v]').forEach(b=>b.addEventListener('click',()=>{const f=a.findings.find(x=>x.id===b.dataset.f);validations[f.id]=b.dataset.dsV;if(b.dataset.dsV==='re')reobs.push({id:'RO-'+String(reobs.length+1).padStart(3,'0'),target:f.trees[0].id+(f.trees.length>1?' +'+(f.trees.length-1):''),reason:f.title,view:f.view==='oblique'?'Oblique + side, low pass':'Nadir, low pass',alt:f.alt,conf:'0.85',auth:'Proposed'});renderAnalysis();setStep('validate')}));
-  $('dsCsv').addEventListener('click',downloadCsv);
+  if(a.empty){box.innerHTML='<div class="card"><h3>Baseline mapping only</h3><p class="muted">Block '+esc(plan.block)+' has no planted design yet, so this capture gives an orthomosaic, a surface model and cover-crop vigour maps. Open any frame above to inspect it, or select B6 (parcel 1004) for tree-level AI analysis.</p></div>';return}
+  const c=a.counts,expd=a.live.length+a.unm.length,cl=a.findings.filter(f=>f.kind==='cluster'),qual=a.q>.85?'high':a.q>.7?'moderate':'limited';
+  const reasons=[fmt(plan.crownPx)+' multispectral pixels across the smallest crown',a.ctx.blurN?a.ctx.blurN+' blurred frames excluded':'no blurred frames',a.ctx.lowSun?'low sun ('+Math.round(plan.sun.el)+'°) adds shadow bias':'capture near solar noon'];
+  let h='<div class="card ds-ai"><div class="ds-head"><div><span class="badge">AI analyst · simulated model outputs</span><h3>Mission summary · parcel 1004</h3></div><button type="button" class="or-btn small" id="dsCsv">Download per-tree CSV</button></div>'+
+   '<p class="ds-lead">Matched <b>'+a.live.length+' of '+expd+'</b> expected live trees ('+pct1(a.live.length/Math.max(1,expd))+') from '+a.ctx.used+' usable frames. The canopy is on track for the third season: median NDVI '+a.gmed.toFixed(2)+' (G.935 '+a.rm['G.935'].toFixed(2)+', M26 '+a.rm.M26.toFixed(2)+', M9 '+a.rm.M9.toFixed(2)+'). A fixed NDVI threshold would raise '+a.naive+' alerts'+(a.naiveM9?', '+a.naiveM9+' of them on M9 rows':'')+'; comparing each tree with its own rootstock peers explains them as normal vigour, so they are not flagged. '+(cl.length?cl.length+' spatial pattern'+(cl.length>1?'s':'')+' need'+(cl.length>1?'':'s')+' attention:':'No spatial patterns need attention.')+'</p>'+
+   (cl.length?'<ol class="ds-sum">'+cl.map(f=>{const o=f.d.order;return'<li><b>'+esc(f.title)+'</b> · '+f.trees.length+' trees, '+esc(f.where)+'. Most likely '+lc(CAUSE[o[0]].label)+' ('+pct(f.d.probs[o[0]])+'), alternative '+lc(CAUSE[o[1]].label)+' ('+pct(f.d.probs[o[1]])+'). '+esc(f.actions[0])+'</li>'}).join('')+'</ol>':'')+
+   '<p class="muted">Tree-level confidence is '+qual+' ('+pct(a.q)+'): '+reasons.join(', ')+'. Probabilities rank hypotheses for a person to check; confirm in the field before any treatment.</p><p class="ds-note" id="dsLabels"></p></div>';
+  h+='<div class="card"><div class="ds-counts">'+[['healthy','Normal','#3f8f45'],['watch','Watch','#e2b33c'],['flagged','Flagged','#e0702f'],['gap','Missing / dead',KIND.gap],['unmatched','Unmatched',KIND.unmatched],['notcovered','Not covered','#8c8c8c']].map(([k,l,col])=>'<div style="--c:'+col+'"><b>'+c[k]+'</b><small>'+l+'</small></div>').join('')+'</div>'+
+   '<div class="ds-charts"><div><h4>NDVI distribution</h4><div class="ds-hist" id="dsHist"></div></div><div><h4>NDVI × NDRE per tree</h4><canvas id="dsScatter" width="520" height="260" aria-label="Scatter of NDVI against NDRE per tree"></canvas><p class="ds-note" style="margin:2px 0 0">Points left of the main cloud lost canopy; points below it lost chlorophyll first.</p></div><div><h4>Mean NDVI by row</h4><div class="ds-rows" id="dsRowsChart"></div></div></div></div>';
+  h+='<div class="card"><h3>Findings · inspection queue</h3><p class="muted">Ranked by severity. Each finding shows how the cause classifier weighed the evidence. A person decides; low-confidence findings ask for another look rather than a decision.</p><div class="ds-findings">'+a.findings.map(findingHtml).join('')+'</div></div>';
+  h+='<div class="card" id="dsReobsCard"'+(reobs.length?'':' hidden')+'><h3>Re-observation requests</h3><div class="or-scroll"><table class="or-table"><thead><tr><th>Request</th><th>Finding</th><th>Target</th><th>Viewpoint</th><th class="num">Altitude</th><th>When</th><th>Authorisation</th></tr></thead><tbody id="dsReobs"></tbody></table></div><p class="muted">Each request becomes a scoped mission only after a person approves it and gate 0 still holds.</p></div>';
+  box.innerHTML=h;renderCharts();renderReobs();syncLabels();
+  box.querySelectorAll('[data-ds-v]').forEach(b=>b.addEventListener('click',()=>{const f=a.findings.find(x=>x.id===b.dataset.f),v=b.dataset.dsV;validations[f.id]=v;if(v!=='re')labelsFed+=f.trees.length;if(v==='re')reobs.push({id:'RO-'+String(reobs.length+1).padStart(3,'0'),f:f.id,target:f.trees[0].id+(f.trees.length>1?' +'+(f.trees.length-1):''),view:f.reobs[0],alt:f.reobs[1],when:f.reobs[2]});
+   const el=b.closest('.ds-f');el.outerHTML=findingHtml(f);bindFinding(box.querySelector('.ds-f[data-f="'+f.id+'"]'));renderReobs();syncLabels();setStep('validate')}));
+  box.querySelectorAll('.ds-f').forEach(bindFinding);$('dsCsv').addEventListener('click',downloadCsv);
  }
- function renderReobs(){const t=$('dsReobs');if(!t)return;t.innerHTML=reobs.map(r=>'<tr><td><code>'+r.id+'</code></td><td><code>'+esc(r.target)+'</code></td><td>'+esc(r.reason)+'</td><td>'+esc(r.view)+'</td><td class="num">'+r.alt+' m</td><td class="num">'+r.conf+'</td><td>'+r.auth+'</td></tr>').join('')}
- function downloadCsv(){const rows=[['tree_id','row','position','rootstock','covered','ndvi','ndre','ndvi_prev','delta','class','match_confidence']].concat(analysis.trees.map(t=>[t.id,t.row,t.pos,t.root,t.covered?1:0,t.ndvi.toFixed(3),t.ndre.toFixed(3),t.prev.toFixed(3),t.delta.toFixed(3),t.cls,t.conf.toFixed(2)]));
+ function bindFinding(el){if(!el||el.dataset.bound)return;el.dataset.bound=1;const f=analysis.findings.find(x=>x.id===el.dataset.f);
+  const mp=el.querySelector('[data-ds-map]'),im=el.querySelector('[data-ds-img]');
+  if(mp)mp.addEventListener('click',()=>{layer='ai';syncLayerButtons();colourTrees();setRings(f.trees);const xs=f.trees.map(t=>t.x),zs=f.trees.map(t=>t.z);lookAt(mean(xs),mean(zs),Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...zs)-Math.min(...zs),8))});
+  if(im)im.addEventListener('click',()=>{const cx=mean(f.trees.map(t=>t.x)),cz=mean(f.trees.map(t=>t.z)),c=bestCap(cx,cz);if(!c)return;const uv=f.trees.map(t=>project(c,t)).filter(([u,v])=>u>0&&u<1&&v>0&&v<1);if(!uv.length)return openViewer(caps.indexOf(c),{overlay:true});
+   const us=uv.map(p=>p[0]),vs=uv.map(p=>p[1]),span=Math.max(Math.max(...us)-Math.min(...us),Math.max(...vs)-Math.min(...vs));openViewer(caps.indexOf(c),{overlay:true,zoom:clamp(1/(span*1.5+.08),1,5),cx:(Math.max(...us)+Math.min(...us))/2,cy:(Math.max(...vs)+Math.min(...vs))/2});setRings(f.trees)});
+  el.querySelectorAll('[data-ds-tree]').forEach(b=>b.addEventListener('click',()=>selectTree(trees[+b.dataset.dsTree])));
+ }
+ function findingHtml(f){
+  const v=validations[f.id],col=f.kind==='cluster'?CAUSE[f.cause].col:KIND[f.kind];
+  let h='<article class="ds-f'+(v?' v-'+v:'')+'" data-f="'+f.id+'" style="--c:'+col+'"><header><code>'+f.id+'</code><b>'+esc(f.title)+'</b><span class="ds-tag">'+f.trees.length+' tree'+(f.trees.length>1?'s':'')+' · confidence '+pct(f.conf)+'</span></header><p>'+esc(f.where)+'</p>';
+  if(f.kind==='cluster'){const d=f.d;h+='<div class="ds-probs">'+d.order.map(k=>'<div><span>'+CAUSE[k].label+'</span><i style="width:'+Math.max(1,d.probs[k]*100)+'%;background:'+CAUSE[k].col+'"></i><b>'+pct(d.probs[k])+'</b></div>').join('')+'</div>';
+   const pro=d.E.filter(x=>x.c===d.top&&x.w>0).sort((a,b)=>b.w-a.w),con=d.E.filter(x=>x.c===d.top&&x.w<0),alt=d.E.filter(x=>x.c===d.order[1]&&x.w>0).sort((a,b)=>b.w-a.w).slice(0,1);
+   h+='<ul class="ds-ev">'+pro.map(x=>'<li class="pro">'+esc(x.txt)+' <em>+'+x.w.toFixed(1)+'</em></li>').join('')+con.map(x=>'<li class="con">'+esc(x.txt)+' <em>'+x.w.toFixed(1)+'</em></li>').join('')+alt.map(x=>'<li class="alt">For '+lc(CAUSE[d.order[1]].label)+': '+esc(x.txt)+'</li>').join('')+'</ul>'+
+    '<p class="ds-stats">ΔNDVI vs peers '+sgn(d.dN)+' · ΔNDRE '+sgn(d.dR)+' · NDRE/NDVI ratio '+(d.ratio>8?'—':d.ratio.toFixed(2))+' · '+d.prevA+' of '+d.n+' already low on '+PREV+'</p>'+
+    '<p class="ds-change"><b>What would change this call:</b> '+esc(f.change)+'</p>'}
+  else h+='<ul class="ds-ev">'+f.ev.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+  h+='<p class="ds-do"><b>Next:</b> '+f.actions.map(esc).join(' ')+'</p><p class="ds-ids">'+f.trees.slice(0,6).map(t=>'<button type="button" data-ds-tree="'+t.i+'"><code>'+t.id+'</code></button>').join(' ')+(f.trees.length>6?' +'+(f.trees.length-6)+' more':'')+'</p>';
+  h+='<div class="ds-actions"><button type="button" data-ds-map>Show on map</button><button type="button" data-ds-img>Open best frame</button>'+(v?'<span class="ds-state">'+(v==='ok'?'Confirmed in the field · twin updated · '+f.trees.length+' labels queued':v==='no'?'Rejected · kept as a labelled false alarm':'Re-observation requested')+'</span>':'<button type="button" data-ds-v="ok" data-f="'+f.id+'">Confirm</button><button type="button" data-ds-v="no" data-f="'+f.id+'">Reject</button><button type="button" data-ds-v="re" data-f="'+f.id+'"'+(f.conf<.6||f.kind==='unmatched'?' class="hi"':'')+'>Request re-observation</button>')+'</div></article>';
+  return h}
+ function syncLabels(){const el=$('dsLabels');if(el)el.textContent=labelsFed?labelsFed+' tree labels from your decisions are queued for the next model update (confirmed and rejected findings both count).':''}
+ function renderCharts(){
+  const a=analysis,ts=a.live,hist=Array(13).fill(0);ts.forEach(t=>hist[clamp(Math.floor((t.m.ndvi-.2)/.05),0,12)]++);a.gaps.forEach(t=>hist[clamp(Math.floor((t.m.ndvi-.2)/.05),0,12)]++);const hm=Math.max(...hist);
+  $('dsHist').innerHTML=hist.map((v,i)=>'<span title="NDVI '+(.2+i*.05).toFixed(2)+'–'+(.25+i*.05).toFixed(2)+': '+v+' trees"><i style="height:'+(v/hm*100)+'%;background:'+ramp((i*.05+.025)/.65)+'"></i><em>'+(i%2?'':(.2+i*.05).toFixed(1))+'</em></span>').join('');
+  const rows=Object.keys(rowsInfo).sort(rowSort).map(r=>{const l=ts.filter(t=>t.row===r);return[r,mean(l.map(t=>t.m.ndvi)),rowsInfo[r][0].root]});
+  $('dsRowsChart').innerHTML=rows.map(([r,m,root])=>'<div><code>'+r+'</code><span><i style="width:'+clamp((m-.55)/.3*100,0,100)+'%;background:'+ramp((m-.2)/.65)+'"></i></span><b>'+m.toFixed(2)+'</b><small>'+root+'</small></div>').join('');
+  const cv=$('dsScatter'),g=cv.getContext('2d'),W=cv.width,H=cv.height,x0=40,y0=H-28,X=v=>x0+(v-.45)/.45*(W-x0-10),Y=v=>y0-(v-.2)/.3*(y0-10);
+  g.clearRect(0,0,W,H);g.strokeStyle='#d9e5dd';g.fillStyle='#687972';g.font='11px system-ui,sans-serif';g.lineWidth=1;
+  for(let v=.5;v<=.9;v+=.1){g.beginPath();g.moveTo(X(v),10);g.lineTo(X(v),y0);g.stroke();g.fillText(v.toFixed(1),X(v)-8,y0+14)}for(let v=.25;v<=.5;v+=.05){g.beginPath();g.moveTo(x0,Y(v));g.lineTo(W-10,Y(v));g.stroke();g.fillText(v.toFixed(2),4,Y(v)+4)}
+  g.fillText('NDVI →',W-55,H-2);g.fillText('↑ NDRE',x0+4,20);
+  ts.forEach(t=>{const f=t.m.f;g.fillStyle=f?(f.kind==='cluster'?CAUSE[f.cause].col:KIND.isolated):'rgba(90,140,110,.35)';g.beginPath();g.arc(X(t.m.ndvi),Y(t.m.ndre),f?3:2.2,0,7);g.fill()});
+ }
+ function renderReobs(){const t=$('dsReobs');if(!t)return;$('dsReobsCard').hidden=!reobs.length;t.innerHTML=reobs.map(r=>'<tr><td><code>'+r.id+'</code></td><td>'+r.f+'</td><td><code>'+esc(r.target)+'</code></td><td>'+esc(r.view)+'</td><td class="num">'+r.alt+' m</td><td>'+esc(r.when)+'</td><td>Proposed</td></tr>').join('')}
+ function downloadCsv(){
+  const rows=[['tree_id','row','position','rootstock','covered','detected','detection_conf','ndvi','ndre','ndvi_prev','delta_ndvi','crown_area_m2','height_m','z_ndvi','z_ndre','anomaly_score','gi_star','class','finding','likely_cause','cause_probability']].concat(trees.map(t=>{const m=t.m||{},f=m.f,ok=m.covered&&(m.det||t.dead),n=(v,d=3)=>ok&&v!=null&&isFinite(v)?(+v).toFixed(d):'';
+   return[t.id,t.row,t.pos,t.root,m.covered?1:0,m.det?1:0,m.det?m.detConf.toFixed(2):'',n(m.ndvi),n(m.ndre),n(m.prev),n(m.dN),n(m.area,2),n(m.h,2),m.det?m.zN.toFixed(2):'',m.det?m.zR.toFixed(2):'',m.det?m.score.toFixed(3):'',m.det?m.gi.toFixed(2):'',m.cls||'',f?f.id:'',f?(f.kind==='cluster'?f.cause:f.kind):'',f&&f.kind==='cluster'?f.d.probs[f.cause].toFixed(2):'']}));
   const blob=new Blob([rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lido2-drone-survey-1004-simulated.csv';document.body.appendChild(a);a.click();a.remove()}
  function processRun(){
-  const steps=['Import imagery and RTK log','Check RTK fix and capture gaps','Align images','Build orthomosaic and surface model','Radiometric calibration (sunlight sensor)','Compute NDVI / NDRE layers','Detect crowns and match tree IDs','AI triage against the previous mission'];
-  const box=$('dsProcBox');box.hidden=false;let i=0;$('dsProcess').disabled=true;
-  const tick=()=>{box.innerHTML='<div class="ds-proc"><div><i style="width:'+(i/steps.length*100)+'%"></i></div><ol>'+steps.map((s,k)=>'<li class="'+(k<i?'done':k===i?'now':'')+'">'+s+'</li>').join('')+'</ol></div>';
-   if(i<steps.length){i++;setTimeout(tick,reduce?40:320)}else{analyse();validations={};reobs=[];layer=analysis.empty?'rgb':'ndvi';syncLayerButtons();colourTrees();renderAnalysis();setStep('analyse');$('dsAnalysis').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}};tick();
+  analyse();const st=analysis.steps,box=$('dsProcBox');box.hidden=false;let i=0;$('dsProcess').disabled=true;setStep('process');
+  const tick=()=>{box.innerHTML='<div class="ds-proc"><div><i style="width:'+(i/st.length*100)+'%"></i></div><ol>'+st.map((s,k)=>'<li class="'+(k<i?'done':k===i?'now':'')+'"><b>'+s[0]+'</b>'+(k<i?'<small>'+esc(s[1])+'</small>':'')+'</li>').join('')+'</ol></div>';
+   if(i<st.length){i++;setTimeout(tick,reduce?30:380)}else{validations={};reobs=[];layer=analysis.empty?'rgb':'ai';syncLayerButtons();colourTrees();renderAnalysis();setStep('analyse');if(viewer){viewer.overlay=!analysis.empty;syncViewer();drawViewer()}if(selTree)selectTree(selTree);$('dsAnalysis').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}};tick();
  }
- const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
- function syncLayerButtons(){sec.querySelectorAll('[data-ds-layer]').forEach(b=>{b.classList.toggle('on',b.dataset.dsLayer===layer);b.disabled=b.dataset.dsLayer!=='rgb'&&(!analysis||analysis.empty)})}
- function setStep(s){const order=['plan','gate','fly','process','analyse','validate'];const k=order.indexOf(s);sec.querySelectorAll('[data-ds-step]').forEach(el=>{const j=order.indexOf(el.dataset.dsStep);el.classList.toggle('done',j<k);el.classList.toggle('now',j===k)})}
 
  /* ---------- loop and input ---------- */
  let last=0;
+ function animateDrone(){drone.userData.props.forEach((p,i)=>p.rotation.z+=(flight.running&&flight.wait<=0?1.7:0)*(i%2?1:-1));
+  const show=flight.running&&flight.wait<=0&&plan;footprint.visible=frustum.visible=!!show&&drone.position.y>plan.y0+5*VS;$('dsFeedBox').hidden=!show;
+  if(show){const alt=Math.max(2,(drone.position.y-plan.y0)/VS),k=alt/plan.alt,fw=plan.fw*k,fh=plan.fh*k,hx=flight.hx||plan.f.u[0],hz=flight.hz||plan.f.u[1],px=-hz,pz=hx,y=plan.y0+.6;
+   footprint.position.set(drone.position.x,y,drone.position.z);footprint.scale.set(fh,fw,1);footprint.rotation.z=Math.atan2(-hz,hx);
+   const c=[[1,1],[1,-1],[-1,-1],[-1,1]].map(([i,j])=>[drone.position.x+hx*fh/2*i+px*fw/2*j,y,drone.position.z+hz*fh/2*i+pz*fw/2*j]),pts=[];c.forEach(p=>pts.push(drone.position.x,drone.position.y,drone.position.z,...p));frustum.geometry.setAttribute('position',new T.Float32BufferAttribute(pts,3))}}
  function loop(ts){const dt=Math.min(.1,(ts-last)/1000||0);last=ts;
-  if(sec.classList.contains('active')&&renderer){
-   stepFlight(dt);
-   if(drone){drone.userData.props.forEach((p,i)=>p.rotation.z+=(flight&&flight.running?1.6:.2)*(i%2?1:-1));
-    const fw=plan?plan.fw:50,fh=plan?plan.fh:40,show=flight&&(flight.running||flight.done)&&plan;footprint.visible=frustum.visible=!!show&&flight.running;
-    if(show){footprint.position.set(drone.position.x,plan.y0+.6,drone.position.z);footprint.scale.set(fh,fw,1);footprint.rotation.z=drone.rotation.y;
-     const cs=Math.cos(drone.rotation.y),sn=Math.sin(drone.rotation.y),c=[[fh/2,fw/2],[fh/2,-fw/2],[-fh/2,-fw/2],[-fh/2,fw/2]].map(([a,b])=>[drone.position.x+a*cs+b*sn,plan.y0+.6,drone.position.z-a*sn+b*cs]),pts=[];c.forEach(p=>pts.push(drone.position.x,drone.position.y,drone.position.z,...p));frustum.geometry.setAttribute('position',new T.Float32BufferAttribute(pts,3))}}
-   const target=view.follow&&flight&&flight.running?drone.position.clone():new T.Vector3(plan?plan.f.c[0]:0,plan?plan.y0:0,plan?plan.f.c[1]:0);placeCamera(target);renderer.render(scene,camera)}
+  if(sec.classList.contains('active')&&renderer&&plan){stepFlight(dt);animateDrone();if(flight.running&&flight.wait<=0&&ts-lastFeed>350){lastFeed=ts;feed()}
+   placeCamera(view.follow&&flight.running?drone.position.clone():(view.target||centre()));renderer.render(scene,camera)}
   requestAnimationFrame(loop)}
  function bind(){
-  const el=renderer.domElement;let drag=null;const pts=new Map();
-  el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);drag={x:e.clientX,y:e.clientY,d:null}});
-  el.addEventListener('pointermove',e=>{if(!drag||!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(drag.d)view.dist=Math.max(.4,Math.min(4,view.dist*d/drag.d));drag.d=d;return}view.yaw-=(e.clientX-drag.x)*.006;view.pitch=Math.max(.12,Math.min(1.45,view.pitch+(e.clientY-drag.y)*.005));drag.x=e.clientX;drag.y=e.clientY});
-  const up=e=>{pts.delete(e.pointerId);if(!pts.size)drag=null};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
-  el.addEventListener('wheel',e=>{e.preventDefault();view.dist=Math.max(.4,Math.min(4,view.dist*(e.deltaY>0?.9:1.1)))},{passive:false});
+  const el=renderer.domElement,pts=new Map();let drag=null,moved=0;
+  el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);drag={x:e.clientX,y:e.clientY,d:null};moved=0});
+  el.addEventListener('pointermove',e=>{if(!drag||!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(drag.d)view.dist=clamp(view.dist*d/drag.d,.4,10);drag.d=d;moved=99;return}
+   view.yaw-=(e.clientX-drag.x)*.006;view.pitch=clamp(view.pitch+(e.clientY-drag.y)*.005,.12,1.5);moved+=Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y);drag.x=e.clientX;drag.y=e.clientY});
+  const up=e=>{if(pts.has(e.pointerId)&&moved<5)pick(e);pts.delete(e.pointerId);if(!pts.size)drag=null};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);drag=null});
+  el.addEventListener('wheel',e=>{e.preventDefault();view.dist=clamp(view.dist*(e.deltaY>0?.9:1.1),.4,10)},{passive:false});
  }
- inputs.forEach(id=>$(id).addEventListener('input',()=>{analysis=null;$('dsAnalysis').hidden=true;$('dsProcBox').hidden=true;layer='rgb';syncLayerButtons();renderPlan();colourTrees();$('dsFly').textContent='Fly mission'}));
- sec.querySelectorAll('[data-ds-gate]').forEach(c=>c.addEventListener('change',()=>{renderPlan();if(gateStatus()[0]==='go')setStep('gate')}));
- $('dsGateAll').addEventListener('click',()=>{sec.querySelectorAll('[data-ds-gate]').forEach(c=>c.checked=true);renderPlan();setStep('gate')});
- $('dsFly').addEventListener('click',()=>{if(!T)return;if(flight.done||!flight.running){resetFlight();flight.running=true;$('dsFly').textContent='Flying…';setStep('fly')}});
+ function pick(e){const b=renderer.domElement.getBoundingClientRect();raycaster.setFromCamera({x:(e.clientX-b.left)/b.width*2-1,y:-(e.clientY-b.top)/b.height*2+1},camera);const hit=raycaster.intersectObject(crownMesh)[0];if(hit&&hit.instanceId!=null)selectTree(trees[hit.instanceId])}
+ inputs.forEach(id=>$(id).addEventListener('input',()=>{renderPlan();$('dsFly').textContent='Fly mission'}));
+ sec.querySelectorAll('[data-ds-gate]').forEach(c=>c.addEventListener('change',()=>{const g=gateStatus();$('dsGo').className='ds-go '+g[0];$('dsGo').textContent=g[1];$('dsFly').disabled=g[0]!=='go'||plan.warns.some(w=>w[0]==='bad');if(g[0]==='go'&&!caps.length)setStep('gate')}));
+ $('dsGateAll').addEventListener('click',()=>{sec.querySelectorAll('[data-ds-gate]').forEach(c=>c.checked=true);sec.querySelector('[data-ds-gate]').dispatchEvent(new Event('change'))});
+ $('dsFly').addEventListener('click',()=>{if(!T||flight.running)return;resetFlight();resetCaptures();flight.running=true;$('dsFly').textContent='Flying…';view.follow=$('dsFollow').checked;setStep('fly')});
  $('dsProcess').addEventListener('click',processRun);
- $('dsFollow').addEventListener('change',e=>view.follow=e.target.checked);
- $('dsResetView').addEventListener('click',()=>Object.assign(view,{yaw:-.75,pitch:.62,dist:1}));
+ $('dsFollow').addEventListener('change',e=>{view.follow=e.target.checked;if(view.follow)view.target=null});
+ $('dsResetView').addEventListener('click',()=>{Object.assign(view,{yaw:-.75,pitch:.62,dist:1,target:null})});
  sec.querySelectorAll('[data-ds-layer]').forEach(b=>b.addEventListener('click',()=>{layer=b.dataset.dsLayer;syncLayerButtons();colourTrees()}));
- function start(){if(started)return;PB=window.PB_PARCELS;if(!PB){$('dsStageMsg').textContent='Parcel data not loaded.';return}started=true;renderPlan();syncLayerButtons();loadThree().then(init).catch(()=>{$('dsStageMsg').textContent='The 3D library could not be loaded; the plan and analysis still work.'})}
+ bindViewer();
+ function start(){if(started)return;PB=window.PB_PARCELS;if(!PB){$('dsStageMsg').textContent='Parcel data not loaded.';return}started=true;makeTruth();renderPlan();syncLayerButtons();loadThree().then(init).catch(()=>{$('dsStageMsg').textContent='The 3D library could not be loaded; the plan still works, but frames and analysis need the 3D scene.'})}
  new MutationObserver(()=>{if(sec.classList.contains('active'))start()}).observe(sec,{attributes:true,attributeFilter:['class']});
  if(sec.classList.contains('active'))start();
  }

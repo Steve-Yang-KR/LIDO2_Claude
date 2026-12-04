@@ -512,6 +512,16 @@ class ApiValidationTests(unittest.TestCase):
         self.assertIn("'B6-'+p[3]+'-'+String(p[4]).padStart(3,'0')", response.text)
         self.assertIn("lido2-drone-survey-1004-simulated.csv", response.text)
         self.assertIn('data-ds-v="re"', response.text)
+        # Frames rendered from the drone camera: live view, gallery, zoomable viewer with RGB / NIR / NDVI bands.
+        for marker in ('id="dsFeed"', 'id="dsStrip"', 'id="dsViewer"', 'id="dsVCanvas"', 'id="dsVMini"', 'data-ds-band="nir"', 'data-ds-band="ndvi"', 'id="dsVOverlay"', 'id="dsTreeCard"', 'data-ds-layer="ai"'):
+            self.assertIn(marker, response.text)
+        self.assertIn("capCam.setViewOffset(", response.text)
+        self.assertIn("_MS_NIR.TIF", response.text)
+        # Simulated AI pipeline: peer-normalised anomaly score, Gi* hotspots, explainable cause classifier.
+        for marker in ("Getis-Ord Gi*", "rootstock × bank peers", "What would change this call:", "Why the model scored", "AI analyst · simulated model outputs"):
+            self.assertIn(marker, response.text)
+        for cause in ("water:{label:'Water stress'", "disease:{label:'Foliar disease / pest'", "nutrient:{label:'Nutrient (Mg / Ca) deficiency'", "artefact:{label:'Illumination artefact'"):
+            self.assertIn(cause, response.text)
 
     def test_original_scenario_lab_is_not_replaced_by_phac_controls(self) -> None:
         response = self.client.get("/")
