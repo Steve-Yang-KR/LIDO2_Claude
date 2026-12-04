@@ -123,3 +123,22 @@ The Vineyard intelligence canvas has been enlarged and upgraded from simple circ
 ### External Vineyard 3D model
 
 Vineyard mode can display the replacement Sketchfab model shared at https://skfb.ly/pwWWD through the Representative 3D mesh option. The browser resolves the short URL through Sketchfab oEmbed and loads the returned official embed URL; the original short link remains the fallback and attribution target. Apple and Vineyard use separate iframe elements, so only the crop-appropriate model can be active. Creator and licence details are intentionally delegated to the Sketchfab model page because they could not be reliably resolved from the short URL at build time. The asset is labelled representative and not a LiDO field scan.
+
+
+## WebGL 3D crop model
+
+The 3D Crop Twin now opens in **3D model (WebGL)** mode. It builds a procedural apple row (three trees in the row plus a background row, trellis or stakes) or a VSP grapevine row (trunks, bilateral cordons, shoots, five-lobed leaves, berry clusters, catch wires) with three.js r128, loaded from jsDelivr with a pinned Subresource Integrity hash. Geometry is regenerated from the existing controls: apple cultivar, rootstock, training system and tree age; vineyard cultivar, trial block slope and phenology stage; and the timeline and temperature/rain/irrigation scenario through `twinScenario()` (growth, stress, flowering, fruit size and colour, berry colour at véraison). Drag to orbit, scroll or pinch to zoom, double-click or **Reset view** to recentre. If WebGL or the library is unavailable, the page falls back to the parametric canvas twin. The model is generated geometry, labelled as such, and is not a LiDO, Laimburg or Punchbowl Haven scan.
+
+## Drone Survey simulation
+
+**🚁 Drone Survey** simulates a DJI Mavic 3M mapping flight over the Punchbowl Haven terraced block map (the same cadastral outlines and terrace bands as the Orientation 3D map, shared through `window.PB_PARCELS`).
+
+- **Simulated orchard:** parcel 1004 has a hidden "true" state for each of the 1,183 design trees (rootstock vigour, a water-stress gradient at the lower headland, a spreading canopy-decline patch in U4, an early red-edge (NDRE) signal in two M9 rows, dead trees). Rows, herbicide strips, drip lines, trellis posts and grass alleys are drawn on the terrace, and shadows follow the sun position for the chosen hour (15 July, 38.3° N).
+- **Plan and gate 0:** block, altitude AGL (30–120 m), speed, overlap, sensor, trigger interval, wind and hour give GSD, flight lines, captures, time, batteries and data volume, with warnings. The seven go/no-go records must be ticked and wind ≤ 12 m/s before **Fly mission** is enabled.
+- **Fly:** take-off from the central lane, lawnmower lines with braking at the turns, a live camera picture-in-picture, a telemetry HUD, and a return-to-home battery swap when a battery reaches 25 minutes.
+- **Frames:** every capture is rendered from the drone's own camera pose (nadir, footprint from the Mavic 3M sensor size), named like DJI files and listed in a gallery. The frame viewer zooms and pans up to the sensor's native resolution and switches RGB / NIR / NDVI; frames the quality check marks as motion-blurred are shown blurred and excluded.
+- **AI pipeline (simulated):** image QA, RTK alignment, orthomosaic, radiometric calibration, crown detection matched to the design positions (with rejected false detections), per-tree features, anomaly scores relative to rootstock × bank peers, Getis-Ord Gi* hotspots, change against the previous mission and an explainable cause classifier that weighs the spatial pattern, NDRE/NDVI ratio, onset and spread, the June 2026 soil report and a weather scenario. Each finding shows cause probabilities, the evidence for and against, what would change the call, next actions and a re-observation spec; detections are drawn on the frames, and a tree inspector shows image chips, peer z-scores, a score breakdown and NDVI history.
+- **Validate:** a person confirms, rejects or requests re-observation; decisions are counted as labels for the next model update. Per-tree results export as CSV.
+
+Everything is simulated: no aircraft is controlled, and no real imagery or trained model is used. Check the current DJI specification and Korean flight rules before a real mission.
+

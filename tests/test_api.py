@@ -425,6 +425,104 @@ class ApiValidationTests(unittest.TestCase):
         self.assertIn("soilDelta=neutral?null:measured", response.text)
         self.assertIn("No Punchbowl soil-test or lime-treatment values", response.text)
 
+    def test_scenario_lab_presets_replace_instead_of_stacking(self) -> None:
+        response = self.client.get("/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("function resetScenarioState()", response.text)
+        self.assertIn("const p=b.dataset.preset;resetScenarioState();", response.text)
+
+    def test_browser_previews_include_soil_chemistry(self) -> None:
+        response = self.client.get("/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("function scenarioSoilPenalty(s)", response.text)
+        self.assertIn("const soilChemistry=scenarioSoilPenalty(state);", response.text)
+        self.assertIn("const soilChemistry=scenarioSoilPenalty(s);", response.text)
+        self.assertEqual(response.text.count("-soilChemistry*.65-ops"), 3)
+
+    def test_webgl_crop_twin_is_default_with_pinned_library(self) -> None:
+        response = self.client.get("/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('<option value="webgl" selected>3D model (WebGL)</option>', response.text)
+        self.assertIn('id="cropTwinGL"', response.text)
+        self.assertIn("https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js", response.text)
+        self.assertIn("sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu", response.text)
+        self.assertIn("WEBGL 3D · GENERATED MODEL", response.text)
+        self.assertIn("function fallback(reason)", response.text)
+
+    def test_timeline_animation_accumulates_fractional_steps(self) -> None:
+        response = self.client.get("/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("position=Math.min(100,position+.22);cropTwinTime.value=position", response.text)
+
+    def test_orientation_menu_is_served(self) -> None:
+        response = self.client.get("/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('<button data-view="orientation">🎓 Orientation</button>', response.text)
+        self.assertIn('<section id="orientation" class="view">', response.text)
+        self.assertIn("orientation:['Orientation',", response.text)
+        for tab in ("start", "company", "farm", "season", "twin", "work", "plan", "marketing"):
+            self.assertIn(f'data-or-panel="{tab}"', response.text)
+        self.assertIn("lido2-orientation-checks", response.text)
+        # The internal business plan is only added to the private Claude build (artifact/private, not committed).
+        self.assertNotIn('data-or-panel="business"', response.text)
+        self.assertNotIn("Internal planning assumptions.", response.text)
+        # Field twin: corrected active design, module anchors, private slots left empty in the public page.
+        self.assertIn("1,183", response.text)
+        for anchor in ("ft-blocks", "ft-design", "ft-plants", "ft-ops", "ft-drone", "ft-gate", "ft-demo", "ft-secretary", "ft-platform"):
+            self.assertIn(f'id="{anchor}"', response.text)
+        self.assertIn("<!-- or-private:nursery -->", response.text)
+        # 3D terraced block map (with 2D fallback) and the private orientation-lead slot.
+        self.assertIn('id="orMap3d"', response.text)
+        self.assertIn('id="orMap2d" hidden', response.text)
+        self.assertIn("<!-- or-private:lead -->", response.text)
+        self.assertNotIn("Steve Yang", response.text)
+        # Marketing tab rebuilt from the Closed Loop Marketing deck.
+        for marker in ('data-mk-stage="retention"', 'data-mk-step="review"', 'id="mkOutStaff"', 'id="mkTocOut"', 'class="mk-temple"', 'class="or-table mk-src"'):
+            self.assertIn(marker, response.text)
+        for private in ("Unit price", "capital efficiency", "Youngsaeng"):
+            self.assertNotIn(private, response.text)
+
+    def test_drone_survey_simulation_is_served(self) -> None:
+        response = self.client.get("/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('<button data-view="drone">🚁 Drone Survey</button>', response.text)
+        self.assertIn('<section id="drone" class="view">', response.text)
+        self.assertIn("drone:['Drone Survey',", response.text)
+        # Linked to the terraced block map and the 1,183 design tree positions.
+        self.assertIn("window.PB_PARCELS=DATA;", response.text)
+        self.assertIn('"rows":{"positions":[[', response.text)
+        self.assertLess(response.text.index("window.PB_PARCELS=DATA;"), response.text.index('<script id="droneScript">'))
+        for marker in ('id="dsStage"', 'id="dsGate"', 'id="dsFly"', 'id="dsProcess"', 'data-ds-layer="ndvi"', 'data-ds-layer="delta"', 'id="dsAnalysis"'):
+            self.assertIn(marker, response.text)
+        # Mavic 3M camera model, flight limits and the regulatory gate before the first flight.
+        self.assertIn("rgb:{label:'RGB · 4/3 CMOS, 20 MP',k:36.5,w:5280,h:3956}", response.text)
+        self.assertIn("ms:{label:'Multispectral · 4 × 5 MP (G, R, RE, NIR)',k:21.6,w:2592,h:1944}", response.text)
+        self.assertIn('id="dsAlt" min="30" max="120"', response.text)
+        self.assertIn("MAX_WIND=12", response.text)
+        self.assertIn("Drone One-Stop airspace / flight approval recorded", response.text)
+        self.assertIn('<button type="button" class="or-btn" id="dsFly" disabled>', response.text)
+        # Clearly simulated, tree IDs from the design, human validation before the twin is updated.
+        self.assertIn("Simulation · no aircraft is controlled", response.text)
+        self.assertIn("'B6-'+p[3]+'-'+String(p[4]).padStart(3,'0')", response.text)
+        self.assertIn("lido2-drone-survey-1004-simulated.csv", response.text)
+        self.assertIn('data-ds-v="re"', response.text)
+        # Frames rendered from the drone camera: live view, gallery, zoomable viewer with RGB / NIR / NDVI bands.
+        for marker in ('id="dsFeed"', 'id="dsStrip"', 'id="dsViewer"', 'id="dsVCanvas"', 'id="dsVMini"', 'data-ds-band="nir"', 'data-ds-band="ndvi"', 'id="dsVOverlay"', 'id="dsTreeCard"', 'data-ds-layer="ai"'):
+            self.assertIn(marker, response.text)
+        self.assertIn("capCam.setViewOffset(", response.text)
+        self.assertIn("_MS_NIR.TIF", response.text)
+        # Simulated AI pipeline: peer-normalised anomaly score, Gi* hotspots, explainable cause classifier.
+        for marker in ("Getis-Ord Gi*", "rootstock × bank peers", "What would change this call:", "Why the model scored", "AI analyst · simulated model outputs"):
+            self.assertIn(marker, response.text)
+        for cause in ("water:{label:'Water stress'", "disease:{label:'Foliar disease / pest'", "nutrient:{label:'Nutrient (Mg / Ca) deficiency'", "artefact:{label:'Illumination artefact'"):
+            self.assertIn(cause, response.text)
+
     def test_original_scenario_lab_is_not_replaced_by_phac_controls(self) -> None:
         response = self.client.get("/")
 
