@@ -131,7 +131,7 @@ The 3D Crop Twin now opens in **3D model (WebGL)** mode. It builds a procedural 
 
 ## Drone Survey simulation
 
-**🚁 Drone Survey** simulates a DJI Mavic 3M mapping flight over the Punchbowl Haven terraced block map (the same cadastral outlines and terrace bands as the Orientation 3D map, shared through `window.PB_PARCELS`).
+**🚁 Drone Survey** simulates a DJI Mavic 3M mapping flight over the Punchbowl Haven terraced block map (cadastral parcel outlines, block elevation bands and the 1,183 design tree positions, embedded as `window.PB_PARCELS`).
 
 - **Simulated orchard:** parcel 1004 has a hidden "true" state for each of the 1,183 design trees (rootstock vigour, a water-stress gradient at the lower headland, a spreading canopy-decline patch in U4, an early red-edge (NDRE) signal in two M9 rows, dead trees). Rows, herbicide strips, drip lines, trellis posts and grass alleys are drawn on the terrace, and shadows follow the sun position for the chosen hour (15 July, 38.3° N).
 - **Plan and gate 0:** block, altitude AGL (30–120 m), speed, overlap, sensor, trigger interval, wind and hour give GSD, flight lines, captures, time, batteries and data volume, with warnings. The seven go/no-go records must be ticked and wind ≤ 12 m/s before **Fly mission** is enabled.
