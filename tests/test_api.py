@@ -458,14 +458,34 @@ class ApiValidationTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("position=Math.min(100,position+.22);cropTwinTime.value=position", response.text)
 
-    def test_orientation_menu_is_removed(self) -> None:
+    def test_orientation_menu_is_served(self) -> None:
         response = self.client.get("/")
 
         self.assertEqual(response.status_code, 200)
-        self.assertNotIn('data-view="orientation"', response.text)
-        self.assertNotIn('<section id="orientation"', response.text)
-        self.assertNotIn("orientation:['Orientation',", response.text)
-        self.assertNotIn("orientationScript", response.text)
+        self.assertIn('<button data-view="orientation">🎓 Orientation</button>', response.text)
+        self.assertIn('<section id="orientation" class="view">', response.text)
+        self.assertIn("orientation:['Orientation',", response.text)
+        for tab in ("start", "company", "farm", "season", "twin", "work", "plan", "marketing"):
+            self.assertIn(f'data-or-panel="{tab}"', response.text)
+        self.assertIn("lido2-orientation-checks", response.text)
+        # The internal business plan is only added to the private Claude build (artifact/private, not committed).
+        self.assertNotIn('data-or-panel="business"', response.text)
+        self.assertNotIn("Internal planning assumptions.", response.text)
+        # Field twin: corrected active design, module anchors, private slots left empty in the public page.
+        self.assertIn("1,183", response.text)
+        for anchor in ("ft-blocks", "ft-design", "ft-plants", "ft-ops", "ft-drone", "ft-gate", "ft-demo", "ft-secretary", "ft-platform"):
+            self.assertIn(f'id="{anchor}"', response.text)
+        self.assertIn("<!-- or-private:nursery -->", response.text)
+        # 3D terraced block map (with 2D fallback) and the private orientation-lead slot.
+        self.assertIn('id="orMap3d"', response.text)
+        self.assertIn('id="orMap2d" hidden', response.text)
+        self.assertIn("<!-- or-private:lead -->", response.text)
+        self.assertNotIn("Steve Yang", response.text)
+        # Marketing tab rebuilt from the Closed Loop Marketing deck.
+        for marker in ('data-mk-stage="retention"', 'data-mk-step="review"', 'id="mkOutStaff"', 'id="mkTocOut"', 'class="mk-temple"', 'class="or-table mk-src"'):
+            self.assertIn(marker, response.text)
+        for private in ("Unit price", "capital efficiency", "Youngsaeng"):
+            self.assertNotIn(private, response.text)
 
     def test_drone_survey_simulation_is_served(self) -> None:
         response = self.client.get("/")
@@ -475,9 +495,9 @@ class ApiValidationTests(unittest.TestCase):
         self.assertIn('<section id="drone" class="view">', response.text)
         self.assertIn("drone:['Drone Survey',", response.text)
         # Linked to the terraced block map and the 1,183 design tree positions.
-        self.assertIn('<script id="parcelData">', response.text)
+        self.assertIn("window.PB_PARCELS=DATA;", response.text)
         self.assertIn('"rows":{"positions":[[', response.text)
-        self.assertLess(response.text.index("window.PB_PARCELS={"), response.text.index('<script id="droneScript">'))
+        self.assertLess(response.text.index("window.PB_PARCELS=DATA;"), response.text.index('<script id="droneScript">'))
         for marker in ('id="dsStage"', 'id="dsGate"', 'id="dsFly"', 'id="dsProcess"', 'data-ds-layer="ndvi"', 'data-ds-layer="delta"', 'id="dsAnalysis"'):
             self.assertIn(marker, response.text)
         # Mavic 3M camera model, flight limits and the regulatory gate before the first flight.
@@ -486,7 +506,7 @@ class ApiValidationTests(unittest.TestCase):
         self.assertIn('id="dsAlt" min="30" max="120"', response.text)
         self.assertIn("MAX_WIND=12", response.text)
         self.assertIn("Drone One-Stop airspace / flight approval recorded", response.text)
-        self.assertIn('<button type="button" class="ds-btn" id="dsFly" disabled>', response.text)
+        self.assertIn('<button type="button" class="or-btn" id="dsFly" disabled>', response.text)
         # Clearly simulated, tree IDs from the design, human validation before the twin is updated.
         self.assertIn("Simulation · no aircraft is controlled", response.text)
         self.assertIn("'B6-'+p[3]+'-'+String(p[4]).padStart(3,'0')", response.text)
